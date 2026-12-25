@@ -31,105 +31,128 @@ const SignUp = () => {
                   <h2 className="fw-bold fs-24">Sign Up</h2>
 
                   <p className="text-muted mt-1 mb-4">
-                     New to our platform? Sign up now! It only takes a minute.
+                    New to our platform? Sign up now! It only takes a minute.
                   </p>
 
                   <div>
                     <form className="authentication-form">
                       <div className="mb-3">
-                        <label className="form-label" htmlFor="example-name">
+                        <label className="form-label" htmlFor="username">
                           User Name
                         </label>
                         <input
-                          type="name"
-                          id="example-name"
-                          name="example-name"
-                          className="form-control"
-                        />
-                      </div>
-                      <div className="mb-3">
-                        <label className="form-label" htmlFor="example-name">
-                          First Name
-                        </label>
-                        <input
-                          type="name"
-                          id="example-name"
-                          name="example-name"
-                          className="form-control"
-                        />
-                      </div>
-                      <div className="mb-3">
-                        <label className="form-label" htmlFor="example-name">
-                          Last Name
-                        </label>
-                        <input
-                          type="name"
-                          id="example-name"
-                          name="example-name"
-                          className="form-control"
-                        />
-                      </div>
-                      <div className="mb-3">
-                        <label className="form-label" htmlFor="example-email">
-                          Email
-                        </label>
-                        <input
-                          type="email"
-                          id="example-email"
-                          name="example-email"
-                          className="form-control bg-"
-                          placeholder="Enter your email"
-                        />
-                      </div>
-                      <div className="mb-3">
-                        <label className="form-label" htmlFor="example-email">
-                          Phone
-                        </label>
-                        <input
-                          type="email"
-                          id="example-email"
-                          name="example-email"
-                          className="form-control bg-"
-                          placeholder="Enter your email"
-                        />
-                      </div>
-                      <div className="mb-3">
-                        <label className="form-label" htmlFor="example-email">
-                          Password
-                        </label>
-                        <input
-                          type="email"
-                          id="example-email"
-                          name="example-email"
-                          className="form-control bg-"
-                          placeholder="Enter your email"
-                        />
-                      </div>
-                      <div className="mb-3">
-                        <label
-                          className="form-label"
-                          htmlFor="example-password"
-                        >
-                          Confirm Password
-                        </label>
-                        <input
                           type="text"
-                          id="example-password"
+                          id="username"
+                          name="username"
                           className="form-control"
-                          placeholder="Enter your password"
+                          placeholder="Enter your username"
                         />
                       </div>
+                      <div className="row">
+                        <div className="col-md-6">
+                          <div className="mb-3">
+                            <label className="form-label" htmlFor="first_name">
+                              First Name
+                            </label>
+                            <input
+                              type="text"
+                              id="first_name"
+                              name="first_name"
+                              className="form-control"
+                              placeholder="Enter first name"
+                            />
+                          </div>
+                        </div>
+                        <div className="col-md-6">
+                          <div className="mb-3">
+                            <label className="form-label" htmlFor="last_name">
+                              Last Name
+                            </label>
+                            <input
+                              type="text"
+                              id="last_name"
+                              name="last_name"
+                              className="form-control"
+                              placeholder="Enter last name"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="row">
+                        <div className="col-md-6">
+                          <div className="mb-3">
+                            <label className="form-label" htmlFor="email">
+                              Email
+                            </label>
+                            <input
+                              type="email"
+                              id="email"
+                              name="email"
+                              className="form-control"
+                              placeholder="Enter your email"
+                            />
+                          </div>
+                        </div>
+                        <div className="col-md-6">
+                          <div className="mb-3">
+                            <label className="form-label" htmlFor="phone">
+                              Phone
+                            </label>
+                            <input
+                              type="tel"
+                              id="phone"
+                              name="phone"
+                              className="form-control"
+                              placeholder="Enter your phone number"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="row">
+                        <div className="col-md-6">
+                          <div className="mb-3">
+                            <label className="form-label" htmlFor="password">
+                              Password
+                            </label>
+                            <input
+                              type="password"
+                              id="password"
+                              name="password"
+                              className="form-control"
+                              placeholder="Enter your password"
+                            />
+                          </div>
+                        </div>
+                        <div className="col-md-6">
+                          <div className="mb-3">
+                            <label
+                              className="form-label"
+                              htmlFor="confirm_password"
+                            >
+                              Confirm Password
+                            </label>
+                            <input
+                              type="password"
+                              id="confirm_password"
+                              name="confirm_password"
+                              className="form-control"
+                              placeholder="Confirm your password"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
                       <div className="mb-3">
                         <div className="form-check">
                           <input
                             type="checkbox"
                             className="form-check-input"
-                            id="checkbox-signin"
+                            id="terms"
+                            name="terms"
                           />
-                          <label
-                            className="form-check-label"
-                            htmlFor="checkbox-signin"
-                          >
+                          <label className="form-check-label" htmlFor="terms">
                             I accept Terms and Condition
                           </label>
                         </div>

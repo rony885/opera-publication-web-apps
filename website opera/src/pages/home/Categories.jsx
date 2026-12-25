@@ -1,14 +1,22 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import categoriesArray from "../../../src/DataJS/categories.js";
+
+// import categoriesArray from "../../../src/DataJS/categories.js";
+import { useApiContext } from "../../context/ApiContext.jsx";
 
 const Categories = () => {
-  const [categories, setCategories] = useState([]);
+  // const [categories, setCategories] = useState([]);
+  // data fetching
+  const { unpaginate_category, fetchUnpaginateCategory } = useApiContext();
 
   useEffect(() => {
-    setCategories(categoriesArray);
-  }, []);
+    fetchUnpaginateCategory();
+  }, [fetchUnpaginateCategory]);
+
+  // useEffect(() => {
+  //   setCategories(categoriesArray);
+  // }, []);
 
   return (
     <Wrapper>
@@ -22,7 +30,7 @@ const Categories = () => {
             <Link
               className="vs-btn wow animate__flipInX fw-normal py-2 fs-5"
               data-wow-delay="0.70s"
-              to="/shop"
+              to="/book"
             >
               {/* View More */}
               আরও দেখুন
@@ -30,41 +38,44 @@ const Categories = () => {
           </div>
 
           <div className="row g-4">
-            {categories.slice(0, 6).map((category) => (
-              <div key={category.id} className="col-xl-2 col-md-4 col-6">
-                <div
-                  className="categorie-style2 wow animate__fadeInUp"
-                  data-wow-delay={category.delay}
-                >
-                  <div className="categorie-img">
-                    <img src={category.img} alt="product imagee" />
+            {/* {categories.slice(0, 6).map((category) => ( */}
+            {unpaginate_category &&
+              unpaginate_category.slice(0, 6).map((category) => (
+                <div key={category.id} className="col-xl-2 col-md-4 col-6">
+                  <div
+                    className="categorie-style2 wow animate__fadeInUp"
+                    data-wow-delay={category.delay}
+                  >
+                    <div className="categorie-img">
+                      {/* <img src={category.img} alt="product imagee" /> */}
+                      <img src={category.image} alt="product imagee" />
+                    </div>
+                    <h2 className="product-title fs-5 fw-normal">
+                      <Link
+                        to="/book"
+                        onClick={() => {
+                          localStorage.setItem(
+                            "selectedCategory",
+                            String(category.id),
+                          );
+
+                          localStorage.setItem("selectedSubCategory", "all");
+
+                          window.dispatchEvent(
+                            new CustomEvent("localStorageChange", {
+                              detail: {
+                                category: String(category.id),
+                              },
+                            }),
+                          );
+                        }}
+                      >
+                        {category.name}
+                      </Link>
+                    </h2>
                   </div>
-                  <h2 className="product-title fs-5 fw-normal">
-                    <Link
-                      to="/book"
-                      onClick={() => {
-                        localStorage.setItem(
-                          "selectedCategory",
-                          String(category.id),
-                        );
-
-                        localStorage.setItem("selectedSubCategory", "all");
-
-                        window.dispatchEvent(
-                          new CustomEvent("localStorageChange", {
-                            detail: {
-                              category: String(category.id),
-                            },
-                          }),
-                        );
-                      }}
-                    >
-                      {category.name}
-                    </Link>
-                  </h2>
                 </div>
-              </div>
-            ))}
+              ))}
           </div>
         </div>
       </section>

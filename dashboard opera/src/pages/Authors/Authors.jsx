@@ -1,11 +1,41 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import Footer from "../../components/Footer";
 import { Link } from "react-router-dom";
 import "@iconify-icon/react";
 import Tooltip from "@mui/material/Tooltip";
 
+import axios from "axios";
+import { useApiContext } from "../../context/ApiContext";
+
 const Authors = () => {
+  const {
+    unpaginate_authors,
+    fetchUnpaginateAuthors,
+    // handleApiPageChange,
+    // handleApiItemPerPageChange,
+    // handleApiSearchItemChange,
+    // resetPagination,
+  } = useApiContext();
+
+  useEffect(() => {
+    fetchUnpaginateAuthors();
+  }, [fetchUnpaginateAuthors]);
+
+  const [receivedId, setReceivedId] = useState(null);
+
+  // delete
+  const getId = (id) => {
+    setReceivedId(id);
+  };
+
+  const deleteAuthors = async (id) => {
+    await axios.delete(
+      `${process.env.REACT_APP_BASE_URL}/author_api/author/${id}/`,
+    );
+    window.location.reload(false);
+  };
+
   return (
     <Wrapper>
       <div className="page-content">
@@ -44,56 +74,67 @@ const Authors = () => {
                         </th>
                         <th className="text-center">Image</th>
                         <th className="text-center">Name</th>
+                        <th className="text-center">English Name</th>
                         <th className="text-center">Descriptions</th>
                         <th className="text-center">Status</th>
                         <th className="text-end">Action</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td className="text-start">1</td>
-                        <td>
-                          <div className="d-flex align-items-center justify-content-center gap-2">
-                            <div className="rounded bg-light avatar-md d-flex align-items-center justify-content-center">
-                              <img
-                                src="/assets/images/product/p-1.png"
-                                alt=""
-                                className="avatar-md"
-                              />
-                            </div>
-                          </div>
-                        </td>
-                        <td className="text-center">XYZ</td>
-                        <td className="text-center">Descriptions...</td>
-                        <td className="text-center">Active</td>
-                        <td>
-                          <div className="d-flex gap-2 justify-content-end align-items-center">
-                            <Tooltip title="Edit" arrow>
-                              <Link
-                                to="/author-update"
-                                className="btn btn-soft-primary btn-sm"
-                              >
-                                <iconify-icon
-                                  icon="solar:pen-2-broken"
-                                  className="align-middle fs-18"
-                                ></iconify-icon>
-                              </Link>
-                            </Tooltip>
+                      {unpaginate_authors.map((auth, index) => {
+                        return (
+                          <tr key={index}>
+                            <td className="text-start">{index + 1}</td>
+                            <td>
+                              <div className="d-flex align-items-center justify-content-center gap-2">
+                                <div className="rounded bg-light avatar-md d-flex align-items-center justify-content-center">
+                                  <img
+                                    src={auth.image}
+                                    alt=""
+                                    className="avatar-md"
+                                  />
+                                </div>
+                              </div>
+                            </td>
+                            <td className="text-center">{auth.name}</td>
+                            <td className="text-center">{auth.english_name}</td>
+                            <td className="text-center">
+                              {auth.details?.slice(0, 200)}...
+                            </td>
+                            <td className="text-center">
+                              {auth.status === true ? "Active" : "Inactive"}
+                            </td>
+                            <td>
+                              <div className="d-flex gap-2 justify-content-end align-items-center">
+                                <Tooltip title="Edit" arrow>
+                                  <Link
+                                    to={`/author-update/${auth.id}`}
+                                    className="btn btn-soft-primary btn-sm"
+                                  >
+                                    <iconify-icon
+                                      icon="solar:pen-2-broken"
+                                      className="align-middle fs-18"
+                                    ></iconify-icon>
+                                  </Link>
+                                </Tooltip>
 
-                            <Tooltip title="Delete" arrow>
-                              <button className="btn btn-soft-danger btn-sm">
-                                <iconify-icon
-                                  icon="solar:trash-bin-minimalistic-2-broken"
-                                  className="align-middle fs-18"
-                                  data-bs-toggle="modal"
-                                  data-bs-target="#deleteModal"
-                                  type="button"
-                                ></iconify-icon>
-                              </button>
-                            </Tooltip>
-                          </div>
-                        </td>
-                      </tr>
+                                <Tooltip title="Delete" arrow>
+                                  <button className="btn btn-soft-danger btn-sm">
+                                    <iconify-icon
+                                      icon="solar:trash-bin-minimalistic-2-broken"
+                                      className="align-middle fs-18"
+                                      data-bs-toggle="modal"
+                                      data-bs-target="#deleteModal"
+                                      type="button"
+                                      onClick={() => getId(auth.id)}
+                                    ></iconify-icon>
+                                  </button>
+                                </Tooltip>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -174,7 +215,7 @@ const Authors = () => {
                       <button
                         type="button"
                         className="btn btn-danger"
-                        // onClick={() => deleteProduct(receivedId)}
+                        onClick={() => deleteAuthors(receivedId)}
                       >
                         Delete
                       </button>

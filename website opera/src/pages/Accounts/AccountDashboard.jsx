@@ -68,10 +68,7 @@ const AccountDashboard = () => {
 };
 
 const Wrapper = styled.section`
-  /* ============================= */
   /* ACCOUNT SIDEBAR */
-  /* ============================= */
-
   .wrap-sidebar-account {
     /* border: 1px solid #e5e5e5; */
     border-radius: 6px;
@@ -126,9 +123,7 @@ const Wrapper = styled.section`
     border-left: 3px solid #ff3333;
   }
 
-  /* ============================= */
   /* ACCOUNT CONTENT */
-  /* ============================= */
 
   .my-account-content {
     /* border: 1px solid #e5e5e5; */
@@ -160,9 +155,7 @@ const Wrapper = styled.section`
     text-decoration: underline;
   }
 
-  /* ============================= */
   /* MOBILE */
-  /* ============================= */
 
   @media (max-width: 991px) {
     .wrap-sidebar-account {

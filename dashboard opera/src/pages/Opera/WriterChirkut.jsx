@@ -17,7 +17,6 @@ const WriterChirkut = () => {
     // handleApiSearchItemChange,
     // resetPagination,
   } = useApiContext();
-  console.log(writter_chirkut);
 
   useEffect(() => {
     fetchWritterChirkut();
@@ -35,6 +34,12 @@ const WriterChirkut = () => {
       `${process.env.REACT_APP_BASE_URL}/opera_api/writter_chirkut/${id}/`,
     );
     window.location.reload(false);
+  };
+
+  // Tag Remove
+  const stripHtmlTags = (html) => {
+    const doc = new DOMParser().parseFromString(html || "", "text/html");
+    return doc.body.textContent || "";
   };
 
   return (
@@ -76,7 +81,7 @@ const WriterChirkut = () => {
                         <th className="text-center">Image</th>
                         <th className="text-center">Name</th>
                         <th className="text-center">Designation</th>
-                        <th className="text-center">Description</th>
+                        <th className="text-center">Descriptions</th>
                         <th className="text-center">Status</th>
                         <th className="text-end">Action</th>
                       </tr>
@@ -85,14 +90,14 @@ const WriterChirkut = () => {
                       {writter_chirkut &&
                         writter_chirkut.map((item, index) => {
                           return (
-                            <tr key={index}>
+                            <tr key={item.id}>
                               <td className="text-start">{index + 1}</td>
                               <td>
                                 <div className="d-flex align-items-center justify-content-center gap-2">
                                   <div className="rounded bg-light avatar-md d-flex align-items-center justify-content-center">
                                     <img
                                       src={item.image}
-                                      alt="Imagee"
+                                      alt="Img"
                                       className="avatar-md"
                                     />
                                   </div>
@@ -103,13 +108,10 @@ const WriterChirkut = () => {
                                 {item.designation}
                               </td>
                               <td className="text-center">
-                                {item.description.slice(0, 50)}...
+                                {stripHtmlTags(item.description).slice(0, 90)}
                               </td>
                               <td className="text-center">
-                                {" "}
-                                <p>
-                                  {item.status === true ? "Active" : "Inactive"}
-                                </p>
+                                {item.status === true ? "Active" : "Inactive"}
                               </td>
                               <td>
                                 <div className="d-flex gap-2 justify-content-end align-items-center">
@@ -133,7 +135,7 @@ const WriterChirkut = () => {
                                         data-bs-toggle="modal"
                                         data-bs-target="#deleteModal"
                                         type="button"
-                                          onClick={() => getId(item.id)}
+                                        onClick={() => getId(item.id)}
                                       ></iconify-icon>
                                     </button>
                                   </Tooltip>

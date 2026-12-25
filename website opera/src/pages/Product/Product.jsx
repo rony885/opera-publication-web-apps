@@ -4,14 +4,15 @@ import { Link } from "react-router-dom";
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
 
-import ProductArray from "../../../src/DataJS/Products.js";
-import categoriesArray from "../../DataJS/categories.js";
+import { useCartContext } from "../../context/CartContext.jsx";
+// import ProductArray from "../../../src/DataJS/Products.js";
+// import categoriesArray from "../../DataJS/categories.js";
+// import AuthorsArray from "../../../src/DataJS/authors.js";
 import Loader2 from "../../components/Loader2.jsx";
 
-import { useCartContext } from "../../context/CartContext.jsx";
-import convertBanglaPercentage from "../../components/banglaConvert/convertBanglaPercentage.jsx";
-import AuthorsArray from "../../../src/DataJS/authors.js";
+// import convertBanglaPercentage from "../../components/banglaConvert/convertBanglaPercentage.jsx";
 import convertToBanglaNumber from "../../components/banglaConvert/convertToBanglaNumber.jsx";
+import { useApiContext } from "../../context/ApiContext.jsx";
 
 const Product = () => {
   const {
@@ -22,6 +23,30 @@ const Product = () => {
     removeWishlist,
     wishlist,
   } = useCartContext();
+
+  // API data
+  const {
+    books = [],
+    author = [],
+    unpaginate_category = [],
+    fetchBooks,
+    fetchAuthor,
+    fetchUnpaginateCategory,
+  } = useApiContext();
+
+  // States
+  const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [price, setPrice] = useState(0);
+  const [sortOrder, setSortOrder] = useState("");
+
+  const [selectedCategory, setSelectedCategory] = useState(
+    () => localStorage.getItem("selectedCategory") || "all",
+  );
+
+  const [selectedSubCategory, setSelectedSubCategory] = useState(
+    () => localStorage.getItem("selectedSubCategory") || "all",
+  );
 
   // Scroll Fix for Category & SubCategory
   useEffect(() => {
@@ -39,53 +64,53 @@ const Product = () => {
     };
   }, []);
 
-  const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [authors, setAuthors] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState("");
-
-  const [price, setPrice] = useState(0);
-  const [sortOrder, setSortOrder] = useState("");
-
-  const minPrice =
-    products.length > 0
-      ? Math.min(...products.map((item) => Number(item.price)))
-      : 0;
-
-  const maxPrice =
-    products.length > 0
-      ? Math.max(...products.map((item) => Number(item.price)))
-      : 0;
-
+  // Fetch API Data
   useEffect(() => {
-    setLoading(true);
+    const loadData = async () => {
+      setLoading(true);
 
-    const loadData = () => {
-      setProducts(ProductArray);
-      setCategories(categoriesArray);
-      setAuthors(AuthorsArray);
-
-      const highestPrice = Math.max(
-        ...ProductArray.map((item) => Number(item.price)),
-      );
-
-      setPrice(highestPrice);
-
-      setLoading(false);
+      try {
+        await Promise.all([
+          fetchBooks(),
+          fetchAuthor(),
+          fetchUnpaginateCategory(),
+        ]);
+      } catch (error) {
+        console.error("Error fetching book data:", error);
+      } finally {
+        setLoading(false);
+      }
     };
 
     loadData();
-  }, []);
+  }, [fetchAuthor, fetchBooks, fetchUnpaginateCategory]);
 
-  const [selectedCategory, setSelectedCategory] = useState(() => {
-    return localStorage.getItem("selectedCategory") || "all";
-  });
+  // Safe API arrays
+  const bookList = Array.isArray(books) ? books : [];
+  const authorList = Array.isArray(author) ? author : [];
+  const categoryList = Array.isArray(unpaginate_category)
+    ? unpaginate_category
+    : [];
 
-  const [selectedSubCategory, setSelectedSubCategory] = useState(() => {
-    return localStorage.getItem("selectedSubCategory") || "all";
-  });
+  // Price Range
+  const minPrice =
+    bookList.length > 0
+      ? Math.min(...bookList.map((item) => Number(item.price) || 0))
+      : 0;
 
+  const maxPrice =
+    bookList.length > 0
+      ? Math.max(...bookList.map((item) => Number(item.price) || 0))
+      : 0;
+
+  // Set maximum price after API data loads
+  useEffect(() => {
+    if (bookList.length > 0) {
+      setPrice(maxPrice);
+    }
+  }, [bookList.length, books, maxPrice]);
+
+  // LocalStorage Category Change
   useEffect(() => {
     const handleStorageChange = (e) => {
       if (e.detail?.category) {
@@ -101,6 +126,7 @@ const Product = () => {
     };
   }, []);
 
+  // Sync Category from LocalStorage
   useEffect(() => {
     setSelectedCategory(localStorage.getItem("selectedCategory") || "all");
 
@@ -109,79 +135,95 @@ const Product = () => {
     );
   }, []);
 
-  const activeCategory = categories.find(
+  // Active Category
+  const activeCategory = categoryList.find(
     (cat) => String(cat.id) === String(selectedCategory),
   );
 
-  const filteredProducts = products
+  // Get Author Name from Author API
+  const getAuthorName = (book) => {
+    const authorId = book.author?.id;
+
+    const authorData = authorList.find(
+      (item) => String(item.id) === String(authorId),
+    );
+
+    // Check whether book title is English
+    const isEnglish = /^[A-Za-z0-9\s.,'"():&-]+$/.test(book.title || "");
+
+    return isEnglish
+      ? authorData?.english_name || book.author?.name
+      : book.author?.name || authorData?.name;
+  };
+
+  // Filter and Sort Books
+  const filteredProducts = bookList
     .filter((item) => {
+      // Category Filter
       const categoryMatch =
         selectedCategory === "all" ||
-        String(item.categoryId) === String(selectedCategory);
+        String(item.category?.id) === String(selectedCategory);
 
-      const subCategoryMatch =
-        selectedSubCategory === "all" ||
-        item.subCategory === selectedSubCategory;
+      // Your current Book API has no subCategory field
+      const subCategoryMatch = selectedSubCategory === "all";
 
-      const authorName =
-        AuthorsArray.find((author) => author.id === item.authorId)?.name || "";
+      // Author Search
+      const authorName = getAuthorName(item) || "";
 
       const searchMatch =
-        item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (item.title || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
         authorName.toLowerCase().includes(searchTerm.toLowerCase());
 
-      const priceMatch = item.price <= price;
+      // Price Filter
+      const priceMatch = Number(item.price) <= price;
 
-      return categoryMatch && subCategoryMatch && searchMatch && priceMatch;
+      return (
+        item.status &&
+        categoryMatch &&
+        subCategoryMatch &&
+        searchMatch &&
+        priceMatch
+      );
     })
     .sort((a, b) => {
       if (sortOrder === "price-low") {
-        return a.price - b.price;
+        return Number(a.price) - Number(b.price);
       }
 
       if (sortOrder === "price-high") {
-        return b.price - a.price;
+        return Number(b.price) - Number(a.price);
       }
 
       if (sortOrder === "name-a-z") {
-        return a.title.localeCompare(b.title);
+        return (a.title || "").localeCompare(b.title || "");
       }
 
       if (sortOrder === "name-z-a") {
-        return b.title.localeCompare(a.title);
+        return (b.title || "").localeCompare(a.title || "");
       }
 
       return 0;
     });
 
-  useEffect(() => {
-    setSelectedSubCategory("all");
-  }, [selectedCategory]);
-
+  // Clear All Filters
   const handleClearFilters = () => {
     setSearchTerm("");
+    setSelectedCategory("all");
+    setSelectedSubCategory("all");
+    setSortOrder("");
+    setPrice(maxPrice);
 
-    // clear category
+    localStorage.removeItem("selectedCategory");
+    localStorage.removeItem("selectedSubCategory");
+  };
+
+  // All Categories
+  const handleAllCategories = () => {
     setSelectedCategory("all");
     setSelectedSubCategory("all");
 
-    // clear sorting
-    setSortOrder("");
-
-    // reset price slider to maximum price
-    setPrice(maxPrice);
-
-    // clear localStorage
-    localStorage.removeCart("selectedCategory");
-    localStorage.removeCart("selectedSubCategory");
-  };
-
-  const getAuthorName = (book) => {
-    const author = authors.find((item) => item.id === book.authorId);
-
-    return /^[A-Za-z0-9\s.,'"():&-]+$/.test(book.title)
-      ? author?.englishName
-      : author?.name;
+    localStorage.removeItem("selectedCategory");
+    localStorage.removeItem("selectedSubCategory");
   };
 
   return (
@@ -226,7 +268,7 @@ const Product = () => {
                       Showing{" "}
                       <span>
                         {filteredProducts.length > 0 ? 1 : 0}-
-                        {filteredProducts.length} of {products.length}
+                        {filteredProducts.length} of {books.length}
                       </span>{" "}
                       results
                     </p>
@@ -283,7 +325,7 @@ const Product = () => {
                   </div>
                 ) : filteredProducts.length === 0 ? (
                   <div className="col-12 text-center">
-                    <h4 style={{ color: "#d16655", marginTop: "20px" }}>
+                    <h4 style={{ color: "#FF3333", marginTop: "20px" }}>
                       No Product Found 😔
                     </h4>
                   </div>
@@ -310,7 +352,7 @@ const Product = () => {
                         >
                           <div className="product-img">
                             <img
-                              src={book.img}
+                              src={book.image}
                               alt="product"
                               style={{ height: "320px" }}
                             />
@@ -389,7 +431,7 @@ const Product = () => {
                               />
                             </div>
 
-                            <ul className="post-box">
+                            {/* <ul className="post-box">
                               {book.badge.map((tag, idx) => (
                                 <li
                                   key={idx}
@@ -400,6 +442,10 @@ const Product = () => {
                                     : convertBanglaPercentage(tag)}
                                 </li>
                               ))}
+                            </ul> */}
+                            <ul className="post-box">
+                              <li className="২৫">হট</li>
+                              <li>২৫%</li>
                             </ul>
                           </div>
 
@@ -417,7 +463,7 @@ const Product = () => {
                                     className="fw-normal"
                                     style={{ fontSize: "18px" }}
                                   >
-                                    ৳{convertToBanglaNumber(book.oldPrice)}
+                                    ৳{convertToBanglaNumber(book.old_price)}
                                   </del>
                                 </li>
                                 <li
@@ -617,13 +663,7 @@ const Product = () => {
                       <ul className="wp-block-categories-list scroll-category">
                         <li
                           className={`cat-item ${selectedCategory === "all" ? "active" : ""}`}
-                          onClick={() => {
-                            setSelectedCategory("all");
-                            setSelectedSubCategory("all");
-
-                            localStorage.removeCart("selectedCategory");
-                            localStorage.removeCart("selectedSubCategory");
-                          }}
+                          onClick={handleAllCategories}
                         >
                           <Link to="#" className="fs-5">
                             {/* All Categories */}
@@ -631,38 +671,42 @@ const Product = () => {
                           </Link>
                         </li>
 
-                        {categories.map((cat) => (
-                          <li
-                            key={cat.id}
-                            // className={`cat-item ${
-                            //   selectedCategory === cat.id ? "active" : ""
-                            // }`}
-                            className={`cat-item  ${
-                              String(selectedCategory) === String(cat.id)
-                                ? "active"
-                                : ""
-                            }`}
-                            style={{ cursor: "pointer" }}
-                            // onClick={() => {
-                            //   setSelectedCategory(cat.id);
-                            //   setSelectedSubCategory("all");
-                            // }}
-                            onClick={() => {
-                              setSelectedCategory(cat.id);
-                              setSelectedSubCategory("all");
+                        {unpaginate_category &&
+                          unpaginate_category.map((cat) => (
+                            <li
+                              key={cat.id}
+                              // className={`cat-item ${
+                              //   selectedCategory === cat.id ? "active" : ""
+                              // }`}
+                              className={`cat-item  ${
+                                String(selectedCategory) === String(cat.id)
+                                  ? "active"
+                                  : ""
+                              }`}
+                              style={{ cursor: "pointer" }}
+                              // onClick={() => {
+                              //   setSelectedCategory(cat.id);
+                              //   setSelectedSubCategory("all");
+                              // }}
+                              onClick={() => {
+                                setSelectedCategory(cat.id);
+                                setSelectedSubCategory("all");
 
-                              localStorage.setItem("selectedCategory", cat.id);
-                              localStorage.setItem(
-                                "selectedSubCategory",
-                                "all",
-                              );
-                            }}
-                          >
-                            <Link to="#" className=" fs-5">
-                              {cat.name}
-                            </Link>
-                          </li>
-                        ))}
+                                localStorage.setItem(
+                                  "selectedCategory",
+                                  cat.id,
+                                );
+                                localStorage.setItem(
+                                  "selectedSubCategory",
+                                  "all",
+                                );
+                              }}
+                            >
+                              <Link to="#" className=" fs-5">
+                                {cat.name}
+                              </Link>
+                            </li>
+                          ))}
                       </ul>
                     </div>
                   </div>
@@ -704,13 +748,13 @@ const Product = () => {
                     </div>
                   </div>
                 </div>
-
+                {/*                 
                 <div
                   className="widget product-sidebar wow animate__fadeInUp"
                   data-wow-delay="0.60s"
                 >
                   <h3 className="widget_title title-shep fs-5 fw-normal">
-                    {/* top Books This Week */}
+                    top Books This Week
                     সাপ্তাহিক জনপ্রিয় বইসমূহ
                   </h3>
                   <div className="recent-post-wrap">
@@ -810,11 +854,11 @@ const Product = () => {
                       data-wow-delay="0.70s"
                       to="#"
                     >
-                      {/* View More */}
+                      View More
                       আরও দেখুন
                     </Link>
                   </div>
-                </div>
+                </div> */}
               </aside>
             </div>
           </div>

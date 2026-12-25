@@ -108,7 +108,7 @@ const Profile = ({ c_user }) => {
                       Email:
                       <Link to="#!" className="text-primary fw-semibold">
                         {" "}
-                        rony@gmail.com
+                        rakib@gmail.com
                       </Link>
                     </p>
                   </div>

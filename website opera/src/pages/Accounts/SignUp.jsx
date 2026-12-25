@@ -263,27 +263,6 @@ const SignUp = () => {
                       </Form.Group>
 
                       {/* Upazila */}
-                      {/* <div className="form-group mb-3">
-                        <label htmlFor="upazila">
-                          Upazila <span className="required">*</span>
-                        </label>
-
-                        <select
-                          id="upazila"
-                          name="upazila"
-                          required
-                          defaultValue=""
-                        >
-                          <option value="" disabled>
-                            Select
-                          </option>
-                          <option value="kaliganj">Kaliganj</option>
-                          <option value="savar">Savar</option>
-                          <option value="dhamrai">Dhamrai</option>
-                          <option value="keraniganj">Keraniganj</option>
-                        </select>
-                      </div> */}
-
                       <Form.Group className="form-group mb-3 ">
                         <Form.Label>
                           Upazila<span className="text-danger">*</span>
@@ -363,20 +342,6 @@ const SignUp = () => {
                       </Form.Group>
 
                       {/* Phone */}
-                      {/* <div className="form-group mb-3">
-                        <label htmlFor="phone">
-                          Phone <span className="required">*</span>
-                        </label>
-
-                        <input
-                          type="tel"
-                          id="phone"
-                          name="phone"
-                          className="autofill-bg"
-                          // defaultValue="01609857822"
-                          required
-                        />
-                      </div> */}
                       <Form.Group className="form-group mb-3 ">
                         <Form.Label>
                           Phone<span className="text-danger">*</span>
@@ -399,40 +364,6 @@ const SignUp = () => {
                       </Form.Group>
 
                       {/* Password */}
-                      {/* <div className="form-group mb-4">
-                        <label htmlFor="password">
-                          Password <span className="required">*</span>
-                        </label>
-
-                        <input
-                          type="password"
-                          id="password"
-                          name="password"
-                          required
-                        />
-                      </div> */}
-                      {/* <Form.Group className="form-group mb-3">
-                        <Form.Label>
-                          Password
-                          <span className="text-danger mb-0 pb-0">*</span>
-                        </Form.Label>
-                        <InputGroup hasValidation>
-                          <Form.Control
-                            type="password"
-                            name="password"
-                            id="password"
-                            value={values.password}
-                            onChange={handleChange}
-                            isInvalid={!!touched.password && !!errors.password}
-                            isValid={touched.password && !errors.password}
-                            className="form-control my-0"
-                            autoComplete="on"
-                          />
-                          <Form.Control.Feedback type="invalid">
-                            {errors.password}
-                          </Form.Control.Feedback>
-                        </InputGroup>
-                      </Form.Group> */}
                       <Form.Group className="form-group mb-3">
                         <Form.Label>
                           Password<span className="text-danger">*</span>

@@ -25,8 +25,11 @@ const initialState = {
   category: [],
   unpaginate_category: [],
 
-  book: [],
-  unpaginate_book: [],
+  books: [],
+  unpaginate_books: [],
+
+  author: [],
+  unpaginate_author: [],
 
   // Blog Module
   blog: [],
@@ -37,8 +40,8 @@ const initialState = {
   unpaginate_contact: [],
 
   // Settings Module
-  delivery_type: [],
-  unpaginate_delivery_type: [],
+  deliveryType: [],
+  unpaginate_deliveryType: [],
 
   client: [],
   unpaginate_client: [],
@@ -61,11 +64,14 @@ const ApiContext = ({ children }) => {
     upazila: `${process.env.REACT_APP_BASE_URL}/address_api/upazilas/`,
 
     // Product module
-    category: `${process.env.REACT_APP_BASE_URL}/product_api/category/`,
-    unpaginateCategory: `${process.env.REACT_APP_BASE_URL}/product_api/unpaginate_category/`,
+    category: `${process.env.REACT_APP_BASE_URL}/book_api/category/`,
+    unpaginateCategory: `${process.env.REACT_APP_BASE_URL}/book_api/unpaginate_category/`,
 
-    book: `${process.env.REACT_APP_BASE_URL}/book_api/book/`,
-    unpaginateBook: `${process.env.REACT_APP_BASE_URL}/book_api/unpaginate_book/`,
+    books: `${process.env.REACT_APP_BASE_URL}/book_api/book/`,
+    unpaginateBooks: `${process.env.REACT_APP_BASE_URL}/book_api/unpaginate_book/`,
+
+    author: `${process.env.REACT_APP_BASE_URL}/author_api/author/`,
+    unpaginateAuthor: `${process.env.REACT_APP_BASE_URL}/author_api/unpaginate_author/`,
 
     // Blog Module
     blog: `${process.env.REACT_APP_BASE_URL}/blog_api/blog/`,
@@ -144,14 +150,24 @@ const ApiContext = ({ children }) => {
     [fetchData, urls.unpaginateCategory],
   );
 
-  const fetchBook = useCallback(
-    () => fetchData(urls.book, "SET_API_Book"),
-    [fetchData, urls.book],
+  const fetchBooks = useCallback(
+    () => fetchData(urls.books, "SET_API_BOOKS"),
+    [fetchData, urls.books],
   );
 
-  const fetchUnpaginateBook = useCallback(
-    () => fetchData(urls.unpaginateBook, "SET_API_UNPAGINATE_Book"),
-    [fetchData, urls.unpaginateBook],
+  const fetchUnpaginateBooks = useCallback(
+    () => fetchData(urls.unpaginateBooks, "SET_API_UNPAGINATE_BOOKS"),
+    [fetchData, urls.unpaginateBooks],
+  );
+
+  const fetchAuthor = useCallback(
+    () => fetchData(urls.author, "SET_API_AUTHOR"),
+    [fetchData, urls.author],
+  );
+
+  const fetchUnpaginateAuthor = useCallback(
+    () => fetchData(urls.unpaginateAuthor, "SET_API_UNPAGINATE_AUTHOR"),
+    [fetchData, urls.unpaginateAuthor],
   );
 
   // Blog Module
@@ -178,16 +194,13 @@ const ApiContext = ({ children }) => {
 
   // Settings Module
   const fetchDeliveryType = useCallback(
-    () => fetchData(urls.deliveryType, "SET_API_DELIVERY_TYPE"),
+    () => fetchData(urls.deliveryType, "SET_API_DELIVERYTYPE"),
     [fetchData, urls.deliveryType],
   );
 
   const fetchUnpaginateDeliveryType = useCallback(
     () =>
-      fetchData(
-        urls.unpaginateDeliveryType,
-        "SET_API_UNPAGINATE_DELIVERY_TYPE",
-      ),
+      fetchData(urls.unpaginateDeliveryType, "SET_API_UNPAGINATE_DELIVERYTYPE"),
     [fetchData, urls.unpaginateDeliveryType],
   );
 
@@ -253,8 +266,11 @@ const ApiContext = ({ children }) => {
 
         fetchCategory,
         fetchUnpaginateCategory,
-        fetchBook,
-        fetchUnpaginateBook,
+        fetchBooks,
+        fetchUnpaginateBooks,
+
+        fetchAuthor,
+        fetchUnpaginateAuthor,
 
         fetchDeliveryType,
         fetchUnpaginateDeliveryType,

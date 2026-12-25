@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import styled from "styled-components";
 import { Link, useParams } from "react-router-dom";
 
@@ -6,11 +6,12 @@ import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
 
 import convertToBanglaNumber from "../../components/banglaConvert/convertToBanglaNumber.jsx";
-import convertBanglaPercentage from "../../components/banglaConvert/convertBanglaPercentage.jsx";
+// import convertBanglaPercentage from "../../components/banglaConvert/convertBanglaPercentage.jsx";
 
-import authorArray from "../../DataJS/authors.js";
-import ProductArray from "../../../src/DataJS/Products.js";
+// import authorArray from "../../DataJS/authors.js";
+// import ProductArray from "../../../src/DataJS/Products.js";
 import { useCartContext } from "../../context/CartContext.jsx";
+import { useApiContext } from "../../context/ApiContext.jsx";
 
 const AuthorDetails = () => {
   const {
@@ -22,20 +23,34 @@ const AuthorDetails = () => {
     wishlist,
   } = useCartContext();
 
-  const [products, setProducts] = useState([]);
-  const [authors, setAuthors] = useState([]);
+  // data fetching
+  const { books, author, fetchBooks, fetchAuthor } = useApiContext();
+  // const [products, setProducts] = useState([]);
+  // const [authors, setAuthors] = useState([]);
   const { id } = useParams();
 
   useEffect(() => {
-    setProducts(ProductArray);
-    setAuthors(authorArray);
-  }, []);
+    fetchBooks();
+    fetchAuthor();
+  }, [fetchAuthor, fetchBooks]);
 
-  const findAuthDetails = authors.find((auth) => auth.id === parseInt(id));
+  // useEffect(() => {
+  //   setProducts(ProductArray);
+  //   setAuthors(authorArray);
+  // }, []);
 
-  const authorBooks = products.filter(
-    (book) => book.authorId === findAuthDetails?.id,
-  );
+  // const findAuthDetails = author.find((auth) => auth.id === parseInt(id));
+
+  // const authorBooks = books.filter(
+  //   (book) => book.authorId === findAuthDetails?.id,
+  // );
+
+  // Find Author Details
+  const findAuthDetails = author?.find((auth) => auth.id === Number(id));
+
+  // Find Books By Author
+  const authorBooks =
+    books?.filter((book) => book.author?.id === Number(id)) || [];
 
   // =======
   // const findAuthDetails = authors.find((auth) => auth.id === Number(id));
@@ -89,7 +104,7 @@ const AuthorDetails = () => {
             <div className="col-xl-5 col-lg-6">
               <div className="author-img">
                 <img
-                  src={findAuthDetails && findAuthDetails.img}
+                  src={findAuthDetails && findAuthDetails.image}
                   alt="author imagee"
                 />
               </div>
@@ -103,7 +118,7 @@ const AuthorDetails = () => {
                   className="text text-justify fw-normal fs-5"
                   style={{ textAlign: "justify", fontFamily: "Chayalipi" }}
                 >
-                  {findAuthDetails && findAuthDetails.description[0]}
+                  {findAuthDetails && findAuthDetails.details}
                 </p>
                 {/* <p className="text">
                   {findAuthDetails && findAuthDetails.description[1]}
@@ -168,7 +183,7 @@ const AuthorDetails = () => {
               {findAuthDetails && findAuthDetails.name} রচিত বইসমূহ
             </h2> */}
             <h2 className="sec-title title-anime__title fw-normal">
-              {/^[A-Za-z]/.test(findAuthDetails?.englishName || "")
+              {/^[A-Za-z]/.test(findAuthDetails?.english_name || "")
                 ? findAuthDetails?.name
                 : findAuthDetails?.name}{" "}
               রচিত বইসমূহ
@@ -184,15 +199,24 @@ const AuthorDetails = () => {
           <div className="row g-4">
             {authorBooks.length > 0 ? (
               authorBooks.map((book) => {
-                const author = authors.find((a) => a.id === book.authorId);
+                // const authorData = author.find((a) => a.id === book.authorId);
 
-                const isEnglishBook = /^[A-Za-z0-9\s.,'":()&-]+$/.test(
-                  book.title,
+                // const isEnglishBook = /^[A-Za-z0-9\s.,'":()&-]+$/.test(
+                //   book.title,
+                // );
+
+                // const authorName = isEnglishBook
+                //   ? authorData?.englishName
+                //   : authorData?.name;
+                const authorData = author?.find(
+                  (a) => a.id === book.author?.id,
                 );
 
-                const authorName = isEnglishBook
-                  ? author?.englishName
-                  : author?.name;
+                const authorName = /^[A-Za-z]/.test(book.title)
+                  ? authorData?.english_name ||
+                    authorData?.englishName ||
+                    authorData?.name
+                  : book.author?.name;
 
                 const isWishlisted = wishlist.some(
                   (item) => item.id === book.id,
@@ -210,7 +234,7 @@ const AuthorDetails = () => {
                     >
                       <div className="product-img">
                         <img
-                          src={book.img}
+                          src={book.image}
                           alt="product imagee"
                           style={{
                             height: "300px",
@@ -286,7 +310,7 @@ const AuthorDetails = () => {
                           />
                         </div>
 
-                        <ul className="post-box">
+                        {/* <ul className="post-box">
                           {book.badge.map((tag, idx) => (
                             <li
                               key={idx}
@@ -297,6 +321,10 @@ const AuthorDetails = () => {
                                 : convertBanglaPercentage(tag)}
                             </li>
                           ))}
+                        </ul> */}
+                        <ul className="post-box">
+                          <li className="২৫">হট</li>
+                          <li>২৫%</li>
                         </ul>
                       </div>
                       <div className="product-content">
@@ -310,7 +338,7 @@ const AuthorDetails = () => {
                                 className="fw-normal"
                                 style={{ fontSize: "18px" }}
                               >
-                                ৳{convertToBanglaNumber(book.oldPrice)}
+                                ৳{convertToBanglaNumber(book.old_price)}
                               </del>
                             </li>
                             <li

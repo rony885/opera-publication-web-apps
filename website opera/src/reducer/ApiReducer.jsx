@@ -24,7 +24,7 @@ const ApiReducer = (state, action) => {
         isError: false,
       };
 
-    // Book module
+    // Books module
     case "SET_API_CATEGORY":
       return {
         ...state,
@@ -41,19 +41,36 @@ const ApiReducer = (state, action) => {
         isError: false,
       };
 
-    case "SET_API_Book":
+    case "SET_API_BOOKS":
       return {
         ...state,
         isLoading: false,
-        book: action.payload,
+        books: action.payload,
         isError: false,
       };
 
-    case "SET_API_UNPAGINATE_Book":
+    case "SET_API_UNPAGINATE_BOOKS":
       return {
         ...state,
         isLoading: false,
-        unpaginate_book: action.payload,
+        unpaginate_books: action.payload,
+        isError: false,
+      };
+
+    // Author Module
+    case "SET_API_AUTHOR":
+      return {
+        ...state,
+        isLoading: false,
+        author: action.payload,
+        isError: false,
+      };
+
+    case "SET_API_UNPAGINATE_AUTHOR":
+      return {
+        ...state,
+        isLoading: false,
+        unpaginate_author: action.payload,
         isError: false,
       };
 
@@ -92,19 +109,19 @@ const ApiReducer = (state, action) => {
       };
 
     // Settings Module
-    case "SET_API_DELIVERY_TYPE":
+    case "SET_API_DELIVERYTYPE":
       return {
         ...state,
         isLoading: false,
-        delivery_type: action.payload,
+        deliveryType: action.payload,
         isError: false,
       };
 
-    case "SET_API_UNPAGINATE_DELIVERY_TYPE":
+    case "SET_API_UNPAGINATE_DELIVERYTYPE":
       return {
         ...state,
         isLoading: false,
-        unpaginate_delivery_type: action.payload,
+        unpaginate_deliveryType: action.payload,
         isError: false,
       };
 

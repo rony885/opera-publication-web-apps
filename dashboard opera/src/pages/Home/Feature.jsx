@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Footer from "../../components/Footer";
 import { Link } from "react-router-dom";
 import "@iconify-icon/react";
@@ -6,7 +6,6 @@ import Tooltip from "@mui/material/Tooltip";
 
 import axios from "axios";
 import { useApiContext } from "../../context/ApiContext";
-import { useState } from "react";
 
 const Feature = () => {
   const {
@@ -31,7 +30,7 @@ const Feature = () => {
     setReceivedId(id);
   };
 
-  const deleteSlider = async (id) => {
+  const deleteFeature = async (id) => {
     await axios.delete(
       `${process.env.REACT_APP_BASE_URL}/home_api/unpaginate_feature/${id}/`,
     );
@@ -99,7 +98,7 @@ const Feature = () => {
                                   <img
                                     // src="/assets/images/product/p-1.png"
                                     src={item.feature_image_one}
-                                    alt=""
+                                    alt="Img"
                                     className="avatar-md"
                                   />
                                 </div>
@@ -233,7 +232,7 @@ const Feature = () => {
                     <button
                       type="button"
                       className="btn btn-danger"
-                      onClick={() => deleteSlider(receivedId)}
+                      onClick={() => deleteFeature(receivedId)}
                     >
                       Delete
                     </button>

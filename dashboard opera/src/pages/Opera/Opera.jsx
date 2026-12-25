@@ -3,10 +3,10 @@ import styled from "styled-components";
 import Footer from "../../components/Footer";
 import { Link, useParams } from "react-router-dom";
 
-import JoditEditor from "jodit-react";
 import { Formik, Form as FormikForm } from "formik";
-import Form from "react-bootstrap/Form";
 import InputGroup from "react-bootstrap/InputGroup";
+import Form from "react-bootstrap/Form";
+import JoditEditor from "jodit-react";
 import * as yup from "yup";
 import axios from "axios";
 
@@ -17,9 +17,9 @@ const schema = yup.object().shape({
   features_two: yup.string().required("Features Two is a required field!"),
   features_three: yup.string().required("Features Three is a required field!"),
   features_four: yup.string().required("Features Four is a required field!"),
-  opera_video: yup.string(),
-  description: yup.string(),
-  image: yup.mixed(),
+  description: yup.mixed().required("Description Four is a required field!"),
+  image: yup.mixed().required("Image is a required field!"),
+  opera_video: yup.mixed().required("Video is a required field!"),
 });
 
 const validate = (values) => {
@@ -28,13 +28,13 @@ const validate = (values) => {
 };
 
 const Opera = () => {
-  const editor = useRef(null);
-  const [content, setContent] = useState("");
-
   const [message, setMessage] = useState();
   const [item, setItem] = useState({});
   const { id } = useParams();
   // const navigate = useNavigate();
+
+  const editor = useRef(null);
+  const [content, setContent] = useState("");
 
   const [showImage, setShowImage] = useState(null);
   const onImageChange = (event) => {
@@ -52,15 +52,16 @@ const Opera = () => {
     features_two: item.features_two ? item.features_two : "",
     features_three: item.features_three ? item.features_three : "",
     features_four: item.features_four ? item.features_four : "",
-    opera_video: item.opera_video ? item.opera_video : "",
     description: item.description ? item.description : "",
     image: item.image ? item.image : "",
+    opera_video: item.opera_video ? item.opera_video : "",
   };
 
-  const UpdateOperaSectFunc = async (values) => {
+  const UpdateOperaSectionFunc = async (values) => {
     let formfield = new FormData();
 
     formfield.append("status", values.status === "true");
+    formfield.append("pub_date", values.pub_date);
     formfield.append("title", values.title);
     formfield.append("features_one", values.features_one);
     formfield.append("features_two", values.features_two);
@@ -73,7 +74,7 @@ const Opera = () => {
     }
 
     await axios({
-      method: "PUT",
+      method: "PATCH",
       url: `${process.env.REACT_APP_BASE_URL}/opera_api/unpaginate_opera_section/1/`,
       data: formfield,
     })
@@ -82,7 +83,7 @@ const Opera = () => {
           response.success,
           "Opera Section is successfully updated...",
         );
-        // navigate("/blogs");
+        // navigate("/opera");
         window.location.reload(false);
       })
       .catch((error) => {
@@ -90,13 +91,13 @@ const Opera = () => {
       });
   };
 
-  const submitUpdateOperaSectForm = async (
+  const submitUpdateOperaSectionForm = async (
     values,
     { setErrors, setSubmitting, resetForm },
   ) => {
     try {
       setSubmitting(true);
-      await UpdateOperaSectFunc(values);
+      await UpdateOperaSectionFunc(values);
       setSubmitting(false);
       // resetForm();
     } catch (error) {
@@ -146,7 +147,7 @@ const Opera = () => {
                     enableReinitialize={true}
                     initialValues={updatedValues}
                     validationSchema={schema}
-                    onSubmit={submitUpdateOperaSectForm}
+                    onSubmit={submitUpdateOperaSectionForm}
                     validate={validate}
                   >
                     {({
@@ -160,7 +161,7 @@ const Opera = () => {
                     }) => (
                       <FormikForm noValidate onSubmit={(e) => handleSubmit(e)}>
                         <div className="row">
-                          <div className="col-lg-4">
+                          <div className="col-lg-12 mb-3">
                             <Form.Group className="form-outline mb-3">
                               <Form.Label>
                                 Title
@@ -175,7 +176,7 @@ const Opera = () => {
                                   onChange={handleChange}
                                   isInvalid={!!touched.title && !!errors.title}
                                   isValid={touched.title && !errors.title}
-                                  classname="form-control mb-0"
+                                  className="form-control mb-0"
                                 />
                                 <Form.Control.Feedback type="invalid">
                                   {errors.title}
@@ -183,189 +184,12 @@ const Opera = () => {
                               </InputGroup>
                             </Form.Group>
                           </div>
-
-                          <div className="col-lg-4">
-                            <Form.Group className="form-outline mb-3">
-                              <Form.Label>
-                                Opera Video
-                                <span className="text-danger">*</span>
-                              </Form.Label>
-                              <InputGroup hasValidation>
-                                <Form.Control
-                                  type="text"
-                                  name="opera_video"
-                                  id="opera_video"
-                                  value={values.opera_video}
-                                  onChange={handleChange}
-                                  isInvalid={
-                                    !!touched.opera_video &&
-                                    !!errors.opera_video
-                                  }
-                                  isValid={
-                                    touched.opera_video && !errors.opera_video
-                                  }
-                                  classname="form-control mb-0"
-                                />
-                                <Form.Control.Feedback type="invalid">
-                                  {errors.opera_video}
-                                </Form.Control.Feedback>
-                              </InputGroup>
-                            </Form.Group>
-                          </div>
-
-                          <div className="col-lg-4">
-                            <Form.Group className="form-outline mb-3">
-                              <Form.Label>
-                                status<span></span>
-                              </Form.Label>
-                              <InputGroup hasValidation>
-                                <Form.Select
-                                  name="status"
-                                  id="status"
-                                  value={values.status}
-                                  onChange={handleChange}
-                                  isInvalid={
-                                    !!touched.status && !!errors.status
-                                  }
-                                  isValid={touched.status && !errors.status}
-                                  className="form-control mb-0"
-                                >
-                                  <option value="">Select</option>
-                                  <option value={`${true}`}>Active</option>
-                                  <option value={`${false}`}>Inactive</option>
-                                </Form.Select>
-                                <Form.Control.Feedback type="invalid">
-                                  {errors.status}
-                                </Form.Control.Feedback>
-                              </InputGroup>
-                            </Form.Group>
-                          </div>
                         </div>
-
                         <div className="row">
-                          <div className="col-lg-3">
-                            <Form.Group className="form-outline mb-3">
-                              <Form.Label>
-                                Features One
-                                <span className="text-danger">*</span>
-                              </Form.Label>
-                              <InputGroup hasValidation>
-                                <Form.Control
-                                  type="text"
-                                  name="features_one"
-                                  id="features_one"
-                                  value={values.features_one}
-                                  onChange={handleChange}
-                                  isInvalid={
-                                    !!touched.features_one &&
-                                    !!errors.features_one
-                                  }
-                                  isValid={
-                                    touched.features_one && !errors.features_one
-                                  }
-                                  classname="form-control mb-0"
-                                />
-                                <Form.Control.Feedback type="invalid">
-                                  {errors.features_one}
-                                </Form.Control.Feedback>
-                              </InputGroup>
-                            </Form.Group>
-                          </div>
-
-                          <div className="col-lg-3">
-                            <Form.Group className="form-outline mb-3">
-                              <Form.Label>
-                                Features Two
-                                <span className="text-danger">*</span>
-                              </Form.Label>
-                              <InputGroup hasValidation>
-                                <Form.Control
-                                  type="text"
-                                  name="features_two"
-                                  id="features_two"
-                                  value={values.features_two}
-                                  onChange={handleChange}
-                                  isInvalid={
-                                    !!touched.features_two &&
-                                    !!errors.features_two
-                                  }
-                                  isValid={
-                                    touched.features_two && !errors.features_two
-                                  }
-                                  classname="form-control mb-0"
-                                />
-                                <Form.Control.Feedback type="invalid">
-                                  {errors.features_two}
-                                </Form.Control.Feedback>
-                              </InputGroup>
-                            </Form.Group>
-                          </div>
-
-                          <div className="col-lg-3">
-                            <Form.Group className="form-outline mb-3">
-                              <Form.Label>
-                                Features Three
-                                <span className="text-danger">*</span>
-                              </Form.Label>
-                              <InputGroup hasValidation>
-                                <Form.Control
-                                  type="text"
-                                  name="features_three"
-                                  id="features_three"
-                                  value={values.features_three}
-                                  onChange={handleChange}
-                                  isInvalid={
-                                    !!touched.features_three &&
-                                    !!errors.features_three
-                                  }
-                                  isValid={
-                                    touched.features_three &&
-                                    !errors.features_three
-                                  }
-                                  classname="form-control mb-0"
-                                />
-                                <Form.Control.Feedback type="invalid">
-                                  {errors.features_three}
-                                </Form.Control.Feedback>
-                              </InputGroup>
-                            </Form.Group>
-                          </div>
-                          <div className="col-lg-3">
-                            <Form.Group className="form-outline mb-3">
-                              <Form.Label>
-                                Features Four
-                                <span className="text-danger">*</span>
-                              </Form.Label>
-                              <InputGroup hasValidation>
-                                <Form.Control
-                                  type="text"
-                                  name="features_four"
-                                  id="features_four"
-                                  value={values.features_four}
-                                  onChange={handleChange}
-                                  isInvalid={
-                                    !!touched.features_four &&
-                                    !!errors.features_four
-                                  }
-                                  isValid={
-                                    touched.features_four &&
-                                    !errors.features_four
-                                  }
-                                  classname="form-control mb-0"
-                                />
-                                <Form.Control.Feedback type="invalid">
-                                  {errors.features_four}
-                                </Form.Control.Feedback>
-                              </InputGroup>
-                            </Form.Group>
-                          </div>
-                        </div>
-
-                        <div className="row">
-                          <div className="col-lg-6">
+                          <div className="col-lg-9 mb-3">
                             <Form.Group className="form-outline mb-0 w-100">
                               <Form.Label>
-                                Descriptions<span></span>
+                                Description<span></span>
                               </Form.Label>
                               <InputGroup hasValidation>
                                 <JoditEditor
@@ -377,6 +201,7 @@ const Opera = () => {
                                     setContent(newContent)
                                   }
                                 />
+
                                 <Form.Control.Feedback type="invalid">
                                   {errors.description}
                                 </Form.Control.Feedback>
@@ -384,7 +209,7 @@ const Opera = () => {
                             </Form.Group>
                           </div>
 
-                          <div className="col-lg-6">
+                          <div className="col-lg-3 mb-3">
                             <Form.Group className="form-outline mb-3 imgDiv divv">
                               <Form.Label>
                                 Image
@@ -426,6 +251,154 @@ const Opera = () => {
                           </div>
                         </div>
 
+                        <div className="row">
+                          <div className="col-lg-3">
+                            <Form.Group className="form-outline mb-3">
+                              <Form.Label>
+                                Features One
+                                <span className="text-danger">*</span>
+                              </Form.Label>
+                              <InputGroup hasValidation>
+                                <Form.Control
+                                  type="text"
+                                  name="features_one"
+                                  id="features_one"
+                                  value={values.features_one}
+                                  onChange={handleChange}
+                                  isInvalid={
+                                    !!touched.features_one &&
+                                    !!errors.features_one
+                                  }
+                                  isValid={
+                                    touched.features_one && !errors.features_one
+                                  }
+                                  className="form-control mb-0"
+                                />
+                                <Form.Control.Feedback type="invalid">
+                                  {errors.features_one}
+                                </Form.Control.Feedback>
+                              </InputGroup>
+                            </Form.Group>
+                          </div>
+                          <div className="col-lg-3">
+                            <Form.Group className="form-outline mb-3">
+                              <Form.Label>
+                                Features Two
+                                <span className="text-danger">*</span>
+                              </Form.Label>
+                              <InputGroup hasValidation>
+                                <Form.Control
+                                  type="text"
+                                  name="features_two"
+                                  id="features_two"
+                                  value={values.features_two}
+                                  onChange={handleChange}
+                                  isInvalid={
+                                    !!touched.features_two &&
+                                    !!errors.features_two
+                                  }
+                                  isValid={
+                                    touched.features_two && !errors.features_two
+                                  }
+                                  className="form-control mb-0"
+                                />
+                                <Form.Control.Feedback type="invalid">
+                                  {errors.features_two}
+                                </Form.Control.Feedback>
+                              </InputGroup>
+                            </Form.Group>
+                          </div>
+                          <div className="col-lg-3">
+                            <Form.Group className="form-outline mb-3">
+                              <Form.Label>
+                                Features Three
+                                <span className="text-danger">*</span>
+                              </Form.Label>
+                              <InputGroup hasValidation>
+                                <Form.Control
+                                  type="text"
+                                  name="features_three"
+                                  id="features_three"
+                                  value={values.features_three}
+                                  onChange={handleChange}
+                                  isInvalid={
+                                    !!touched.features_three &&
+                                    !!errors.features_three
+                                  }
+                                  isValid={
+                                    touched.features_three &&
+                                    !errors.features_three
+                                  }
+                                  className="form-control mb-0"
+                                />
+                                <Form.Control.Feedback type="invalid">
+                                  {errors.features_three}
+                                </Form.Control.Feedback>
+                              </InputGroup>
+                            </Form.Group>
+                          </div>
+                          <div className="col-lg-3">
+                            <Form.Group className="form-outline mb-3">
+                              <Form.Label>
+                                Features Four
+                                <span className="text-danger">*</span>
+                              </Form.Label>
+                              <InputGroup hasValidation>
+                                <Form.Control
+                                  type="text"
+                                  name="features_four"
+                                  id="features_four"
+                                  value={values.features_four}
+                                  onChange={handleChange}
+                                  isInvalid={
+                                    !!touched.features_four &&
+                                    !!errors.features_four
+                                  }
+                                  isValid={
+                                    touched.features_four &&
+                                    !errors.features_four
+                                  }
+                                  className="form-control mb-0"
+                                />
+                                <Form.Control.Feedback type="invalid">
+                                  {errors.features_four}
+                                </Form.Control.Feedback>
+                              </InputGroup>
+                            </Form.Group>
+                          </div>
+                        </div>
+
+                        <div className="row">
+                          <div className="col-lg-3">
+                            <Form.Group className="form-outline mb-3">
+                              <Form.Label>
+                                Video
+                                <span className="text-danger">*</span>
+                              </Form.Label>
+                              <InputGroup hasValidation>
+                                <Form.Control
+                                  type="text"
+                                  name="opera_video"
+                                  id="opera_video"
+                                  value={values.opera_video}
+                                  onChange={handleChange}
+                                  isInvalid={
+                                    !!touched.opera_video &&
+                                    !!errors.opera_video
+                                  }
+                                  isValid={
+                                    touched.opera_video && !errors.opera_video
+                                  }
+                                  className="form-control mb-0"
+                                />
+                                <Form.Control.Feedback type="invalid">
+                                  {errors.opera_video}
+                                </Form.Control.Feedback>
+                              </InputGroup>
+                            </Form.Group>
+                          </div>
+                        </div>
+
                         {/* <div className="d-flex justify-content-end gap-2 my-2">
                     <button type="reset" className="btn btn-danger">
                       Cancel
@@ -435,12 +408,8 @@ const Opera = () => {
                     </button>
                   </div> */}
                         <div className="my-4 d-flex rounded justify-content-end">
-                          <button
-                            className="btn btn-success"
-                            type="submit"
-                            disabled={isSubmitting}
-                          >
-                            {isSubmitting ? "Submitting..." : "Save"}
+                          <button type="submit" className="btn btn-success">
+                            Save Change
                           </button>
                         </div>
 

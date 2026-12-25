@@ -18,8 +18,6 @@ const initialState = {
   // Address Module
   district: [],
   upazila: [],
-  upazilas: [],
-  unions: [],
 
   // Home module
   home: [],
@@ -29,12 +27,17 @@ const initialState = {
   feature: [],
   unpaginate_feature: [],
 
-  // Product module
+  // Book module
   category: [],
   unpaginate_category: [],
-
+  unit_type: [],
+  unpaginate_unit_type: [],
   book: [],
   unpaginate_book: [],
+
+  // Author module
+  authors: [],
+  unpaginate_authors: [],
 
   // Blog Module
   blog: [],
@@ -43,10 +46,12 @@ const initialState = {
   // Opera Module
   opera_section: {},
   unpaginate_opera_section: {},
-  opera_client: [],
-  unpaginate_opera_client: [],
+  count: [],
+  unpaginate_count: [],
   writter_chirkut: [],
   unpaginate_writter_chirkut: [],
+  opera_clients: [],
+  unpaginate_opera_clients: [],
 
   // Contact Module
   contact: [],
@@ -81,24 +86,31 @@ const ApiContext = ({ children }) => {
     feature: `${process.env.REACT_APP_BASE_URL}/home_api/feature/`,
     unpaginate_feature: `${process.env.REACT_APP_BASE_URL}/home_api/unpaginate_feature/`,
 
-    // Product module
-    category: `${process.env.REACT_APP_BASE_URL}/product_api/category/`,
-    unpaginateCategory: `${process.env.REACT_APP_BASE_URL}/product_api/unpaginate_category/`,
-
+    // Product/Book module
+    category: `${process.env.REACT_APP_BASE_URL}/book_api/category/`,
+    unpaginateCategory: `${process.env.REACT_APP_BASE_URL}/book_api/unpaginate_category/`,
+    unitType: `${process.env.REACT_APP_BASE_URL}/book_api/unit_type/`,
+    unpaginateUnitType: `${process.env.REACT_APP_BASE_URL}/book_api/unpaginate_unit_type/`,
     book: `${process.env.REACT_APP_BASE_URL}/book_api/book/`,
     unpaginateBook: `${process.env.REACT_APP_BASE_URL}/book_api/unpaginate_book/`,
+
+    // Author module
+    authors: `${process.env.REACT_APP_BASE_URL}/author_api/author/`,
+    unpaginateAuthors: `${process.env.REACT_APP_BASE_URL}/author_api/unpaginate_author/`,
+
+    // Opera Module
+    operaSection: `${process.env.REACT_APP_BASE_URL}/opera_api/opera_section/1/`,
+    unpaginateOperaSection: `${process.env.REACT_APP_BASE_URL}/unpaginate_opera_section/1/`,
+    count: `${process.env.REACT_APP_BASE_URL}/opera_api/count_opera/`,
+    unpaginateCount: `${process.env.REACT_APP_BASE_URL}/opera_api/unpaginate_count_opera/`,
+    writterChirkut: `${process.env.REACT_APP_BASE_URL}/opera_api/writter_chirkut/`,
+    unpaginateWritterChirkut: `${process.env.REACT_APP_BASE_URL}/opera_api/unpaginate_writter_chirkut/`,
+    operaClients: `${process.env.REACT_APP_BASE_URL}/opera_api/opera_clients/`,
+    unpaginateOperaClients: `${process.env.REACT_APP_BASE_URL}/opera_api/unpaginate_opera_clients/`,
 
     // Blog Module
     blog: `${process.env.REACT_APP_BASE_URL}/blog_api/blog/`,
     unpaginateBlog: `${process.env.REACT_APP_BASE_URL}/blog_api/unpaginate_blog/`,
-
-    // Opera Module
-    operaSection: `${process.env.REACT_APP_BASE_URL}/opera_api/opera_section/1`,
-    unpaginateOperaSection: `${process.env.REACT_APP_BASE_URL}/opera_api/unpaginate_opera_section/1`,
-    operaClient: `${process.env.REACT_APP_BASE_URL}/opera_api/opera_clients/`,
-    unpaginateOperaClient: `${process.env.REACT_APP_BASE_URL}/opera_api/unpaginate_opera_clients/`,
-    writterChirkut: `${process.env.REACT_APP_BASE_URL}/opera_api/writter_chirkut/`,
-    unpaginateWritterChirkut: `${process.env.REACT_APP_BASE_URL}/opera_api/unpaginate_writter_chirkut/`,
 
     // Contact Module
     contact: `${process.env.REACT_APP_BASE_URL}/contact_api/contact/`,
@@ -108,12 +120,12 @@ const ApiContext = ({ children }) => {
     client: `${process.env.REACT_APP_BASE_URL}/settings_api/client/`,
     unpaginateClient: `${process.env.REACT_APP_BASE_URL}/settings_api/unpaginate_client/`,
 
-    generalSettings: `${process.env.REACT_APP_BASE_URL}/settings_api/generalSettings/1/`,
-    unpaginateGeneralSettings: `${process.env.REACT_APP_BASE_URL}/settings_api/unpaginate_generalSettings/1/`,
+    generalSettings: `${process.env.REACT_APP_BASE_URL}/settings_api/general_settings/1/`,
+    unpaginateGeneralSettings: `${process.env.REACT_APP_BASE_URL}/settings_api/unpaginate_general_settings/1/`,
 
     // User / Customer module
     allUsers: `${process.env.REACT_APP_BASE_URL}/custom_user/all_users/`,
-    // currentUser: `${process.env.REACT_APP_BASE_URL}/custom_user/ `,
+    // currentUser: `${process.env.REACT_APP_BASE_URL}/custom_user/`,
     currentUser: `${process.env.REACT_APP_BASE_URL}/custom_user/current_user/`,
   };
 
@@ -198,23 +210,36 @@ const ApiContext = ({ children }) => {
     [fetchData, urls.unpaginateCategory],
   );
 
+  const fetchUnitType = useCallback(
+    () => fetchData(urls.unitType, "SET_API_UNIT_TYPE"),
+    [fetchData, urls.unitType],
+  );
+  const fetchUnpaginateUnitType = useCallback(
+    () => fetchData(urls.unpaginateUnitType, "SET_API_UNPAGINATE_UNIT_TYPE"),
+    [fetchData, urls.unpaginateUnitType],
+  );
+
+  // const fetchBook = useCallback(
+  //   () => fetchData(urls.book, "SET_API_BOOk"),
+  //   [fetchData, urls.book],
+  // );
   const fetchBook = useCallback(
-    () => fetchData(urls.book, "SET_API_Book"),
+    () => fetchData(urls.book, "SET_API_BOOK"),
     [fetchData, urls.book],
   );
   const fetchUnpaginateBook = useCallback(
-    () => fetchData(urls.unpaginateBook, "SET_API_UNPAGINATE_Book"),
+    () => fetchData(urls.unpaginateBook, "SET_API_UNPAGINATE_BOOk"),
     [fetchData, urls.unpaginateBook],
   );
 
-  // Blog Module
-  const fetchBlog = useCallback(
-    () => fetchData(urls.blog, "SET_API_BLOG"),
-    [fetchData, urls.blog],
+  // Author module
+  const fetchAuthors = useCallback(
+    () => fetchData(urls.authors, "SET_API_AUTHORS"),
+    [fetchData, urls.authors],
   );
-  const fetchUnpaginateBlog = useCallback(
-    () => fetchData(urls.unpaginateBlog, "SET_API_UNPAGINATE_BLOG"),
-    [fetchData, urls.unpaginateBlog],
+  const fetchUnpaginateAuthors = useCallback(
+    () => fetchData(urls.unpaginateAuthors, "SET_API_UNPAGINATE_AUTHORS"),
+    [fetchData, urls.unpaginateAuthors],
   );
 
   // Opera Module
@@ -231,14 +256,13 @@ const ApiContext = ({ children }) => {
     [fetchData, urls.unpaginateOperaSection],
   );
 
-  const fetchOperaClient = useCallback(
-    () => fetchData(urls.operaClient, "SET_API_OPERA_CLIENT"),
-    [fetchData, urls.operaClient],
+  const fetchCount = useCallback(
+    () => fetchData(urls.count, "SET_API_COUNT"),
+    [fetchData, urls.count],
   );
-  const fetchUnpaginateOperaClient = useCallback(
-    () =>
-      fetchData(urls.unpaginateOperaClient, "SET_API_UNPAGINATE_OPERA_CLIENT"),
-    [fetchData, urls.unpaginateOperaClient],
+  const fetchUnpaginateCount = useCallback(
+    () => fetchData(urls.unpaginateCount, "SET_API_UNPAGINATE_COUNT"),
+    [fetchData, urls.unpaginateCount],
   );
 
   const fetchWritterChirkut = useCallback(
@@ -252,6 +276,29 @@ const ApiContext = ({ children }) => {
         "SET_API_UNPAGINATE_WRITTER_CHIRKUT",
       ),
     [fetchData, urls.unpaginateWritterChirkut],
+  );
+
+  const fetchOperaClients = useCallback(
+    () => fetchData(urls.operaClients, "SET_API_OPERA_CLIENTS"),
+    [fetchData, urls.operaClients],
+  );
+  const fetchUnpaginateOperaClients = useCallback(
+    () =>
+      fetchData(
+        urls.unpaginateOperaClients,
+        "SET_API_UNPAGINATE_OPERA_CLIENTS",
+      ),
+    [fetchData, urls.unpaginateOperaClients],
+  );
+
+  // Blog Module
+  const fetchBlog = useCallback(
+    () => fetchData(urls.blog, "SET_API_BLOG"),
+    [fetchData, urls.blog],
+  );
+  const fetchUnpaginateBlog = useCallback(
+    () => fetchData(urls.unpaginateBlog, "SET_API_UNPAGINATE_BLOG"),
+    [fetchData, urls.unpaginateBlog],
   );
 
   // Contact Module
@@ -332,10 +379,24 @@ const ApiContext = ({ children }) => {
         fetchFeature,
         fetchUnpaginateFeature,
 
-        fetchCategory,
-        fetchUnpaginateCategory,
         fetchBook,
         fetchUnpaginateBook,
+        fetchCategory,
+        fetchUnpaginateCategory,
+        fetchUnitType,
+        fetchUnpaginateUnitType,
+
+        fetchAuthors,
+        fetchUnpaginateAuthors,
+
+        fetchOperaSection,
+        fetchUnpaginateOperaSection,
+        fetchCount,
+        fetchUnpaginateCount,
+        fetchWritterChirkut,
+        fetchUnpaginateWritterChirkut,
+        fetchOperaClients,
+        fetchUnpaginateOperaClients,
 
         fetchClient,
         fetchUnpaginateClient,
@@ -344,13 +405,6 @@ const ApiContext = ({ children }) => {
 
         fetchBlog,
         fetchUnpaginateBlog,
-
-        fetchOperaSection,
-        fetchUnpaginateOperaSection,
-        fetchOperaClient,
-        fetchUnpaginateOperaClient,
-        fetchWritterChirkut,
-        fetchUnpaginateWritterChirkut,
 
         fetchContact,
         fetchUnpaginateContact,

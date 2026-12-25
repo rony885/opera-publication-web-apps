@@ -1,14 +1,21 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import authorArray from "../../../src/DataJS/authors.js";
+// import authorArray from "../../../src/DataJS/authors.js";
+import { useApiContext } from "../../context/ApiContext.jsx";
 
 const Authors = () => {
-  const [authors, setAuthors] = useState([]);
+  // const [authors, setAuthors] = useState([]);
+  // data fetching
+  const { author, fetchAuthor } = useApiContext();
 
   useEffect(() => {
-    setAuthors(authorArray);
-  }, []);
+    fetchAuthor();
+  }, [fetchAuthor]);
+
+  // useEffect(() => {
+  //   setAuthors(authorArray);
+  // }, []);
 
   return (
     <Wrapper>
@@ -40,61 +47,27 @@ const Authors = () => {
 
       <section className="vs-blog-wrapper space-top space-extra-bottom">
         <div className="container">
-          {/* <div className="vs-sort-bar">
-            <div className="row gap-4 align-items-center">
-              <div className="col-md-auto flex-grow-1">
-                <p className="woocommerce-result-count">
-                  Showing <span>1-9 of 40</span> results
-                </p>
-              </div>
-              <div className="col-md-auto">
-                <form className="woocommerce-ordering" method="get">
-                  <select
-                    name="orderby"
-                    className="orderby"
-                    aria-label="Shop order"
-                  >
-                    <option defaultValue="recent_product">
-                      Short By Latest
-                    </option>
-                    <option defaultValue="popularity">
-                      Sort by popularity
-                    </option>
-                    <option defaultValue="rating">
-                      Sort by average rating
-                    </option>
-                    <option defaultValue="date">Sort by latest</option>
-                    <option defaultValue="price">
-                      Sort by price: low to high
-                    </option>
-                    <option defaultValue="price-desc">
-                      Sort by price: high to low
-                    </option>
-                  </select>
-                </form>
-              </div>
-            </div>
-          </div> */}
-
           <div className="row g-4">
-            {authors.map((author) => {
+            {/* {authors.map((auth) => { */}
+            {author.map((auth) => {
               return (
                 <div
-                  key={author.id}
+                  key={auth.id}
                   className="col-xl-2 col-lg-3 col-md-4 col-6 wow animate__fadeInUp"
                   data-wow-delay="0.20s"
                 >
                   <div className="feature-style2">
                     <span className="feature-img">
                       <img
-                        src={author.img}
-                        alt="feature imagee"
+                        // src={auth.img}
+                        src={auth.image}
+                        alt={auth.name || auth.english_name}
                         style={{ height: "195px", width: "195px" }}
                       />
                     </span>
                     <h2 className="feature-title fw-normal fs-5">
-                      <Link to={`/authors/author-details/${author.id}`}>
-                        {author.name}
+                      <Link to={`/authors/author-details/${auth.id}`}>
+                        {auth.name || auth.english_name}
                       </Link>
                     </h2>
                   </div>

@@ -3,21 +3,22 @@ import styled from "styled-components";
 import Footer from "../../components/Footer";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-import JoditEditor from "jodit-react";
 import { Formik, Form as FormikForm } from "formik";
-import Form from "react-bootstrap/Form";
 import InputGroup from "react-bootstrap/InputGroup";
+import Form from "react-bootstrap/Form";
+import JoditEditor from "jodit-react";
 import * as yup from "yup";
 import axios from "axios";
 
 const schema = yup.object().shape({
   status: yup.boolean(),
+  pub_date: yup.string(),
   title: yup.string().required("Title is a required field!"),
-  author: yup.string().required("Name is a required field!"),
-  comments: yup.string().required("Comments is a required field!"),
-  views: yup.string().required("Views is a required field!"),
-  description: yup.string(),
-  image: yup.mixed().required("Image is a required field!"),
+  author: yup.string().required("Blog Author is a required field!"),
+  comments: yup.string(),
+  views: yup.string(),
+  description: yup.mixed(),
+  image: yup.mixed(),
 });
 
 const validate = (values) => {
@@ -26,13 +27,13 @@ const validate = (values) => {
 };
 
 const UpdateBlog = () => {
-  const editor = useRef(null);
-  const [content, setContent] = useState("");
-
   const [message, setMessage] = useState();
   const [item, setItem] = useState({});
   const { id } = useParams();
   const navigate = useNavigate();
+
+  const editor = useRef(null);
+  const [content, setContent] = useState("");
 
   const [showImage, setShowImage] = useState(null);
   const onImageChange = (event) => {
@@ -45,6 +46,7 @@ const UpdateBlog = () => {
   const updatedValues = {
     status:
       item.status === true ? "true" : item.status === false ? "false" : "",
+    pub_date: item.pub_date ? item.pub_date : "",
     title: item.title ? item.title : "",
     author: item.author ? item.author : "",
     comments: item.comments ? item.comments : "",
@@ -57,6 +59,7 @@ const UpdateBlog = () => {
     let formfield = new FormData();
 
     formfield.append("status", values.status === "true");
+    formfield.append("pub_date", values.pub_date);
     formfield.append("title", values.title);
     formfield.append("author", values.author);
     formfield.append("comments", values.comments);
@@ -68,7 +71,7 @@ const UpdateBlog = () => {
 
     await axios({
       method: "PATCH",
-      url: `${process.env.REACT_APP_BASE_URL}/blog_api/blog/${item.id}/`,
+      url: `${process.env.REACT_APP_BASE_URL}/blog_api/unpaginate_blog/${item.id}/`,
       data: formfield,
     })
       .then((response) => {
@@ -81,7 +84,7 @@ const UpdateBlog = () => {
       });
   };
 
-  const submitUpdateSliderForm = async (
+  const submitUpdateBlogForm = async (
     values,
     { setErrors, setSubmitting, resetForm },
   ) => {
@@ -99,7 +102,7 @@ const UpdateBlog = () => {
   useEffect(() => {
     const updateBlog = async (id) => {
       const { data } = await axios.get(
-        `${process.env.REACT_APP_BASE_URL}/blog_api/blog/${id}/`,
+        `${process.env.REACT_APP_BASE_URL}/blog_api/unpaginate_blog/${id}/`,
       );
       setItem(data);
       setShowImage(data.image);
@@ -129,7 +132,7 @@ const UpdateBlog = () => {
                     enableReinitialize={true}
                     initialValues={updatedValues}
                     validationSchema={schema}
-                    onSubmit={submitUpdateSliderForm}
+                    onSubmit={submitUpdateBlogForm}
                     validate={validate}
                   >
                     {({
@@ -143,33 +146,7 @@ const UpdateBlog = () => {
                     }) => (
                       <FormikForm noValidate onSubmit={(e) => handleSubmit(e)}>
                         <div className="row">
-                          <div className="col-lg-4">
-                            <Form.Group className="form-outline mb-3">
-                              <Form.Label>
-                                Name
-                                <span className="text-danger">*</span>
-                              </Form.Label>
-                              <InputGroup hasValidation>
-                                <Form.Control
-                                  type="text"
-                                  name="author"
-                                  id="author"
-                                  value={values.author}
-                                  onChange={handleChange}
-                                  isInvalid={
-                                    !!touched.author && !!errors.author
-                                  }
-                                  isValid={touched.author && !errors.author}
-                                  classname="form-control mb-0"
-                                />
-                                <Form.Control.Feedback type="invalid">
-                                  {errors.author}
-                                </Form.Control.Feedback>
-                              </InputGroup>
-                            </Form.Group>
-                          </div>
-
-                          <div className="col-lg-4">
+                          <div className="col-lg-3">
                             <Form.Group className="form-outline mb-3">
                               <Form.Label>
                                 Title
@@ -184,7 +161,7 @@ const UpdateBlog = () => {
                                   onChange={handleChange}
                                   isInvalid={!!touched.title && !!errors.title}
                                   isValid={touched.title && !errors.title}
-                                  classname="form-control mb-0"
+                                  className="form-control mb-0"
                                 />
                                 <Form.Control.Feedback type="invalid">
                                   {errors.title}
@@ -193,7 +170,59 @@ const UpdateBlog = () => {
                             </Form.Group>
                           </div>
 
-                          <div className="col-lg-4">
+                          <div className="col-lg-3">
+                            <Form.Group className="form-outline mb-3">
+                              <Form.Label>
+                               Blog Author
+                                <span className="text-danger">*</span>
+                              </Form.Label>
+                              <InputGroup hasValidation>
+                                <Form.Control
+                                  type="text"
+                                  name="author"
+                                  id="author"
+                                  value={values.author}
+                                  onChange={handleChange}
+                                  isInvalid={
+                                    !!touched.author && !!errors.author
+                                  }
+                                  isValid={touched.author && !errors.author}
+                                  className="form-control mb-0"
+                                />
+                                <Form.Control.Feedback type="invalid">
+                                  {errors.author}
+                                </Form.Control.Feedback>
+                              </InputGroup>
+                            </Form.Group>
+                          </div>
+
+                          <div className="col-lg-2">
+                            <Form.Group className="form-outline mb-3">
+                              <Form.Label>
+                                Publication Date
+                                <span className="text-danger">*</span>
+                              </Form.Label>
+                              <InputGroup hasValidation>
+                                <Form.Control
+                                  type="date"
+                                  name="pub_date"
+                                  id="pub_date"
+                                  value={values.pub_date}
+                                  onChange={handleChange}
+                                  isInvalid={
+                                    !!touched.pub_date && !!errors.pub_date
+                                  }
+                                  isValid={touched.pub_date && !errors.pub_date}
+                                  className="form-control mb-0"
+                                />
+                                <Form.Control.Feedback type="invalid">
+                                  {errors.pub_date}
+                                </Form.Control.Feedback>
+                              </InputGroup>
+                            </Form.Group>
+                          </div>
+
+                          <div className="col-lg-2">
                             <Form.Group className="form-outline mb-3">
                               <Form.Label>
                                 Comments
@@ -210,35 +239,7 @@ const UpdateBlog = () => {
                                     !!touched.comments && !!errors.comments
                                   }
                                   isValid={touched.comments && !errors.comments}
-                                  classname="form-control mb-0"
-                                />
-                                <Form.Control.Feedback type="invalid">
-                                  {errors.comments}
-                                </Form.Control.Feedback>
-                              </InputGroup>
-                            </Form.Group>
-                          </div>
-                        </div>
-
-                        <div className="row">
-                          <div className="col-lg-4">
-                            <Form.Group className="form-outline mb-3">
-                              <Form.Label>
-                                Comments
-                                <span className="text-danger">*</span>
-                              </Form.Label>
-                              <InputGroup hasValidation>
-                                <Form.Control
-                                  type="text"
-                                  name="comments"
-                                  id="comments"
-                                  value={values.comments}
-                                  onChange={handleChange}
-                                  isInvalid={
-                                    !!touched.comments && !!errors.comments
-                                  }
-                                  isValid={touched.comments && !errors.comments}
-                                  classname="form-control mb-0"
+                                  className="form-control mb-0"
                                 />
                                 <Form.Control.Feedback type="invalid">
                                   {errors.comments}
@@ -247,7 +248,7 @@ const UpdateBlog = () => {
                             </Form.Group>
                           </div>
 
-                          <div className="col-lg-4">
+                          <div className="col-lg-2">
                             <Form.Group className="form-outline mb-3">
                               <Form.Label>
                                 Views
@@ -262,7 +263,7 @@ const UpdateBlog = () => {
                                   onChange={handleChange}
                                   isInvalid={!!touched.views && !!errors.views}
                                   isValid={touched.views && !errors.views}
-                                  classname="form-control mb-0"
+                                  className="form-control mb-0"
                                 />
                                 <Form.Control.Feedback type="invalid">
                                   {errors.views}
@@ -270,41 +271,13 @@ const UpdateBlog = () => {
                               </InputGroup>
                             </Form.Group>
                           </div>
-
-                          <div className="col-lg-4">
-                            <Form.Group className="form-outline mb-3">
-                              <Form.Label>
-                                status<span></span>
-                              </Form.Label>
-                              <InputGroup hasValidation>
-                                <Form.Select
-                                  name="status"
-                                  id="status"
-                                  value={values.status}
-                                  onChange={handleChange}
-                                  isInvalid={
-                                    !!touched.status && !!errors.status
-                                  }
-                                  isValid={touched.status && !errors.status}
-                                  className="form-control mb-0"
-                                >
-                                  <option value="">Select</option>
-                                  <option value={`${true}`}>Active</option>
-                                  <option value={`${false}`}>Inactive</option>
-                                </Form.Select>
-                                <Form.Control.Feedback type="invalid">
-                                  {errors.status}
-                                </Form.Control.Feedback>
-                              </InputGroup>
-                            </Form.Group>
-                          </div>
                         </div>
 
                         <div className="row">
-                          <div className="col-lg-6">
-                            <Form.Group className="form-outline mb-0 w-100">
+                          <div className="col-lg-9">
+                            <Form.Group className="form-outline mb-0 col-lg-12">
                               <Form.Label>
-                                Descriptions<span></span>
+                                Description<span></span>
                               </Form.Label>
                               <InputGroup hasValidation>
                                 <JoditEditor
@@ -316,6 +289,7 @@ const UpdateBlog = () => {
                                     setContent(newContent)
                                   }
                                 />
+
                                 <Form.Control.Feedback type="invalid">
                                   {errors.description}
                                 </Form.Control.Feedback>
@@ -323,7 +297,7 @@ const UpdateBlog = () => {
                             </Form.Group>
                           </div>
 
-                          <div className="col-lg-6">
+                          <div className="col-lg-3">
                             <Form.Group className="form-outline mb-3 imgDiv divv">
                               <Form.Label>
                                 Image
@@ -377,6 +351,7 @@ const UpdateBlog = () => {
                             {isSubmitting ? "Submitting..." : "Update Blog"}
                           </button>
                         </div>
+
                         {/* message  */}
                         {message && (
                           <h2 className="text-center m-5">{message}</h2>
@@ -404,6 +379,12 @@ const Wrapper = styled.section`
   .choices__inner:focus {
     border: transparent !important;
   }
+
+  /* .imgDiv {
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+  } */
 `;
 
 export default UpdateBlog;

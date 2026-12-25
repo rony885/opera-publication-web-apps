@@ -1,30 +1,28 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import styled from "styled-components";
 import Footer from "../../components/Footer";
 import { Link, useNavigate } from "react-router-dom";
 
-import JoditEditor from "jodit-react";
 import { Formik, Form as FormikForm } from "formik";
-import Form from "react-bootstrap/Form";
 import InputGroup from "react-bootstrap/InputGroup";
+import Form from "react-bootstrap/Form";
+import JoditEditor from "jodit-react";
 import * as yup from "yup";
 import axios from "axios";
-import { useState } from "react";
 
 const initialValues = {
   status: "",
   name: "",
   designation: "",
-  description: "",
   image: "",
+  description: "",
 };
 
 const schema = yup.object().shape({
-  status: yup.boolean(),
   name: yup.string().required("Name is a required field!"),
   designation: yup.string().required("Designation is a required field!"),
-  description: yup.string(),
-  image: yup.mixed().required("Image is a required field!"),
+  image: yup.mixed(),
+  description: yup.mixed(),
 });
 
 const validate = (values) => {
@@ -37,10 +35,9 @@ const AddWriterChirkut = () => {
   const navigate = useNavigate();
 
   const editor = useRef(null);
-  const [content1, setContent1] = useState("");
+  const [content, setContent] = useState("");
 
   const [showImage, setShowImage] = useState(null);
-
   const onImageChange = (event) => {
     if (event.target.files && event.target.files[0]) {
       setShowImage(URL.createObjectURL(event.target.files[0]));
@@ -51,31 +48,30 @@ const AddWriterChirkut = () => {
   const AddWritterChirkutFunc = async (values) => {
     let formfield = new FormData();
 
-    formfield.append("status", values.status === "true");
+    formfield.append("status", values.status);
     formfield.append("name", values.name);
     formfield.append("designation", values.designation);
-    formfield.append("description", content1);
+    formfield.append("description", content);
     if (values.image) {
       formfield.append("image", values.image);
     }
 
     await axios({
       method: "POST",
-      url: `${process.env.REACT_APP_BASE_URL}/opera_api/unpaginate_writter_chirkut/`,
+      url: `${process.env.REACT_APP_BASE_URL}/opera_api/writter_chirkut/`,
       data: formfield,
     })
       .then((response) => {
-        setMessage(response.success, "Blog is successfuly created...");
+        setMessage(
+          response.success,
+          "Writter Chirkut is successfuly created...",
+        );
         navigate("/writer-chirkut");
         window.location.reload(false);
       })
-      // .catch((error) => {
-      //   setMessage(error.message, "Error");
-      // });
       .catch((error) => {
-        console.log(error.response);
-        console.log(error.response?.data);
-        setMessage(error.response?.data || error.message);
+        setMessage(error.message, "Error");
+        console.log(error);
       });
   };
 
@@ -91,6 +87,7 @@ const AddWriterChirkut = () => {
     } catch (error) {
       setErrors({ error: error.message });
       setSubmitting(false);
+      console.log(error);
     }
   };
 
@@ -143,7 +140,7 @@ const AddWriterChirkut = () => {
                                   onChange={handleChange}
                                   isInvalid={!!touched.name && !!errors.name}
                                   isValid={touched.name && !errors.name}
-                                  classname="form-control mb-0"
+                                  className="form-control mb-0"
                                 />
                                 <Form.Control.Feedback type="invalid">
                                   {errors.name}
@@ -171,7 +168,7 @@ const AddWriterChirkut = () => {
                                   isValid={
                                     touched.designation && !errors.designation
                                   }
-                                  classname="form-control mb-0"
+                                  className="form-control mb-0"
                                 />
                                 <Form.Control.Feedback type="invalid">
                                   {errors.designation}
@@ -182,7 +179,7 @@ const AddWriterChirkut = () => {
                           <div className="col-lg-4">
                             <Form.Group className="form-outline mb-3">
                               <Form.Label>
-                                status<span></span>
+                                Status<span></span>
                               </Form.Label>
                               <InputGroup hasValidation>
                                 <Form.Select
@@ -212,31 +209,30 @@ const AddWriterChirkut = () => {
                           <div className="col-lg-6">
                             <Form.Group className="form-outline mb-0 w-100">
                               <Form.Label>
-                                Descriptions<span></span>
+                                Description<span></span>
                               </Form.Label>
                               <InputGroup hasValidation>
                                 <JoditEditor
-                                  className="w-100"
                                   name="description"
                                   id="description"
                                   ref={editor}
-                                  value={content1}
+                                  value={content}
                                   onChange={(newContent) =>
-                                    setContent1(newContent)
+                                    setContent(newContent)
                                   }
                                 />
+
                                 <Form.Control.Feedback type="invalid">
                                   {errors.description}
                                 </Form.Control.Feedback>
                               </InputGroup>
                             </Form.Group>
                           </div>
-
                           <div className="col-lg-6">
                             <Form.Group className="form-outline mb-3 imgDiv divv">
                               <Form.Label>
                                 Image
-                                <span className="text-danger">*</span>
+                                <span className="text-danger"></span>
                               </Form.Label>
                               <Form.Control
                                 type="file"
@@ -285,10 +281,9 @@ const AddWriterChirkut = () => {
                           >
                             {isSubmitting
                               ? "Submitting..."
-                              : " Add Witter Chirkut"}
+                              : " Add Writter Chirkut"}
                           </button>
                         </div>
-
                         {/* message  */}
                         {message && (
                           <h2 className="text-center m-5">{message}</h2>

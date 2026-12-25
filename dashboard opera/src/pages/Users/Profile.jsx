@@ -233,6 +233,7 @@ const Profile = () => {
             </div>
           </div>
         </div>
+        
         <div className="row">
           <div className="col-xl-8 col-lg-7">
             <div className="card">
@@ -560,7 +561,7 @@ const Profile = () => {
               <div className="card-body">
                 <div className="d-flex align-items-center gap-2">
                   <img
-                    src="/assets/images/users/avatar-1.jpg"
+                    src="assets/images/users/avatar-1.jpg"
                     alt=""
                     className="avatar-md rounded-circle border border-light border-3"
                   />

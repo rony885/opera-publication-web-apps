@@ -1,6 +1,5 @@
 const CartReducer = (state, action) => {
   // ===== ADD TO CART =====
-
   if (action.type === "ADD_TO_CART") {
     const { id, amount, size, color, product } = action.payload;
 
@@ -29,10 +28,10 @@ const CartReducer = (state, action) => {
       name: product.title,
       author: product.author,
       amount,
-      image: product.img,
-      price: Number(product.oldPrice),
+      image: product.image,
+      price: Number(product.old_price),
       sPrice: Number(product.price),
-      discount: Number(product.oldPrice) - Number(product.price),
+      discount: Number(product.old_price) - Number(product.price),
       max: 10,
       inStock: product.inStock,
     };
@@ -129,26 +128,35 @@ const CartReducer = (state, action) => {
 
   //   if (exist) return state;
 
+  //   const wishlistProduct = {
+  //     ...action.payload,
+
+  //     // save current date
+  //     addedAt: new Date().toISOString(),
+  //   };
+
   //   return {
   //     ...state,
-  //     wishlist: [...state.wishlist, action.payload],
+  //     wishlist: [...state.wishlist, wishlistProduct],
   //   };
   // }
+
   if (action.type === "ADD_TO_WISHLIST") {
     const exist = state.wishlist.find((item) => item.id === action.payload.id);
 
     if (exist) return state;
 
-    const wishlistProduct = {
-      ...action.payload,
-
-      // save current date
-      addedAt: new Date().toISOString(),
-    };
-
     return {
       ...state,
-      wishlist: [...state.wishlist, wishlistProduct],
+      wishlist: [
+        ...state.wishlist,
+        {
+          ...action.payload,
+          stock: Number(action.payload.stock || 0),
+          inStock: Number(action.payload.stock || 0) > 0,
+          addedAt: new Date().toISOString(),
+        },
+      ],
     };
   }
 

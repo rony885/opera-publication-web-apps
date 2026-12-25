@@ -155,7 +155,7 @@ const AddFeature = () => {
                                     touched.feature_title &&
                                     !errors.feature_title
                                   }
-                                  classname="form-control mb-0"
+                                  className="form-control mb-0"
                                 />
                                 <Form.Control.Feedback type="invalid">
                                   {errors.feature_title}
@@ -165,12 +165,11 @@ const AddFeature = () => {
                           </div>
 
                           <div className="col-lg-3">
-                            <Form.Group className="form-outline mb-0">
+                            <Form.Group className="form-outline mb-3">
                               <Form.Label>
                                 Status<span></span>
                               </Form.Label>
                               <InputGroup hasValidation>
-                                {/* <InputGroup.Text>@</InputGroup.Text> */}
                                 <Form.Select
                                   name="status"
                                   id="status"

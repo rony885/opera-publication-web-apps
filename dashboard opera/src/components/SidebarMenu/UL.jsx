@@ -23,148 +23,361 @@ const UL = ({ handleTogglle }) => {
   }, [location.pathname]);
 
   // Sync active menu and submenu with the current URL
+  // useEffect(() => {
+  //   const path = location.pathname;
+  //   // Define menu mappings based on paths
+  //   const menuMappings = {
+  //     "/": "dashboard",
+
+  //     // Slider
+  //     "/slider": "home",
+  //     "/create-slider": "home",
+  //     "/update-slider": "home",
+
+  //     //  Banner
+  //     "/banner": "home",
+  //     "/create-banner": "home",
+  //     "/update-banner": "home",
+
+  //     // Feature
+  //     "/feature": "home",
+  //     "/create-feature": "home",
+  //     "/update-feature": "home",
+
+  //     // Products
+  //     "/book-list": "books",
+  //     "/add-book": "books",
+  //     "/book-update": "books",
+  //     "/category": "books",
+
+  //     // Authors
+  //     "/authors": "authors",
+  //     "/add-author": "authors",
+  //     "/author-update": "authors",
+
+  //     // Blogs
+  //     "/blogs": "blogs",
+  //     "/create-blog": "blogs",
+  //     "/blog-update": "blogs",
+
+  //     // Opera
+  //     "/opera": "opera",
+  //     "/count-opera": "opera",
+  //     "/writer-chirkut": "opera",
+  //     "/add-writer-chirkut": "opera",
+  //     "/writer-chirkut-update": "opera",
+  //     "/opera-clients": "opera",
+
+  //     // Contact
+  //     "/contact": "contact",
+
+  //     // Settings
+  //     "/settings": "settings",
+
+  //     // User
+  //     "/user": "user",
+  //     "/create-user": "user",
+  //     "/user-update": "user",
+  //     "/profile": "profile",
+  //     "/change-password": "change-password",
+
+  //     // Authentication
+  //     "/sign-in": "authentication",
+  //     "/register": "authentication",
+  //     "/reset-password": "authentication",
+  //     "/forgot-password": "authentication",
+
+  //     // General Settings
+  //     "/company-info": "settings",
+  //     "/utilities": "settings",
+  //   };
+
+  //   // Define submenu mappings based on paths
+  //   const subMenuMappings = {
+  //     "/": "",
+  //     // Home
+  //     "/slider": "slider",
+  //     "/create-slider": "slider",
+  //     "/update-slider": "slider",
+
+  //     // Banner
+  //     "/banner": "banner",
+  //     "/create-banner": "banner",
+  //     "/update-banner": "banner",
+
+  //     // Feature
+  //     "/feature": "feature",
+  //     "/create-feature": "feature",
+  //     "/update-feature": "feature",
+
+  //     // Products
+  //     "/book-list": "book-list",
+  //     "/add-book": "add-book",
+  //     "/book-update": "book-update",
+  //     "/category": "category",
+
+  //     // Authors
+  //     "/authors": "authors",
+  //     "/add-author": "add-author",
+  //     "/author-update": "author-update",
+
+  //     // Blogs
+  //     "/blogs": "blogs",
+  //     "/create-blog": "create-blogs",
+  //     "/blog-update": "blog-update",
+
+  //     // Opera
+  //     "/opera": "opera",
+  //     "/count-opera": "count-opera",
+  //     "/writer-chirkut": "writer-chirkut",
+  //     "/add-writer-chirkut": "add-writer-chirkut",
+  //     "/writer-chirkut-update": "writer-chirkut-update",
+  //     "/opera-clients": "opera-clients",
+
+  //     // Contact
+  //     "/contact": "contact",
+
+  //     // Settings
+  //     "/settings": "settings",
+
+  //     // User
+  //     "/user": "user",
+  //     "/create-user": "create-user",
+  //     "/user-update": "user-update",
+  //     "/profile": "profile",
+  //     "/change-password": "change-password",
+
+  //     // Authentication
+  //     "/sign-in": "sign-in",
+  //     "/register": "register",
+  //     "/reset-password": "password",
+  //     "/forgot-password": "forgot-password",
+
+  //     //General Settings
+  //     "/company-info": "company-info",
+  //     "/utilities": "utilities",
+  //   };
+
+  //   // Update active menu and active submenu based on the URL path
+  //   // Slider routes
+  //   // if (
+  //   //   path === "/slider" ||
+  //   //   path.startsWith("/create-slider") ||
+  //   //   path.startsWith("/update-slider")
+  //   // ) {
+  //   //   setActiveMenu("home");
+  //   //   setActiveSubMenu("slider");
+  //   // }
+  //   if (
+  //     path.startsWith("/create-slider") ||
+  //     path.startsWith("/update-slider")
+  //   ) {
+  //     setActiveMenu("home");
+  //     setActiveSubMenu("slider");
+  //   }
+
+  //   // Banner routes
+  //   else if (
+  //     path === "/banner" ||
+  //     path.startsWith("/create-banner") ||
+  //     path.startsWith("/update-banner")
+  //   ) {
+  //     setActiveMenu("home");
+  //     setActiveSubMenu("banner");
+  //   }
+
+  //   // Feature routes
+  //   else if (
+  //     path === "/feature" ||
+  //     path.startsWith("/create-feature") ||
+  //     path.startsWith("/update-feature")
+  //   ) {
+  //     setActiveMenu("home");
+  //     setActiveSubMenu("feature");
+  //   }
+  //   if (path.startsWith("/book-update")) {
+  //     setActiveMenu("books");
+  //     setActiveSubMenu("book-list");
+  //   } else if (path.startsWith("/author-update")) {
+  //     setActiveMenu("authors");
+  //     setActiveSubMenu("author-update");
+  //   } else if (path.startsWith("/add-writer-chirkut")) {
+  //     setActiveMenu("opera");
+  //     setActiveSubMenu("writer-chirkut");
+  //   } else if (path.startsWith("/writer-chirkut-update")) {
+  //     setActiveMenu("opera");
+  //     setActiveSubMenu("writer-chirkut");
+  //   } else if (path.startsWith("/blog-update")) {
+  //     setActiveMenu("blogs");
+  //     setActiveSubMenu("blog-update");
+  //   } else if (path.startsWith("/user-update")) {
+  //     setActiveMenu("all-user");
+  //     setActiveSubMenu("user-update");
+  //   } else {
+  //     setActiveMenu(menuMappings[path] || "");
+  //     setActiveSubMenu(subMenuMappings[path] || "");
+  //   }
+  // }, [location.pathname]);
+
   useEffect(() => {
     const path = location.pathname;
-    // Define menu mappings based on paths
-    const menuMappings = {
-      "/": "dashboard",
 
-      //Home
-      "/home-list": "home",
-      "/create-slider": "home",
-      "/create-banner": "home",
-      "/create-feature": "home",
-      "/update-feature": "home",
+    // Dashboard
+    if (path === "/") {
+      setActiveMenu("dashboard");
+      setActiveSubMenu("");
+    }
 
-      // Products
-      "/book-list": "books",
-      "/add-book": "books",
-      "/book-update": "books",
-      "/category": "books",
+    // Home - Slider
+    else if (
+      path === "/slider" ||
+      path === "/create-slider" ||
+      path.startsWith("/update-slider/")
+    ) {
+      setActiveMenu("home");
+      setActiveSubMenu("slider");
+    }
 
-      // Authors
-      "/authors": "authors",
-      "/add-author": "authors",
-      "/author-update": "authors",
+    // Home - Banner
+    else if (
+      path === "/banner" ||
+      path === "/create-banner" ||
+      path.startsWith("/update-banner/")
+    ) {
+      setActiveMenu("home");
+      setActiveSubMenu("banner");
+    }
 
-      // Blogs
-      "/blogs": "blogs",
-      "/create-blog": "blogs",
-      "/blog-update": "blogs",
+    // Home - Feature
+    else if (
+      path === "/feature" ||
+      path === "/create-feature" ||
+      path.startsWith("/update-feature/")
+    ) {
+      setActiveMenu("home");
+      setActiveSubMenu("feature");
+    }
 
-      // Opera
-      "/opera": "opera",
-      "/achievement": "opera",
-      "/writer-chirkut": "opera",
-      "/add-writer-chirkut": "opera",
-      "/writer-chirkut-update": "opera",
-      "/opera-clients": "opera",
-
-      // Contact
-      "/contact": "contact",
-
-      // Settings
-      "/settings": "settings",
-
-      // User
-      "/user": "user",
-      "/create-user": "user",
-      "/user-update": "user",
-      "/profile": "profile",
-      "/change-password": "change-password",
-
-      // Authentication
-      "/sign-in": "authentication",
-      "/register": "authentication",
-      "/reset-password": "authentication",
-      "/forgot-password": "authentication",
-
-      // General Settings
-      "/company-info": "settings",
-      "/utilities": "settings",
-    };
-
-    // Define submenu mappings based on paths
-    const subMenuMappings = {
-      "/": "",
-
-      //Home
-      "/home-list": "home-list",
-      "/create-slider": "create-slider",
-      "/create-banner": "create-banner",
-      "/create-feature": "create-feature",
-      "/update-feature": "update-feature",
-
-      // Products
-      "/book-list": "book-list",
-      "/add-book": "add-book",
-      "/book-update": "book-update",
-      "/category": "category",
-
-      // Authors
-      "/authors": "authors",
-      "/add-author": "add-author",
-      "/author-update": "author-update",
-
-      // Blogs
-      "/blogs": "blogs",
-      "/create-blog": "create-blogs",
-      "/blog-update": "blog-update",
-
-      // Opera
-      "/opera": "opera",
-      "/achievement": "achievement",
-      "/writer-chirkut": "writer-chirkut",
-      "/add-writer-chirkut": "add-writer-chirkut",
-      "/writer-chirkut-update": "writer-chirkut-update",
-      "/opera-clients": "opera-clients",
-
-      // Contact
-      "/contact": "contact",
-
-      // Settings
-      "/settings": "settings",
-
-      // User
-      "/user": "user",
-      "/create-user": "create-user",
-      "/user-update": "user-update",
-      "/profile": "profile",
-      "/change-password": "change-password",
-
-      // Authentication
-      "/sign-in": "sign-in",
-      "/register": "register",
-      "/reset-password": "password",
-      "/forgot-password": "forgot-password",
-
-      //General Settings
-      "/company-info": "company-info",
-      "/utilities": "utilities",
-    };
-
-    // Update active menu and active submenu based on the URL path
-    if (path.startsWith("/book-update")) {
+    // Books
+    else if (
+      path === "/books" ||
+      path === "/add-book" ||
+      path.startsWith("/update-book")
+    ) {
       setActiveMenu("books");
-      setActiveSubMenu("book-list");
-    } else if (path.startsWith("/author-update")) {
+      setActiveSubMenu("books");
+    } else if (path === "/category") {
+      setActiveMenu("books");
+      setActiveSubMenu("category");
+    }
+
+    // Authors
+    else if (
+      path === "/authors" ||
+      path === "/add-author" ||
+      path.startsWith("/author-update/")
+    ) {
       setActiveMenu("authors");
-      setActiveSubMenu("author-update");
-    } else if (path.startsWith("/add-writer-chirkut")) {
-      setActiveMenu("opera");
-      setActiveSubMenu("writer-chirkut");
-    } else if (path.startsWith("/writer-chirkut-update")) {
-      setActiveMenu("opera");
-      setActiveSubMenu("writer-chirkut");
-    } else if (path.startsWith("/blog-update")) {
+      setActiveSubMenu("");
+    }
+
+    // Blogs
+    else if (
+      path === "/blogs" ||
+      path === "/create-blog" ||
+      path.startsWith("/blog-update/")
+    ) {
       setActiveMenu("blogs");
-      setActiveSubMenu("blog-update");
-    } else if (path.startsWith("/user-update")) {
-      setActiveMenu("all-user");
-      setActiveSubMenu("user-update");
-    } else {
-      setActiveMenu(menuMappings[path] || "");
-      setActiveSubMenu(subMenuMappings[path] || "");
+      setActiveSubMenu("");
+    }
+
+    // Opera
+    else if (
+      path === "/opera" ||
+      path === "/count-opera" ||
+      path === "/writer-chirkut" ||
+      path === "/add-writer-chirkut" ||
+      path.startsWith("/writer-chirkut-update") ||
+      path === "/opera-clients"
+    ) {
+      setActiveMenu("opera");
+
+      if (path === "/count-opera") {
+        setActiveSubMenu("count-opera");
+      } else if (
+        path === "/add-writer-chirkut" ||
+        path.startsWith("/writer-chirkut-update")
+      ) {
+        setActiveSubMenu("writer-chirkut");
+      } else if (path === "/opera-clients") {
+        setActiveSubMenu("opera-clients");
+      } else {
+        setActiveSubMenu("opera");
+      }
+    }
+
+    // Contact
+    else if (path === "/contact") {
+      setActiveMenu("contact");
+      setActiveSubMenu("");
+    }
+
+    // Settings
+    else if (
+      path === "/settings" ||
+      path === "/company-info" ||
+      path === "/utilities"
+    ) {
+      setActiveMenu("settings");
+      setActiveSubMenu("");
+    }
+
+    // Users
+    else if (
+      path === "/user" ||
+      path === "/create-user" ||
+      path.startsWith("/user-update")
+    ) {
+      setActiveMenu("user");
+      setActiveSubMenu("");
+    }
+
+    // Profile
+    else if (path === "/profile") {
+      setActiveMenu("profile");
+      setActiveSubMenu("");
+    }
+
+    // Change Password
+    else if (path === "/change-password") {
+      setActiveMenu("change-password");
+      setActiveSubMenu("");
+    }
+
+    // Authentication
+    else if (
+      path === "/sign-in" ||
+      path === "/register" ||
+      path === "/reset-password" ||
+      path === "/forgot-password"
+    ) {
+      setActiveMenu("authentication");
+
+      if (path === "/reset-password") {
+        setActiveSubMenu("reset-password");
+      } else if (path === "/forgot-password") {
+        setActiveSubMenu("forgot-password");
+      } else if (path === "/register") {
+        setActiveSubMenu("register");
+      } else {
+        setActiveSubMenu("sign-in");
+      }
+    }
+
+    // Default
+    else {
+      setActiveMenu("");
+      setActiveSubMenu("");
     }
   }, [location.pathname]);
 
@@ -192,81 +405,88 @@ const UL = ({ handleTogglle }) => {
           </Link>
         </li>
 
+        {/* Home Menu */}
         <li className="nav-item">
           <Link
             className={`nav-link menu-arrow ${
               activeMenu === "home" ? "active" : ""
             }`}
-            onClick={() => handleSubMenuToggle("home")}
+            onClick={(e) => {
+              e.preventDefault();
+              handleSubMenuToggle("home");
+            }}
             to="#sidebarHome"
-            data-bs-toggle="collapse"
             role="button"
-            aria-expanded="false"
+            aria-expanded={activeMenu === "home"}
             aria-controls="sidebarHome"
           >
             <span className="nav-icon">
               <iconify-icon icon="solar:home-2-bold-duotone"></iconify-icon>
             </span>
+
             <span className="nav-text" style={{ fontSize: "18px" }}>
               হোম
             </span>
           </Link>
 
           <div
-            className={`collapse ${activeMenu === "Home" ? "show" : ""}`}
+            className={`collapse ${activeMenu === "home" ? "show" : ""}`}
             id="sidebarHome"
           >
             <ul className="nav sub-navbar-nav">
+              {/* Hero Slider List */}
+
               <li className="sub-nav-item">
                 <Link
-                  className={`sub-nav-link  ${
-                    activeSubMenu === "home-list" ? "active" : ""
+                  className={`sub-nav-link ${
+                    activeSubMenu === "slider" ? "active" : ""
                   }`}
                   onClick={handleTogglle}
-                  to="/home-list"
-                  ref={activeSubMenu === "home-list" ? activeItemRef : null}
-                  // style={{ fontSize: "12px" }}
+                  to="/slider"
+                  ref={activeSubMenu === "slider" ? activeItemRef : null}
                 >
-                  হোম লিস্ট
+                  স্লাইডার লিস্ট
                 </Link>
               </li>
 
-              <li className="sub-nav-item">
+              {/* Add Slider */}
+              {/* <li className="sub-nav-item">
                 <Link
                   className={`sub-nav-link ${
                     activeSubMenu === "create-slider" ? "active" : ""
                   }`}
-                  to="/create-slider"
                   onClick={handleTogglle}
-                  // style={{ fontSize: "12px" }}
+                  to="/create-slider"
+                  ref={activeSubMenu === "create-slider" ? activeItemRef : null}
                 >
                   অ্যাড স্লাইডার
                 </Link>
-              </li>
-
+              </li> */}
+              {/* Banner */}
               <li className="sub-nav-item">
                 <Link
                   className={`sub-nav-link ${
-                    activeSubMenu === "create-banner" ? "active" : ""
+                    activeSubMenu === "banner" ? "active" : ""
                   }`}
-                  to="/banner"
                   onClick={handleTogglle}
-                  // style={{ fontSize: "12px" }}
+                  to="/banner"
+                  ref={activeSubMenu === "banner" ? activeItemRef : null}
                 >
                   ব্যানার
                 </Link>
               </li>
 
+              {/* Features */}
               <li className="sub-nav-item">
                 <Link
                   className={`sub-nav-link ${
-                    activeSubMenu === "create-feature" ? "active" : ""
+                    activeSubMenu === "feature" ? "active" : ""
                   }`}
-                  to="/feature"
                   onClick={handleTogglle}
-                  // style={{ fontSize: "12px" }}
+                  to="/feature"
+                  ref={activeSubMenu === "feature" ? activeItemRef : null}
                 >
-                  অ্যাড ফিচারস
+                  ফিচারস
                 </Link>
               </li>
             </ul>
@@ -302,11 +522,11 @@ const UL = ({ handleTogglle }) => {
               <li className="sub-nav-item">
                 <Link
                   className={`sub-nav-link  ${
-                    activeSubMenu === "book-list" ? "active" : ""
+                    activeSubMenu === "books" ? "active" : ""
                   }`}
                   onClick={handleTogglle}
-                  to="/book-list"
-                  ref={activeSubMenu === "book-list" ? activeItemRef : null}
+                  to="/books"
+                  ref={activeSubMenu === "books" ? activeItemRef : null}
                   // style={{ fontSize: "12px" }}
                 >
                   বই লিস্ট
@@ -416,14 +636,14 @@ const UL = ({ handleTogglle }) => {
               <li className="sub-nav-item">
                 <Link
                   className={`sub-nav-link  ${
-                    activeSubMenu === "achievement" ? "active" : ""
+                    activeSubMenu === "count-opera" ? "active" : ""
                   }`}
                   onClick={handleTogglle}
-                  to="/achievement"
-                  ref={activeSubMenu === "achievement" ? activeItemRef : null}
+                  to="/count-opera"
+                  ref={activeSubMenu === "count-opera" ? activeItemRef : null}
                   // style={{ fontSize: "12px" }}
                 >
-                  অর্জন ও সম্মাননা
+                  কাউন্ট অপেরা
                 </Link>
               </li>
               <li className="sub-nav-item">

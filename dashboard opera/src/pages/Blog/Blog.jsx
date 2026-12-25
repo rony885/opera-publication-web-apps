@@ -10,8 +10,8 @@ import { useApiContext } from "../../context/ApiContext";
 
 const Blog = () => {
   const {
-    blog,
-    fetchBlog,
+    unpaginate_blog,
+    fetchUnpaginateBlog,
     // handleApiPageChange,
     // handleApiItemPerPageChange,
     // handleApiSearchItemChange,
@@ -19,8 +19,8 @@ const Blog = () => {
   } = useApiContext();
 
   useEffect(() => {
-    fetchBlog();
-  }, [fetchBlog]);
+    fetchUnpaginateBlog();
+  }, [fetchUnpaginateBlog]);
 
   const [receivedId, setReceivedId] = useState(null);
 
@@ -74,8 +74,8 @@ const Blog = () => {
                         </th>
                         <th className="text-center">Image</th>
                         <th className="text-center">Name</th>
-                        <th className="text-center">Date</th>
                         <th className="text-center">Titte</th>
+                        <th className="text-center">Date</th>
                         <th className="text-center">Comments</th>
                         <th className="text-center">View</th>
                         <th className="text-center">Status</th>
@@ -83,64 +83,61 @@ const Blog = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {blog &&
-                        blog.map((blg, index) => {
-                          return (
-                            <tr key={blg.id}>
-                              <td className="text-start">{index + 1}</td>
-                              <td>
-                                <div className="d-flex align-items-center justify-content-center gap-2">
-                                  <div className="rounded bg-light avatar-md d-flex align-items-center justify-content-center">
-                                    <img
-                                      src={blg.image}
-                                      alt=""
-                                      className="avatar-md"
-                                    />
-                                  </div>
+                      {unpaginate_blog.map((blg, index) => {
+                        return (
+                          <tr key={index}>
+                            <td className="text-start">{index + 1}</td>
+                            <td>
+                              <div className="d-flex align-items-center justify-content-center gap-2">
+                                <div className="rounded bg-light avatar-md d-flex align-items-center justify-content-center">
+                                  <img
+                                    src={blg.image}
+                                    alt="img"
+                                    className="avatar-md"
+                                  />
                                 </div>
-                              </td>
-                              <td className="text-center">{blg.author}</td>
-                              <td className="text-center">{blg.pub_date}</td>
-                              <td className="text-center">{blg.title}</td>
-                              <td className="text-center">{blg.comments}</td>
-                              <td className="text-center">{blg.views}</td>
-                              <td className="text-center">
-                                {" "}
-                                <p>
-                                  {blg.status === true ? "Active" : "Inactive"}
-                                </p>
-                              </td>
-                              <td>
-                                <div className="d-flex gap-2 justify-content-end align-items-center">
-                                  <Tooltip title="Edit" arrow>
-                                    <Link
-                                      to={`/blog-update/${blg.id}`}
-                                      className="btn btn-soft-primary btn-sm"
-                                    >
-                                      <iconify-icon
-                                        icon="solar:pen-2-broken"
-                                        className="align-middle fs-18"
-                                      ></iconify-icon>
-                                    </Link>
-                                  </Tooltip>
+                              </div>
+                            </td>
+                            <td className="text-center">{blg.author}</td>
+                            <td className="text-center">{blg.title}</td>
+                            <td className="text-center">{blg.pub_date}</td>
+                            {/* <td className="text-center">{blg.author}</td> */}
+                            <td className="text-center">{blg.comments}</td>
+                            <td className="text-center">{blg.views}</td>
+                            <td className="text-center">
+                              {blg.status === true ? "Active" : "Inactive"}
+                            </td>
+                            <td>
+                              <div className="d-flex gap-2 justify-content-end align-items-center">
+                                <Tooltip title="Edit" arrow>
+                                  <Link
+                                    to={`/blog-update/${blg.id}`}
+                                    className="btn btn-soft-primary btn-sm"
+                                  >
+                                    <iconify-icon
+                                      icon="solar:pen-2-broken"
+                                      className="align-middle fs-18"
+                                    ></iconify-icon>
+                                  </Link>
+                                </Tooltip>
 
-                                  <Tooltip title="Delete" arrow>
-                                    <button className="btn btn-soft-danger btn-sm">
-                                      <iconify-icon
-                                        icon="solar:trash-bin-minimalistic-2-broken"
-                                        className="align-middle fs-18"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#deleteModal"
-                                        type="button"
-                                        onClick={() => getId(blg.id)}
-                                      ></iconify-icon>
-                                    </button>
-                                  </Tooltip>
-                                </div>
-                              </td>
-                            </tr>
-                          );
-                        })}
+                                <Tooltip title="Delete" arrow>
+                                  <button className="btn btn-soft-danger btn-sm">
+                                    <iconify-icon
+                                      icon="solar:trash-bin-minimalistic-2-broken"
+                                      className="align-middle fs-18"
+                                      data-bs-toggle="modal"
+                                      data-bs-target="#deleteModal"
+                                      type="button"
+                                      onClick={() => getId(blg.id)}
+                                    ></iconify-icon>
+                                  </button>
+                                </Tooltip>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>

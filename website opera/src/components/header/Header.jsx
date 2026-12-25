@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import styled from "styled-components";
 import { Link, NavLink, useNavigate } from "react-router-dom";
+import styled from "styled-components";
 
+import convertToBanglaNumber from "../banglaConvert/convertToBanglaNumber.jsx";
 import categoriesArray from "../../DataJS/categories.js";
 import { useCartContext } from "../../context/CartContext.jsx";
-import convertToBanglaNumber from "../banglaConvert/convertToBanglaNumber.jsx";
 
 const Header = ({ aT, c_user, handleLogout, toggleMenu, closeMenu }) => {
   const {
@@ -121,7 +121,6 @@ const Header = ({ aT, c_user, handleLogout, toggleMenu, closeMenu }) => {
                       <i className="fab fa-youtube"></i>
                     </Link>
                   </div>
-
                   {aT ? (
                     <div className="user-login" ref={userMenuRef}>
                       <button
@@ -142,7 +141,7 @@ const Header = ({ aT, c_user, handleLogout, toggleMenu, closeMenu }) => {
                       >
                         <Link
                           className=""
-                          to="/account"
+                          to="#"
                           onClick={() => setIsUserMenuOpen(false)}
                         >
                           <i className="fa-solid fa-user-circle"></i>
@@ -150,6 +149,14 @@ const Header = ({ aT, c_user, handleLogout, toggleMenu, closeMenu }) => {
                           <span className="spann">
                             Welcome {c_user && c_user}
                           </span>
+                        </Link>
+
+                        <Link
+                          to="/accounts"
+                          onClick={() => setIsUserMenuOpen(false)}
+                        >
+                          <i className="fa-solid fa-users"></i>
+                          <span className="spann">Accounts</span>
                         </Link>
 
                         <Link
@@ -178,21 +185,13 @@ const Header = ({ aT, c_user, handleLogout, toggleMenu, closeMenu }) => {
                           <span className="spann">Settings</span>
                         </Link>
 
-                        <Link
+                        {/* <Link
                           to="/registration"
                           onClick={() => setIsUserMenuOpen(false)}
                         >
                           <i className="fa-solid fa-user-plus"></i>
                           <span className="spann">Registration</span>
-                        </Link>
-
-                        <Link
-                          to="/accounts"
-                          onClick={() => setIsUserMenuOpen(false)}
-                        >
-                          <i className="fa-solid fa-users"></i>
-                          <span className="spann">Accounts</span>
-                        </Link>
+                        </Link> */}
 
                         {/* LOGOUT */}
                         <button
@@ -210,7 +209,6 @@ const Header = ({ aT, c_user, handleLogout, toggleMenu, closeMenu }) => {
                           //   window.location.reload(false);
                           // }}
                           // onClick={logoutUser}
-
                           onClick={() => {
                             handleLogout();
                             navigate("/");

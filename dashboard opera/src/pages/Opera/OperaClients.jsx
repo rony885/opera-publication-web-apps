@@ -1,27 +1,30 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import styled from "styled-components";
 import Footer from "../../components/Footer";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "@iconify-icon/react";
 import Tooltip from "@mui/material/Tooltip";
 
 import { Formik, Form as FormikForm } from "formik";
-import Form from "react-bootstrap/Form";
 import InputGroup from "react-bootstrap/InputGroup";
+import Form from "react-bootstrap/Form";
 import * as yup from "yup";
 import axios from "axios";
+import { useState } from "react";
 import { useApiContext } from "../../context/ApiContext";
 
 const initialValues = {
   status: "",
-  operaClientLink: "",
   image: "",
+  operaClientLink: "",
 };
 
 const schema = yup.object().shape({
   status: yup.boolean(),
-  operaClientLink: yup.string().required("Please enter a valid URL"),
   image: yup.mixed().required("Image is a required field!"),
+  // operaClientLink: yup.string(),
+  operaClientLink: yup.string().trim(),
+  // .required("Client link is required!"),
 });
 
 const validate = (values) => {
@@ -30,83 +33,66 @@ const validate = (values) => {
 };
 
 const OperaClients = () => {
-  const {
-    opera_client,
-    fetchOperaClient,
-    // handleApiPageChange,
-    // handleApiItemPerPageChange,
-    // handleApiSearchItemChange,
-    // resetPagination,
-  } = useApiContext();
+  const { unpaginate_opera_clients, fetchUnpaginateOperaClients } =
+    useApiContext();
 
   useEffect(() => {
-    fetchOperaClient();
-  }, [fetchOperaClient]);
+    fetchUnpaginateOperaClients();
+  }, [fetchUnpaginateOperaClients]);
 
   const [message, setMessage] = useState();
   const navigate = useNavigate();
+  const [item, setItem] = useState({});
+  // const { id } = useParams();
+  const [receivedId, setReceivedId] = useState(null);
 
   const [showImage, setShowImage] = useState(null);
-  const [showUpdateImage, setShowUpdateImage] = useState(null);
-
   const onImageChange = (event) => {
     if (event.target.files && event.target.files[0]) {
       setShowImage(URL.createObjectURL(event.target.files[0]));
     }
   };
-  const onUpdateImageChange = (event) => {
-    if (event.target.files && event.target.files[0]) {
-      setShowUpdateImage(URL.createObjectURL(event.target.files[0]));
-    }
-  };
-
-  // update
-  const [item, setItem] = useState({});
-  // const { id } = useParams();
 
   // add
-  const AddOperaClientsFunc = async (values) => {
+  const AddCountFunc = async (values) => {
     let formfield = new FormData();
 
-    formfield.append("status", values.status === "true");
-    formfield.append("operaClientLink", values.operaClientLink);
-
+    formfield.append("status", values.status);
+    // formfield.append("operaClientLink", values.operaClientLink);
+    formfield.append("operaClientLink", values.operaClientLink.trim());
     if (values.image) {
       formfield.append("image", values.image);
     }
 
     await axios({
       method: "POST",
-      url: `${process.env.REACT_APP_BASE_URL}/opera_api/opera_clients/`,
+      url: `${process.env.REACT_APP_BASE_URL}/opera_api/unpaginate_opera_clients/`,
       data: formfield,
     })
       .then((response) => {
-        setMessage(response.success, "Opera Clients is successfuly created...");
+        setMessage(response.success, "Clients is successfuly created...");
         navigate("/opera-clients");
         window.location.reload(false);
       })
-      // .catch((error) => {
-      //   setMessage(error.message, "Error");
-      // });
       .catch((error) => {
-        console.log(error.response);
-        console.log(error.response?.data);
-        setMessage(error.response?.data || error.message);
+        setMessage(error.message, "Error");
+        console.log(error);
       });
   };
 
-  const submitAddOperaClientsForm = async (
+  const submitAddCountForm = async (
     values,
     { setErrors, setSubmitting, resetForm },
   ) => {
     try {
       setSubmitting(true);
-      await AddOperaClientsFunc(values);
+      await AddCountFunc(values);
       setSubmitting(false);
       // resetForm();
     } catch (error) {
       setErrors({ error: error.message });
       setSubmitting(false);
+      console.log(error);
     }
   };
 
@@ -118,25 +104,23 @@ const OperaClients = () => {
     image: item.image ? item.image : "",
   };
 
-  const UpdateOperaClientsFunc = async (values) => {
+  const UpdateCountFunc = async (values) => {
     let formfield = new FormData();
 
     formfield.append("status", values.status === "true");
-    formfield.append("operaClientLink", values.operaClientLink);
+    // formfield.append("operaClientLink", values.operaClientLink);
+    formfield.append("operaClientLink", values.operaClientLink.trim());
     if (values.image !== item.image) {
       formfield.append("image", values.image);
     }
 
     await axios({
       method: "PATCH",
-      url: `${process.env.REACT_APP_BASE_URL}/opera_api/opera_clients/${item.id}/`,
+      url: `${process.env.REACT_APP_BASE_URL}/opera_api/unpaginate_opera_clients/${item.id}/`,
       data: formfield,
     })
       .then((response) => {
-        setMessage(
-          response.success,
-          "Opera Clients is successfully updated...",
-        );
+        setMessage(response.success, "Clients is successfully updated...");
         navigate("/opera-clients");
         window.location.reload(false);
       })
@@ -145,13 +129,13 @@ const OperaClients = () => {
       });
   };
 
-  const submitUpdateSliderForm = async (
+  const submitUpdateCountForm = async (
     values,
     { setErrors, setSubmitting, resetForm },
   ) => {
     try {
       setSubmitting(true);
-      await UpdateOperaClientsFunc(values);
+      await UpdateCountFunc(values);
       setSubmitting(false);
       // resetForm();
     } catch (error) {
@@ -160,32 +144,27 @@ const OperaClients = () => {
     }
   };
 
-  // Get single client by ID for edit
-  const updateOperaClients = async (id) => {
+  const updateCount = async (id) => {
     try {
       const { data } = await axios.get(
-        `${process.env.REACT_APP_BASE_URL}/opera_api/opera_clients/${id}/`,
+        `${process.env.REACT_APP_BASE_URL}/opera_api/unpaginate_opera_clients/${id}/`,
       );
 
       setItem(data);
-
-      // Show existing image
-      setShowUpdateImage(data.image);
+      setShowImage(data.image || null);
     } catch (error) {
-      console.log("Edit data error:", error);
+      console.log("Count fetching error:", error);
     }
   };
-
-  const [receivedId, setReceivedId] = useState(null);
 
   // delete
   const getId = (id) => {
     setReceivedId(id);
   };
 
-  const deleteclient = async (id) => {
+  const deleteClients = async (id) => {
     await axios.delete(
-      `${process.env.REACT_APP_BASE_URL}/opera_api/opera_clients/${id}/`,
+      `${process.env.REACT_APP_BASE_URL}/opera_api/unpaginate_opera_clients/${id}/`,
     );
     window.location.reload(false);
   };
@@ -202,7 +181,7 @@ const OperaClients = () => {
                     className="card-title flex-grow-1 fs-4 fw-normal"
                     style={{ fontFamily: "Chayalipi" }}
                   >
-                    <Link to="/">ড্যাশবোর্ড</Link> | অ্যাড ক্লায়েন্ট
+                    <Link to="/">ড্যাশবোর্ড</Link> | ক্লায়েন্ট
                   </h4>
                   <button
                     className="btn btn-sm btn-primary fs-5"
@@ -233,61 +212,59 @@ const OperaClients = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {opera_client &&
-                        opera_client.map((client, index) => {
-                          return (
-                            <tr key={index}>
-                              <td className="text-start">{index + 1}</td>
-                              <td>
-                                <div className="d-flex align-items-center justify-content-center gap-2">
-                                  <div className="rounded bg-light avatar-md d-flex align-items-center justify-content-center">
-                                    <img
-                                      src={client.image}
-                                      alt=""
-                                      className="avatar-md"
-                                    />
-                                  </div>
+                      {unpaginate_opera_clients.map((item, index) => {
+                        return (
+                          <tr key={index}>
+                            <td className="text-start">1</td>
+                            <td>
+                              <div className="d-flex align-items-center justify-content-center gap-2">
+                                <div className="rounded bg-light avatar-md d-flex align-items-center justify-content-center">
+                                  <img
+                                    src={item.image}
+                                    alt="Img"
+                                    className="avatar-md"
+                                  />
                                 </div>
-                              </td>
-                              <td className="text-center">
-                                {" "}
-                                {client.status === true ? "Active" : "Inactive"}
-                              </td>
-                              <td>
-                                <div className="d-flex gap-2 justify-content-end align-items-center">
-                                  <Tooltip title="Edit" arrow>
-                                    <button
-                                      onClick={() =>
-                                        updateOperaClients(client.id)
-                                      }
-                                      className="btn btn-soft-primary btn-sm"
-                                      data-bs-toggle="modal"
-                                      data-bs-target="#exampleModalCenteredScrollable"
-                                    >
-                                      <iconify-icon
-                                        icon="solar:pen-2-broken"
-                                        className="align-middle fs-18"
-                                      ></iconify-icon>
-                                    </button>
-                                  </Tooltip>
+                              </div>
+                            </td>
 
-                                  <Tooltip title="Delete" arrow>
-                                    <button className="btn btn-soft-danger btn-sm">
-                                      <iconify-icon
-                                        icon="solar:trash-bin-minimalistic-2-broken"
-                                        className="align-middle fs-18"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#deleteModal"
-                                        type="button"
-                                        onClick={() => getId(client.id)}
-                                      ></iconify-icon>
-                                    </button>
-                                  </Tooltip>
-                                </div>
-                              </td>
-                            </tr>
-                          );
-                        })}
+                            <td className="text-center">
+                              {item.status === true ? "Active" : "Inactive"}
+                            </td>
+                            <td>
+                              <div className="d-flex gap-2 justify-content-end align-items-center">
+                                <Tooltip title="Edit" arrow>
+                                  <button
+                                    className="btn btn-soft-primary btn-sm"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#exampleModalCenteredScrollable"
+                                    onClick={() => updateCount(item.id)}
+                                    aria-label="Edit Client"
+                                  >
+                                    <iconify-icon
+                                      icon="solar:pen-2-broken"
+                                      className="align-middle fs-18"
+                                    ></iconify-icon>
+                                  </button>
+                                </Tooltip>
+
+                                <Tooltip title="Delete" arrow>
+                                  <button className="btn btn-soft-danger btn-sm">
+                                    <iconify-icon
+                                      icon="solar:trash-bin-minimalistic-2-broken"
+                                      className="align-middle fs-18"
+                                      data-bs-toggle="modal"
+                                      data-bs-target="#deleteModal"
+                                      type="button"
+                                      onClick={() => getId(item.id)}
+                                    ></iconify-icon>
+                                  </button>
+                                </Tooltip>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -355,7 +332,7 @@ const OperaClients = () => {
                         <Formik
                           initialValues={initialValues}
                           validationSchema={schema}
-                          onSubmit={submitAddOperaClientsForm}
+                          onSubmit={submitAddCountForm}
                           validate={validate}
                         >
                           {({
@@ -372,6 +349,68 @@ const OperaClients = () => {
                               onSubmit={(e) => handleSubmit(e)}
                             >
                               <div className="row">
+                                <div className="col-lg-12">
+                                  <Form.Group className="form-outline mb-3">
+                                    <Form.Label>
+                                      Status<span></span>
+                                    </Form.Label>
+                                    <InputGroup hasValidation>
+                                      <Form.Select
+                                        name="status"
+                                        id="status"
+                                        value={values.status}
+                                        onChange={handleChange}
+                                        isInvalid={
+                                          !!touched.status && !!errors.status
+                                        }
+                                        isValid={
+                                          touched.status && !errors.status
+                                        }
+                                        className="form-control mb-0"
+                                      >
+                                        <option value="">Select</option>
+                                        <option value={`${true}`}>
+                                          Active
+                                        </option>
+                                        <option value={`${false}`}>
+                                          Inactive
+                                        </option>
+                                      </Form.Select>
+                                      <Form.Control.Feedback type="invalid">
+                                        {errors.status}
+                                      </Form.Control.Feedback>
+                                    </InputGroup>
+                                  </Form.Group>
+                                </div>
+                                <div className="col-lg-12">
+                                  <Form.Group className="form-outline mb-3">
+                                    <Form.Label>
+                                      Client Link
+                                      <span className="text-danger">*</span>
+                                    </Form.Label>
+                                    <InputGroup hasValidation>
+                                      <Form.Control
+                                        type="text"
+                                        name="operaClientLink"
+                                        id="operaClientLink"
+                                        value={values.operaClientLink}
+                                        onChange={handleChange}
+                                        isInvalid={
+                                          !!touched.operaClientLink &&
+                                          !!errors.operaClientLink
+                                        }
+                                        isValid={
+                                          touched.operaClientLink &&
+                                          !errors.operaClientLink
+                                        }
+                                        className="form-control mb-0"
+                                      />
+                                      <Form.Control.Feedback type="invalid">
+                                        {errors.operaClientLink}
+                                      </Form.Control.Feedback>
+                                    </InputGroup>
+                                  </Form.Group>
+                                </div>
                                 <div className="col-lg-12">
                                   <Form.Group className="form-outline mb-3 imgDiv divv">
                                     <Form.Label>
@@ -414,68 +453,6 @@ const OperaClients = () => {
                                     )}
                                   </Form.Group>
                                 </div>
-                                <div className="col-lg-12">
-                                  <Form.Group className="form-outline mb-3">
-                                    <Form.Label>
-                                      status<span></span>
-                                    </Form.Label>
-                                    <InputGroup hasValidation>
-                                      <Form.Select
-                                        name="status"
-                                        id="status"
-                                        value={values.status}
-                                        onChange={handleChange}
-                                        isInvalid={
-                                          !!touched.status && !!errors.status
-                                        }
-                                        isValid={
-                                          touched.status && !errors.status
-                                        }
-                                        className="form-control mb-0"
-                                      >
-                                        <option value="">Select</option>
-                                        <option value={`${true}`}>
-                                          Active
-                                        </option>
-                                        <option value={`${false}`}>
-                                          Inactive
-                                        </option>
-                                      </Form.Select>
-                                      <Form.Control.Feedback type="invalid">
-                                        {errors.status}
-                                      </Form.Control.Feedback>
-                                    </InputGroup>
-                                  </Form.Group>
-                                </div>
-                                <div className="col-lg-12">
-                                  <Form.Group className="form-outline mb-3">
-                                    <Form.Label>
-                                      URL
-                                      <span className="text-danger">*</span>
-                                    </Form.Label>
-                                    <InputGroup hasValidation>
-                                      <Form.Control
-                                        type="text"
-                                        name="operaClientLink"
-                                        id="operaClientLink"
-                                        value={values.operaClientLink}
-                                        onChange={handleChange}
-                                        isInvalid={
-                                          !!touched.operaClientLink &&
-                                          !!errors.operaClientLink
-                                        }
-                                        isValid={
-                                          touched.operaClientLink &&
-                                          !errors.operaClientLink
-                                        }
-                                        classname="form-control mb-0"
-                                      />
-                                      <Form.Control.Feedback type="invalid">
-                                        {errors.operaClientLink}
-                                      </Form.Control.Feedback>
-                                    </InputGroup>
-                                  </Form.Group>
-                                </div>
 
                                 <div className="d-flex justify-content-end gap-2 my-2">
                                   <button
@@ -491,11 +468,10 @@ const OperaClients = () => {
                                   >
                                     {isSubmitting
                                       ? "Submitting..."
-                                      : " Add Client"}
+                                      : " Add Clients"}
                                   </button>
                                 </div>
                               </div>
-
                               {/* message  */}
                               {message && (
                                 <h2 className="text-center m-5">{message}</h2>
@@ -540,7 +516,7 @@ const OperaClients = () => {
                           enableReinitialize={true}
                           initialValues={updatedValues}
                           validationSchema={schema}
-                          onSubmit={submitUpdateSliderForm}
+                          onSubmit={submitUpdateCountForm}
                           validate={validate}
                         >
                           {({
@@ -558,6 +534,68 @@ const OperaClients = () => {
                             >
                               <div className="row">
                                 <div className="col-lg-12">
+                                  <Form.Group className="form-outline mb-3">
+                                    <Form.Label>
+                                      Status<span></span>
+                                    </Form.Label>
+                                    <InputGroup hasValidation>
+                                      <Form.Select
+                                        name="status"
+                                        id="status"
+                                        value={values.status}
+                                        onChange={handleChange}
+                                        isInvalid={
+                                          !!touched.status && !!errors.status
+                                        }
+                                        isValid={
+                                          touched.status && !errors.status
+                                        }
+                                        className="form-control mb-0"
+                                      >
+                                        <option value="">Select</option>
+                                        <option value={`${true}`}>
+                                          Active
+                                        </option>
+                                        <option value={`${false}`}>
+                                          Inactive
+                                        </option>
+                                      </Form.Select>
+                                      <Form.Control.Feedback type="invalid">
+                                        {errors.status}
+                                      </Form.Control.Feedback>
+                                    </InputGroup>
+                                  </Form.Group>
+                                </div>
+                                <div className="col-lg-12">
+                                  <Form.Group className="form-outline mb-3">
+                                    <Form.Label>
+                                      Client Link
+                                      <span className="text-danger">*</span>
+                                    </Form.Label>
+                                    <InputGroup hasValidation>
+                                      <Form.Control
+                                        type="text"
+                                        name="operaClientLink"
+                                        id="operaClientLink"
+                                        value={values.operaClientLink}
+                                        onChange={handleChange}
+                                        isInvalid={
+                                          !!touched.operaClientLink &&
+                                          !!errors.operaClientLink
+                                        }
+                                        isValid={
+                                          touched.operaClientLink &&
+                                          !errors.operaClientLink
+                                        }
+                                        className="form-control mb-0"
+                                      />
+                                      <Form.Control.Feedback type="invalid">
+                                        {errors.operaClientLink}
+                                      </Form.Control.Feedback>
+                                    </InputGroup>
+                                  </Form.Group>
+                                </div>
+                                <div className="col-lg-12">
                                   <Form.Group className="form-outline mb-3 imgDiv divv">
                                     <Form.Label>
                                       Image
@@ -572,7 +610,7 @@ const OperaClients = () => {
                                           "image",
                                           event.currentTarget.files[0],
                                         );
-                                        onUpdateImageChange(event);
+                                        onImageChange(event);
                                       }}
                                       isInvalid={
                                         !!touched.image && !!errors.image
@@ -583,7 +621,7 @@ const OperaClients = () => {
                                       {errors.image}
                                     </Form.Control.Feedback>
 
-                                    {showUpdateImage && (
+                                    {showImage && (
                                       <div>
                                         <img
                                           alt="img"
@@ -593,87 +631,25 @@ const OperaClients = () => {
                                             marginTop: "20px",
                                             borderRadius: "50%",
                                           }}
-                                          src={showUpdateImage}
+                                          src={showImage}
                                         />
                                       </div>
                                     )}
                                   </Form.Group>
                                 </div>
-                              </div>
-                              <div className="col-lg-12">
-                                <Form.Group className="form-outline mb-3">
-                                  <Form.Label>
-                                    status<span></span>
-                                  </Form.Label>
-                                  <InputGroup hasValidation>
-                                    <Form.Select
-                                      name="status"
-                                      id="status"
-                                      value={values.status}
-                                      onChange={handleChange}
-                                      isInvalid={
-                                        !!touched.status && !!errors.status
-                                      }
-                                      isValid={touched.status && !errors.status}
-                                      className="form-control mb-0"
-                                    >
-                                      <option value="">Select</option>
-                                      <option value={`${true}`}>Active</option>
-                                      <option value={`${false}`}>
-                                        Inactive
-                                      </option>
-                                    </Form.Select>
-                                    <Form.Control.Feedback type="invalid">
-                                      {errors.status}
-                                    </Form.Control.Feedback>
-                                  </InputGroup>
-                                </Form.Group>
-                              </div>
-                              <div className="col-lg-12">
-                                <Form.Group className="form-outline mb-3">
-                                  <Form.Label>
-                                    URL
-                                    <span className="text-danger">*</span>
-                                  </Form.Label>
-                                  <InputGroup hasValidation>
-                                    <Form.Control
-                                      type="text"
-                                      name="operaClientLink"
-                                      id="operaClientLink"
-                                      value={values.operaClientLink}
-                                      onChange={handleChange}
-                                      isInvalid={
-                                        !!touched.operaClientLink &&
-                                        !!errors.operaClientLink
-                                      }
-                                      isValid={
-                                        touched.operaClientLink &&
-                                        !errors.operaClientLink
-                                      }
-                                      classname="form-control mb-0"
-                                    />
-                                    <Form.Control.Feedback type="invalid">
-                                      {errors.operaClientLink}
-                                    </Form.Control.Feedback>
-                                  </InputGroup>
-                                </Form.Group>
-                              </div>
 
-                              <div className="d-flex justify-content-end gap-2 my-2">
-                                <button type="reset" className="btn btn-danger">
-                                  Cancel
-                                </button>
-                                <button
-                                  className="btn btn-success"
-                                  type="submit"
-                                  disabled={isSubmitting}
-                                >
-                                  {isSubmitting
-                                    ? "Submitting..."
-                                    : "Update Client"}
-                                </button>
+                                <div className="d-flex justify-content-end gap-2 my-2">
+                                  <button
+                                    className="btn btn-success"
+                                    type="submit"
+                                    disabled={isSubmitting}
+                                  >
+                                    {isSubmitting
+                                      ? "Submitting..."
+                                      : "Update Count"}
+                                  </button>
+                                </div>
                               </div>
-
                               {/* message  */}
                               {message && (
                                 <h2 className="text-center m-5">{message}</h2>
@@ -730,7 +706,7 @@ const OperaClients = () => {
                       <button
                         type="button"
                         className="btn btn-danger"
-                        onClick={() => deleteclient(receivedId)}
+                        onClick={() => deleteClients(receivedId)}
                       >
                         Delete
                       </button>

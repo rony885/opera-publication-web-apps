@@ -90,7 +90,30 @@ const ApiReducer = (state, action) => {
         isError: false,
       };
 
-    case "SET_API_Book":
+    case "SET_API_UNIT_TYPE":
+      return {
+        ...state,
+        isLoading: false,
+        unit_type: action.payload,
+        isError: false,
+      };
+
+    case "SET_API_UNPAGINATE_UNIT_TYPE":
+      return {
+        ...state,
+        isLoading: false,
+        unpaginate_unit_type: action.payload,
+        isError: false,
+      };
+
+    // case "SET_API_BOOK":
+    //   return {
+    //     ...state,
+    //     isLoading: false,
+    //     book: action.payload,
+    //     isError: false,
+    //   };
+    case "SET_API_BOOK":
       return {
         ...state,
         isLoading: false,
@@ -98,7 +121,7 @@ const ApiReducer = (state, action) => {
         isError: false,
       };
 
-    case "SET_API_UNPAGINATE_Book":
+    case "SET_API_UNPAGINATE_BOOk":
       return {
         ...state,
         isLoading: false,
@@ -106,20 +129,20 @@ const ApiReducer = (state, action) => {
         isError: false,
       };
 
-    // Blog Module
-    case "SET_API_BLOG":
+    // Author Module
+    case "SET_API_AUTHORS":
       return {
         ...state,
         isLoading: false,
-        blog: action.payload,
+        authors: action.payload,
         isError: false,
       };
 
-    case "SET_API_UNPAGINATE_BLOG":
+    case "SET_API_UNPAGINATE_AUTHORS":
       return {
         ...state,
         isLoading: false,
-        unpaginate_blog: action.payload,
+        unpaginate_authors: action.payload,
         isError: false,
       };
 
@@ -140,19 +163,19 @@ const ApiReducer = (state, action) => {
         isError: false,
       };
 
-    case "SET_API_OPERA_CLIENT":
+    case "SET_API_COUNT":
       return {
         ...state,
         isLoading: false,
-        opera_client: action.payload,
+        count: action.payload,
         isError: false,
       };
 
-    case "SET_API_UNPAGINATE_OPERA_CLIENT":
+    case "SET_API_UNPAGINATE_COUNT":
       return {
         ...state,
         isLoading: false,
-        unpaginate_opera_client: action.payload,
+        unpaginate_count: action.payload,
         isError: false,
       };
 
@@ -169,6 +192,39 @@ const ApiReducer = (state, action) => {
         ...state,
         isLoading: false,
         unpaginate_writter_chirkut: action.payload,
+        isError: false,
+      };
+
+    case "SET_API_OPERA_CLIENTS":
+      return {
+        ...state,
+        isLoading: false,
+        opera_clients: action.payload,
+        isError: false,
+      };
+
+    case "SET_API_UNPAGINATE_OPERA_CLIENTS":
+      return {
+        ...state,
+        isLoading: false,
+        unpaginate_opera_clients: action.payload,
+        isError: false,
+      };
+
+    // Blog Module
+    case "SET_API_BLOG":
+      return {
+        ...state,
+        isLoading: false,
+        blog: action.payload,
+        isError: false,
+      };
+
+    case "SET_API_UNPAGINATE_BLOG":
+      return {
+        ...state,
+        isLoading: false,
+        unpaginate_blog: action.payload,
         isError: false,
       };
 

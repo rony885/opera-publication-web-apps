@@ -115,10 +115,23 @@ const CartProvider = ({ children }) => {
   };
 
   // ===== ❤️ WISHLIST ACTIONS =====
+  // const addToWishlist = (product) => {
+  //   dispatch({
+  //     type: "ADD_TO_WISHLIST",
+  //     payload: product,
+  //   });
+  // };
+  // ===== ❤️ WISHLIST ACTIONS =====
   const addToWishlist = (product) => {
+    const wishlistProduct = {
+      ...product,
+      stock: Number(product.stock || 0),
+      inStock: Number(product.stock || 0) > 0,
+    };
+
     dispatch({
       type: "ADD_TO_WISHLIST",
-      payload: product,
+      payload: wishlistProduct,
     });
   };
 

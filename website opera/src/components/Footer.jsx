@@ -254,64 +254,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* <div className="bottom-info">
-          <div className="container">
-            <div className="row g-4 justify-content-lg-around align-items-center justify-content-center">
-              <div className="col-lg-4">
-                <div className="contact-body">
-                  <ul className="social-links">
-                    <li>
-                      <Link to="#" target="_blank">
-                        <i className="fab fa-facebook-f"></i>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="#" target="_blank">
-                        <i className="fa-brands fa-x-twitter"></i>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="#" target="_blank">
-                        <i className="fab fa-instagram"></i>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="#" target="_blank">
-                        <i className="fab fa-dribbble"></i>
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div className="col-lg-4">
-                <div className="copyright-menu">
-                  <ul className="list-unstyled">
-                    <li>
-                      <Link to="#">Privacy</Link>
-                    </li>
-                    <li>
-                      <Link to="#">Policy</Link>
-                    </li>
-                    <li>
-                      <Link to="#">Terms &amp; Conditions </Link>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div className="col-lg-4">
-                <div className="copyright-img">
-                  <Link to="#">
-                    <img
-                      src="/assets/img/others/credit-payment.png"
-                      alt="payment img"
-                    />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div> */}
-
         <div className="copyright-wrap">
           <div className="container">
             <p className="copyright-text">

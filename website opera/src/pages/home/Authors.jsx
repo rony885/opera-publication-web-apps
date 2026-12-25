@@ -1,13 +1,21 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import authorArray from "../../DataJS/authors.js";
+
+// import authorArray from "../../DataJS/authors.js";
+import { useApiContext } from "../../context/ApiContext.jsx";
 
 const Authors = () => {
-  const [authors, setAuthors] = useState([]);
+  // const [authors, setAuthors] = useState([]);
+  // data fetching
+  const { author, fetchAuthor } = useApiContext();
 
   useEffect(() => {
-    setAuthors(authorArray);
-  }, []);
+    fetchAuthor();
+  }, [fetchAuthor]);
+
+  // useEffect(() => {
+  //   setAuthors(authorArray);
+  // }, []);
 
   return (
     <div className="feature-author space">
@@ -27,7 +35,7 @@ const Authors = () => {
           </Link>
         </div>
         <div className="row g-4">
-          {authors.slice(0, 6).map((author) => {
+          {author.slice(0, 6).map((auth) => {
             return (
               <div
                 key={author.id}
@@ -38,14 +46,17 @@ const Authors = () => {
                   <span className="feature-img">
                     {/* <img src={author.img} alt="feature imagee"  style={{height: "195px", width: "195px"}}/> */}
                     <img
-                      src={author.img}
-                      alt="feature imagee"
+                      src={auth.image}
+                      alt={auth.name || auth.english_name}
                       style={{ height: "195px", width: "195px" }}
                     />
                   </span>
                   <h2 className="feature-title fs-5 fw-normal">
-                    <Link to={`/authors/author-details/${author.id}`}>
-                      {author.name}
+                    {/* <Link to={`/authors/author-details/${auth.id}`}>
+                      {auth.name}
+                    </Link> */}
+                    <Link to={`/authors/author-details/${auth.id}`}>
+                      {auth.name || auth.english_name}
                     </Link>
                   </h2>
                 </div>

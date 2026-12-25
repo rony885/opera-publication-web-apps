@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
+
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
 
@@ -118,7 +119,7 @@ const Profile = ({ c_user }) => {
                     "",
                   )}`
                 }
-                alt="Rony71 Profile"
+                alt="Profile Imagee"
               />
             </div>
 

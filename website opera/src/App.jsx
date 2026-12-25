@@ -125,26 +125,39 @@ function App() {
             <Route path="/contact" element={<Contact />} />
 
             <Route path="/wishlist" element={<Wishlist />} />
-            <Route path="/cart" element={<Cart />} />
+            <Route
+              path="/cart"
+              element={<Cart aT={aT} c_user={c_user && c_user.id} />}
+            />
             <Route path="/checkout" element={<Checkout />} />
-
-            <Route path="/profile" element={<Profile c_user={c_user} />} />
-            <Route path="/update-profile/:id" element={<UpdateProfile />} />
-            <Route path="/order-view" element={<OrderView />} />
 
             <Route path="/login" element={<Login />} />
             <Route path="/registration" element={<SignUp />} />
-            <Route path="/accounts" element={<Accounts />} />
+
+            {/* {aT && (
+              <> */}
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/change-password" element={<ChangesPassword />} />
+            {/* {aT && <Route path="/accounts" element={<Accounts />} />} */}
+            {aT && (
+              <Route path="/profile" element={<Profile c_user={c_user} />} />
+            )}
+            {aT && (
+              <Route path="/update-profile/:id" element={<UpdateProfile />} />
+            )}
+            {aT && <Route path="/order-view" element={<OrderView />} />}
+            {/* </>
+            )} */}
 
             {/* ======== ACCOUNT NESTED ROUTES ======== */}
-            <Route path="/accounts" element={<Accounts />}>
-              <Route index element={<AccountDashboard />} />
-              <Route path="profile" element={<Profile c_user={c_user} />} />
-              <Route path="order-view" element={<OrderView />} />
-            </Route>
+            {aT && (
+              <Route path="/accounts" element={<Accounts />}>
+                <Route index element={<AccountDashboard />} />
+                <Route path="profile" element={<Profile c_user={c_user} />} />
+                <Route path="order-view" element={<OrderView />} />
+              </Route>
+            )}
 
             <Route path="*" element={<NotFound />} />
           </Routes>

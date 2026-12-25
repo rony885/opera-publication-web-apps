@@ -4,10 +4,12 @@ import { Link, useParams } from "react-router-dom";
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
 
+import { useCartContext } from "../../context/CartContext.jsx";
+
 import ProductArray from "../../../src/DataJS/Products.js";
 import categoriesArray from "../../DataJS/categories.js";
 import AuthorsArray from "../../DataJS/authors.js";
-import { useCartContext } from "../../context/CartContext.jsx";
+
 import convertToBanglaNumber from "../../components/banglaConvert/convertToBanglaNumber.jsx";
 
 const ProductInfo = () => {
@@ -105,7 +107,7 @@ const ProductInfo = () => {
                   <div className="img">
                     <img
                       // src="/assets/img/shop/product-d-1.jpg"
-                      src={findProductDetails && findProductDetails.img}
+                      src={findProductDetails && findProductDetails.image}
                       alt="Product Imagee"
                     />
                   </div>

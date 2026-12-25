@@ -1,14 +1,22 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import blogArray from "../../../src/DataJS/blog.js";
+
+// import blogArray from "../../../src/DataJS/blog.js";
+import { useApiContext } from "../../context/ApiContext.jsx";
 
 const Blog = () => {
-  const [blogs, setBlogs] = useState([]);
+  // const [blogs, setBlogs] = useState([]);
+  // data fetching
+  const { blog: blogs, fetchBlog } = useApiContext();
 
   useEffect(() => {
-    setBlogs(blogArray);
-  }, []);
+    fetchBlog();
+  }, [fetchBlog]);
+
+  // useEffect(() => {
+  //   setBlogs(blogArray);
+  // }, []);
 
   return (
     <Wrapper>
@@ -40,42 +48,6 @@ const Blog = () => {
 
       <section className="vs-blog-wrapper space-top space-extra-bottom">
         <div className="container">
-          {/* <div className="vs-sort-bar">
-            <div className="row gap-4 align-items-center">
-              <div className="col-md-auto flex-grow-1">
-                <p className="woocommerce-result-count">
-                  Showing <span>1-9 of 40</span> results
-                </p>
-              </div>
-              <div className="col-md-auto">
-                <form className="woocommerce-ordering" method="get">
-                  <select
-                    className="orderby bg-gray"
-                    name="orderby"
-                    aria-label="Shop order"
-                  >
-                    <option defaultValue="recent_product" selected="selected">
-                      Short By Latest
-                    </option>
-                    <option defaultValue="popularity">
-                      Sort by popularity
-                    </option>
-                    <option defaultValue="rating">
-                      Sort by average rating
-                    </option>
-                    <option defaultValue="date">Sort by latest</option>
-                    <option defaultValue="price">
-                      Sort by price: low to high
-                    </option>
-                    <option defaultValue="price-desc">
-                      Sort by price: high to low
-                    </option>
-                  </select>
-                </form>
-              </div>
-            </div>
-          </div> */}
-
           <div className="row g-4">
             {blogs.map((item, index) => (
               <div
@@ -88,7 +60,8 @@ const Blog = () => {
                     <Link to={`/blog-details/${item.id}`}>
                       <img
                         className="blog-img__img"
-                        src={item.img}
+                        // src={item.img}
+                        src={item.image}
                         alt="Blog Imagee"
                       />
                     </Link>
@@ -107,7 +80,8 @@ const Blog = () => {
                           fontWeight: "400",
                         }}
                       >
-                        {item.date}
+                        {/* {item.date} */}
+                        {item.pub_date}
                       </span>
                     </div>
                   </div>

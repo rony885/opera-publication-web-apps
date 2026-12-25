@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 
@@ -6,9 +6,10 @@ import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
 
 import convertToBanglaNumber from "../../components/banglaConvert/convertToBanglaNumber.jsx";
-import AuthorsArray from "../../../src/DataJS/authors.js";
-import ProductArray from "../../../src/DataJS/Products.js";
+// import AuthorsArray from "../../../src/DataJS/authors.js";
+// import ProductArray from "../../../src/DataJS/Products.js";
 import { useCartContext } from "../../context/CartContext.jsx";
+import { useApiContext } from "../../context/ApiContext.jsx";
 
 const RomanceProduct = () => {
   const {
@@ -20,25 +21,41 @@ const RomanceProduct = () => {
     wishlist,
   } = useCartContext();
 
-  const [products, setProducts] = useState([]);
-  const [authors, setAuthors] = useState([]);
+  // data fetching
+  const { books, author, fetchBooks, fetchAuthor } = useApiContext();
+
+  // const [products, setProducts] = useState([]);
+  // const [authors, setAuthors] = useState([]);
   // const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    setProducts(ProductArray);
-    setAuthors(AuthorsArray);
-    // setCategories(categoriesArray);
-  }, []);
+    fetchBooks();
+    fetchAuthor();
+  }, [fetchAuthor, fetchBooks]);
+
+  // useEffect(() => {
+  //   setProducts(ProductArray);
+  //   setAuthors(AuthorsArray);
+  //   // setCategories(categoriesArray);
+  // }, []);
 
   const allBestSellingBook =
-    products && products.filter((prod) => prod.isBestSellingBook === true);
+    books && books.filter((prod) => prod.isBestSellingBook === true);
 
+  // const getAuthorName = (book) => {
+  //   const author = authors.find((item) => item.id === book.authorId);
+
+  //   return /^[A-Za-z0-9\s.,'"():&-]+$/.test(book.title)
+  //     ? author?.englishName
+  //     : author?.name;
+  // };
+
+  // Get Author Name Based on Book Title Language
   const getAuthorName = (book) => {
-    const author = authors.find((item) => item.id === book.authorId);
-
-    return /^[A-Za-z0-9\s.,'"():&-]+$/.test(book.title)
-      ? author?.englishName
-      : author?.name;
+    const authorData = author?.find((item) => item.id === book.author?.id);
+    return /^[A-Za-z]/.test(book.title)
+      ? authorData?.english_name || authorData?.name
+      : book.author?.name;
   };
 
   return (
@@ -79,7 +96,7 @@ const RomanceProduct = () => {
                     >
                       <div className="product-img">
                         <img
-                          src={book.img}
+                          src={book.image}
                           alt={book.title}
                           style={{ height: "310px" }}
                         />
@@ -170,7 +187,7 @@ const RomanceProduct = () => {
                           />
                         </div>
 
-                        <ul className="post-box">
+                        {/* <ul className="post-box">
                           {book.badge.map((tag, idx) => (
                             <li
                               key={idx}
@@ -179,6 +196,11 @@ const RomanceProduct = () => {
                               {tag}
                             </li>
                           ))}
+                        </ul> */}
+
+                        <ul className="post-box">
+                          <li className="২৫">হট</li>
+                          <li>২৫%</li>
                         </ul>
                       </div>
 
@@ -190,7 +212,9 @@ const RomanceProduct = () => {
 
                           <ul className="price-list fw-normal">
                             <li>
-                              <del>৳{convertToBanglaNumber(book.oldPrice)}</del>
+                              <del>
+                                ৳{convertToBanglaNumber(book.old_price)}
+                              </del>
                             </li>
                             <li>
                               <span className="fw-normal">৳</span>

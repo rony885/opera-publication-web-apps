@@ -44,6 +44,7 @@ import UpdateUser from "./pages/Users/UpdateUser";
 import Profile from "./pages/Authentication/Profile";
 import ChangePassword from "./pages/Authentication/ChangePassword";
 import Opera from "./pages/Opera/Opera";
+import CountOpera from "./pages/Opera/CountOpera";
 import OperaClients from "./pages/Opera/OperaClients";
 // import AddOperaClient from "./pages/Opera/AddOperaClient";
 import WriterChirkut from "./pages/Opera/WriterChirkut";
@@ -55,11 +56,13 @@ import Banner from "./pages/Home/Banner";
 import UpdateBanner from "./pages/Home/UpdateBanner";
 import Feature from "./pages/Home/Feature";
 import UpdateFeature from "./pages/Home/UpdateFeature";
-import CountOpera from "./pages/Opera/CountOpera";
-import AddCountOpera from "./pages/Opera/AddCountOpera";
+
 import { useApiContext } from "./context/ApiContext";
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSidebarEnabled, setIsSidebarEnabled] = useState(false);
+
   const { c_user } = useApiContext();
   const aT = localStorage.getItem(
     "operaPublicationSuperuserandstaffAccessToken",
@@ -67,9 +70,6 @@ function App() {
   const rT = localStorage.getItem(
     "operaPublicationSuperuserandstaffRefreshToken",
   );
-
-  const [isLoading, setIsLoading] = useState(true);
-  const [isSidebarEnabled, setIsSidebarEnabled] = useState(false);
 
   const dhandleLogout = async () => {
     try {
@@ -153,9 +153,6 @@ function App() {
       <BrowserRouter basename="/">
         <Routes>
           <Route path="/" element={<SignIn />}></Route>
-          <Route path="/register" element={<SignUp />}></Route>
-          <Route path="/reset-password" element={<ResetPassword />}></Route>
-          <Route path="/forgot-password" element={<ForgotPassword />}></Route>
           <Route path="*" element={<NotFound />}></Route>
         </Routes>
       </BrowserRouter>
@@ -180,7 +177,7 @@ function App() {
 
             <Routes>
               <Route path="/" element={<Dashboard />}></Route>
-              <Route path="/home-list" element={<Home />}></Route>
+              <Route path="/slider" element={<Home />}></Route>
               <Route path="/create-slider" element={<AddHome />}></Route>
               <Route path="/update-slider/:id" element={<UpdateHome />}></Route>
               <Route path="/banner" element={<Banner />}></Route>
@@ -196,30 +193,25 @@ function App() {
                 element={<UpdateFeature />}
               ></Route>
 
-              <Route path="/book-list" element={<ProductsList />}></Route>
+              <Route path="/books" element={<ProductsList />}></Route>
               <Route path="/add-book" element={<AddProduct />}></Route>
-              <Route path="/book-update" element={<ProductEdit />}></Route>
+              <Route path="/update-book/:productId" element={<ProductEdit />}></Route>
 
               <Route path="/category" element={<Category />}></Route>
 
               <Route path="/authors" element={<Authors />}></Route>
               <Route path="/add-author" element={<AddAuthor />}></Route>
-              <Route path="/author-update" element={<UpdateAuthor />}></Route>
+              <Route
+                path="/author-update/:id"
+                element={<UpdateAuthor />}
+              ></Route>
 
               <Route path="/blogs" element={<Blog />}></Route>
               <Route path="/create-blog" element={<AddBlog />}></Route>
               <Route path="/blog-update/:id" element={<UpdateBlog />}></Route>
 
               <Route path="/opera" element={<Opera />}></Route>
-              <Route path="/achievement" element={<CountOpera />}></Route>
-              <Route
-                path="/add-achievement"
-                element={<AddCountOpera />}
-              ></Route>
-              <Route
-                path="/achievement-update/:id"
-                element={<AddCountOpera />}
-              ></Route>
+              <Route path="/count-opera" element={<CountOpera />}></Route>
               <Route path="/writer-chirkut" element={<WriterChirkut />}></Route>
               <Route
                 path="/add-writer-chirkut"
@@ -245,13 +237,13 @@ function App() {
                 element={<ChangePassword />}
               ></Route>
 
-              {/* <Route path="/sign-in" element={<SignIn />}></Route>
+              <Route path="/sign-in" element={<SignIn />}></Route>
               <Route path="/register" element={<SignUp />}></Route>
               <Route path="/reset-password" element={<ResetPassword />}></Route>
               <Route
                 path="/forgot-password"
                 element={<ForgotPassword />}
-              ></Route> */}
+              ></Route>
 
               <Route path="/company-info" element={<CompanySettings />}></Route>
               <Route path="/utilities" element={<Utilities />}></Route>

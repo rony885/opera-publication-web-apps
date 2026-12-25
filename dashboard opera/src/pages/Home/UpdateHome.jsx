@@ -162,7 +162,7 @@ const UpdateHome = () => {
                                   isValid={
                                     touched.slider_title && !errors.slider_title
                                   }
-                                  classname="form-control mb-0"
+                                  className="form-control mb-0"
                                 />
                                 <Form.Control.Feedback type="invalid">
                                   {errors.slider_title}
@@ -220,7 +220,7 @@ const UpdateHome = () => {
                                     touched.slider_description &&
                                     !errors.slider_description
                                   }
-                                  classname="form-control mb-0"
+                                  className="form-control mb-0"
                                 />
                                 <Form.Control.Feedback type="invalid">
                                   {errors.slider_description}
@@ -231,7 +231,6 @@ const UpdateHome = () => {
                         </div>
 
                         <div className="row">
-                          {" "}
                           <div className="col-lg-4">
                             <Form.Group className="form-outline mb-3 imgDiv divv">
                               <Form.Label>

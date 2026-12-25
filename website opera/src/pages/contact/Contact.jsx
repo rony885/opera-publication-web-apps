@@ -4,11 +4,11 @@ import { Link } from "react-router-dom";
 
 // import { useApiContext } from "../../context/ApiContext";
 
-import { Formik, Form as FormikForm } from "formik";
-import Form from "react-bootstrap/Form";
-// import InputGroup from "react-bootstrap/InputGroup";
 import * as yup from "yup";
 import axios from "axios";
+import Form from "react-bootstrap/Form";
+import { Formik, Form as FormikForm } from "formik";
+// import InputGroup from "react-bootstrap/InputGroup";
 
 const initialValues = {
   name: "",
@@ -481,8 +481,8 @@ const Wrapper = styled.section`
     color: #000000;
   }
   .form-control {
-  text-transform: none;
-}
+    text-transform: none;
+  }
 
   .form-control:focus {
     /* background-color: transparent !important; */

@@ -1,10 +1,40 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Footer from "../../components/Footer";
 import { Link } from "react-router-dom";
 import "@iconify-icon/react";
 import Tooltip from "@mui/material/Tooltip";
 
+import axios from "axios";
+import { useApiContext } from "../../context/ApiContext";
+
 const ProductsList = () => {
+  const {
+    book,
+    fetchBook,
+    // handleApiPageChange,
+    // handleApiItemPerPageChange,
+    // handleApiSearchItemChange,
+    // resetPagination,
+  } = useApiContext();
+
+  useEffect(() => {
+    fetchBook();
+  }, [fetchBook]);
+
+  const [receivedId, setReceivedId] = useState(null);
+
+  // delete
+  const getId = (id) => {
+    setReceivedId(id);
+  };
+
+  const deleteBook = async (id) => {
+    await axios.delete(
+      `${process.env.REACT_APP_BASE_URL}/book_api/unpaginate_book/${id}/`,
+    );
+    window.location.reload(false);
+  };
+
   return (
     <div className="page-content">
       <div className="container-fluid">
@@ -43,13 +73,14 @@ const ProductsList = () => {
                       </th>
 
                       <th className="text-center">Image</th>
+                      <th className="text-center">Book ID</th>
                       <th className="text-center">Name</th>
                       <th className="text-center">Subtitle</th>
                       <th className="text-center">Author</th>
                       <th className="text-center">Category</th>
                       <th className="text-center">Old Price</th>
-                      <th className="text-center">Price</th>
                       <th className="text-center">Discount (%)</th>
+                      <th className="text-center">Price</th>
                       <th className="text-center">Stock</th>
                       <th className="text-center">Book Total Page</th>
                       <th className="text-center">Status</th>
@@ -58,58 +89,69 @@ const ProductsList = () => {
                   </thead>
 
                   <tbody>
-                    <tr>
-                      <td className="text-start">1</td>
-                      <td>
-                        <div className="d-flex align-items-center justify-content-center gap-2">
-                          <div className="rounded bg-light avatar-md d-flex align-items-center justify-content-center">
-                            <img
-                              src="/assets/images/product/p-1.png"
-                              alt=""
-                              className="avatar-md"
-                            />
-                          </div>
-                        </div>
-                      </td>
-                      <td className="text-center">প্রম্পট ইঞ্জিনিয়ারিং</td>
-                      <td className="text-center">Subtitle eee</td>
-                      <td className="text-center">Rafi</td>
-                      <td className="text-center">Category yyy</td>
-                      <td className="text-center">0.00</td>
-                      <td className="text-center">0.00</td>
-                      <td className="text-center">0.00%</td>
-                      <td className="text-center">00</td>
-                      <td className="text-center">000</td>
-                      <td className="text-center">Active</td>
-                      <td>
-                        <div className="d-flex gap-2 justify-content-end align-items-center">
-                          <Tooltip title="Edit" arrow>
-                            <Link
-                              to="/book-update"
-                              className="btn btn-soft-primary btn-sm"
-                            >
-                              <iconify-icon
-                                icon="solar:pen-2-broken"
-                                className="align-middle fs-18"
-                              ></iconify-icon>
-                            </Link>
-                          </Tooltip>
+                    {book &&
+                      book.map((item, index) => {
+                        return (
+                          <tr key={item.id}>
+                            <td className="text-start">{index + 1}</td>
+                            <td>
+                              <div className="d-flex align-items-center justify-content-center gap-2">
+                                <div className="rounded bg-light avatar-md d-flex align-items-center justify-content-center">
+                                  <img
+                                    // src="/assets/images/product/p-1.png"
+                                    src={item.image}
+                                    alt="avatar-image"
+                                    className="avatar-md"
+                                  />
+                                </div>
+                              </div>
+                            </td>
+                            <td className="text-center">{item.book_id}</td>
+                            <td className="text-center">{item.title}</td>
+                            <td className="text-center">{item.subtitle}</td>
+                            <td className="text-center">{item.author.name}</td>
+                            <td className="text-center">
+                              {item.category.name}
+                            </td>
+                            <td className="text-center">{item.old_price}</td>
+                            <td className="text-center">{item.discount}%</td>
+                            <td className="text-center">{item.price}</td>
+                            <td className="text-center">{item.stock}</td>
+                            <td className="text-center">{item.total_pages}</td>
+                            <td className="text-center">
+                              {item.status === true ? "Active" : "Inactive"}
+                            </td>
+                            <td>
+                              <div className="d-flex gap-2 justify-content-end align-items-center">
+                                <Tooltip title="Edit" arrow>
+                                  <Link
+                                    to={`/update-book/${item.id}`}
+                                    className="btn btn-soft-primary btn-sm"
+                                  >
+                                    <iconify-icon
+                                      icon="solar:pen-2-broken"
+                                      className="align-middle fs-18"
+                                    ></iconify-icon>
+                                  </Link>
+                                </Tooltip>
 
-                          <Tooltip title="Delete" arrow>
-                            <button className="btn btn-soft-danger btn-sm">
-                              <iconify-icon
-                                icon="solar:trash-bin-minimalistic-2-broken"
-                                className="align-middle fs-18"
-                                data-bs-toggle="modal"
-                                data-bs-target="#deleteModal"
-                                type="button"
-                                // onClick={() => getId(item.id)}
-                              ></iconify-icon>
-                            </button>
-                          </Tooltip>
-                        </div>
-                      </td>
-                    </tr>
+                                <Tooltip title="Delete" arrow>
+                                  <button className="btn btn-soft-danger btn-sm">
+                                    <iconify-icon
+                                      icon="solar:trash-bin-minimalistic-2-broken"
+                                      className="align-middle fs-18"
+                                      data-bs-toggle="modal"
+                                      data-bs-target="#deleteModal"
+                                      type="button"
+                                      onClick={() => getId(item.id)}
+                                    ></iconify-icon>
+                                  </button>
+                                </Tooltip>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
                   </tbody>
                 </table>
               </div>
@@ -190,7 +232,7 @@ const ProductsList = () => {
                     <button
                       type="button"
                       className="btn btn-danger"
-                      // onClick={() => deleteProduct(receivedId)}
+                      onClick={() => deleteBook(receivedId)}
                     >
                       Delete
                     </button>

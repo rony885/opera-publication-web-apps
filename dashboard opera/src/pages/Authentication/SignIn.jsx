@@ -1,13 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
+import { Formik, Form as FormikForm } from "formik";
 import * as yup from "yup";
 import axios from "axios";
 import Form from "react-bootstrap/Form";
 import InputGroup from "react-bootstrap/InputGroup";
-import { Formik, Form as FormikForm } from "formik";
-import { useState } from "react";
 
 const initialValues = {
   email: "",
@@ -30,7 +29,7 @@ const SignIn = () => {
   const navigate = useNavigate();
   const [message, setMessage] = useState();
 
-  const AddLoginFunc = async (values) => {
+  const LoginFunc = async (values) => {
     let formfield = new FormData();
 
     // Append individual fields
@@ -67,32 +66,16 @@ const SignIn = () => {
       });
   };
 
-  // const submitLoginForm = async (
-  //   values,
-  //   { setErrors, setSubmitting, resetForm },
-  // ) => {
-  //   try {
-  //     LoginFunc(values);
-  //     setSubmitting(false);
-  //     // resetForm();
-  //   } catch (error) {
-  //     setErrors({ error: error.message });
-  //   }
-  // };
-
-  
   const submitLoginForm = async (
     values,
     { setErrors, setSubmitting, resetForm },
   ) => {
     try {
-      setSubmitting(true); // Disable button during submission
-      await AddLoginFunc(values); // Ensure this function returns a promise
-      setSubmitting(false); // Re-enable button if necessary after submission
-      // resetForm(); // Uncomment if you want to reset the form after submission
+      LoginFunc(values);
+      setSubmitting(false);
+      // resetForm();
     } catch (error) {
       setErrors({ error: error.message });
-      setSubmitting(false); // Re-enable button in case of an error
     }
   };
 
@@ -145,13 +128,12 @@ const SignIn = () => {
                       }) => (
                         <FormikForm noValidate onSubmit={handleSubmit}>
                           <div className="authentication-form">
-                            <div className="mb-2">
+                            <div className="mb-3">
                               <Form.Group className="form-outline">
                                 <Form.Label>
                                   Username<span className="text-danger">*</span>
                                 </Form.Label>
                                 <InputGroup hasValidation>
-                                  {/* <InputGroup.Text>@</InputGroup.Text> */}
                                   <Form.Control
                                     type="text"
                                     name="email"
@@ -171,48 +153,60 @@ const SignIn = () => {
                               </Form.Group>
                             </div>
 
-                            <div className="mb-4">
+                            <Form.Group className="form-outline mb-3">
                               <Link
                                 to="/forgot-password"
                                 className="float-end text-muted text-unline-dashed ms-1"
                               >
                                 Forgot password
                               </Link>
+                              <Form.Label>
+                                Password<span className="text-danger">*</span>
+                              </Form.Label>
 
-                              <Form.Group className="form-outline">
-                                <Form.Label>
-                                  Password<span className="text-danger">*</span>
-                                </Form.Label>
+                              <InputGroup hasValidation>
+                                <Form.Control
+                                  type={showPassword ? "text" : "password"}
+                                  name="password"
+                                  id="password"
+                                  value={values.password}
+                                  onChange={handleChange}
+                                  isInvalid={
+                                    !!touched.password && !!errors.password
+                                  }
+                                  isValid={touched.password && !errors.password}
+                                  placeholder="Enter password"
+                                  className="form-control"
+                                />
+                                <InputGroup.Text
+                                  onClick={() =>
+                                    setShowPassword((prev) => !prev)
+                                  }
+                                  style={{ cursor: "pointer" }}
+                                >
+                                  {showPassword ? <FaEyeSlash /> : <FaEye />}
+                                </InputGroup.Text>
+                                <Form.Control.Feedback type="invalid">
+                                  {errors.password}
+                                </Form.Control.Feedback>
+                              </InputGroup>
+                            </Form.Group>
 
-                                <InputGroup hasValidation>
-                                  <Form.Control
-                                    type={showPassword ? "text" : "password"} // toggle between text and password
-                                    name="password"
-                                    id="password"
-                                    value={values.password}
-                                    onChange={handleChange}
-                                    isInvalid={
-                                      !!touched.password && !!errors.password
-                                    }
-                                    isValid={
-                                      touched.password && !errors.password
-                                    }
-                                    className="form-control"
-                                  />
-                                  <InputGroup.Text
-                                    onClick={() =>
-                                      setShowPassword((prev) => !prev)
-                                    }
-                                    style={{ cursor: "pointer" }}
-                                  >
-                                    {showPassword ? <FaEyeSlash /> : <FaEye />}
-                                  </InputGroup.Text>
-                                  <Form.Control.Feedback type="invalid">
-                                    {errors.password}
-                                  </Form.Control.Feedback>
-                                </InputGroup>
-                              </Form.Group>
-                            </div>
+                            {/* <div className="mb-3">
+                              <div className="form-check">
+                                <input
+                                  type="checkbox"
+                                  className="form-check-input"
+                                  id="checkbox-signin"
+                                />
+                                <label
+                                  className="form-check-label"
+                                  htmlFor="checkbox-signin"
+                                >
+                                  Remember me
+                                </label>
+                              </div>
+                            </div> */}
 
                             <div className="mb-1 text-center d-grid">
                               <button
@@ -220,13 +214,13 @@ const SignIn = () => {
                                 type="submit"
                                 disabled={isSubmitting}
                               >
-                                {/* Sign In */}
-                                 {isSubmitting ? "Signing..." : "Login"}
+                                Sign In
                               </button>
                             </div>
                           </div>
+
                           {message && (
-                            <div className="alert alert-danger text-center">
+                            <div className="alert alert-danger text-center  text-danger">
                               {message}
                             </div>
                           )}

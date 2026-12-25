@@ -170,7 +170,7 @@ const UpdateFeature = () => {
                                     touched.feature_title &&
                                     !errors.feature_title
                                   }
-                                  classname="form-control mb-0"
+                                  className="form-control mb-0"
                                 />
                                 <Form.Control.Feedback type="invalid">
                                   {errors.feature_title}

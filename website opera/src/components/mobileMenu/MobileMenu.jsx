@@ -27,40 +27,6 @@ const MobileMenu = ({ menuOpen, closeMenu }) => {
             </button>
           </div>
           <div className="vs-mobile-menu">
-            {/* <ul>
-              <li className="">
-                <Link to="/">Home</Link>
-              </li>
-
-              <li>
-                <Link to="/about">About</Link>
-              </li>
-
-              <li className="">
-                <Link to="/shop">Shop</Link>
-              </li>
-
-              <li className="menu-item-has-children">
-                <Link to="/about">Vendor</Link>
-                <ul className="sub-menu">
-                  <li>
-                    <Link to="/vendor">Vendor</Link>
-                  </li>
-                  <li>
-                    <Link to="/vendor-details">Vendor Details</Link>
-                  </li>
-                </ul>
-              </li>
-
-              <li>
-                <Link to="/blog">Blog</Link>
-              </li>
-
-              <li>
-                <Link to="/contact">Contact</Link>
-              </li>
-            </ul> */}
-
             <ul>
               <li>
                 <NavLink
@@ -91,35 +57,6 @@ const MobileMenu = ({ menuOpen, closeMenu }) => {
                   লেখক
                 </NavLink>
               </li>
-
-              {/* <li className="menu-item-has-children">
-                <NavLink
-                  to="/vendor"
-                  className={({ isActive }) => (isActive ? "active" : "")}
-                >
-                  Vendor
-                </NavLink>
-                <ul className="sub-menu">
-                  <li>
-                    <NavLink
-                      to="/vendor"
-                      className={({ isActive }) => (isActive ? "active" : "")}
-                      onClick={closeMenu}
-                    >
-                      Vendor
-                    </NavLink>
-                  </li>
-                  <li>
-                    <NavLink
-                      to="/vendor-details"
-                      className={({ isActive }) => (isActive ? "active" : "")}
-                      onClick={closeMenu}
-                    >
-                      Vendor Details
-                    </NavLink>
-                  </li>
-                </ul>
-              </li> */}
 
               <li>
                 <NavLink

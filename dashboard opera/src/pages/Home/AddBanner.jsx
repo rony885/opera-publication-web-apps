@@ -157,7 +157,7 @@ const AddBanner = () => {
                     }) => (
                       <FormikForm noValidate onSubmit={(e) => handleSubmit(e)}>
                         <div className="row">
-                          <div className="col-lg-6">
+                          <div className="col-lg-4">
                             <Form.Group className="form-outline mb-3">
                               <Form.Label>
                                 Title
@@ -177,7 +177,7 @@ const AddBanner = () => {
                                   isValid={
                                     touched.banner_title && !errors.banner_title
                                   }
-                                  classname="form-control mb-0"
+                                  className="form-control mb-0"
                                 />
                                 <Form.Control.Feedback type="invalid">
                                   {errors.banner_title}
@@ -186,7 +186,7 @@ const AddBanner = () => {
                             </Form.Group>
                           </div>
 
-                          <div className="col-lg-6">
+                          <div className="col-lg-4">
                             <Form.Group className="form-outline mb-3">
                               <Form.Label>
                                 Price
@@ -206,10 +206,38 @@ const AddBanner = () => {
                                   isValid={
                                     touched.banner_price && !errors.banner_price
                                   }
-                                  classname="form-control mb-0"
+                                  className="form-control mb-0"
                                 />
                                 <Form.Control.Feedback type="invalid">
                                   {errors.banner_price}
+                                </Form.Control.Feedback>
+                              </InputGroup>
+                            </Form.Group>
+                          </div>
+
+                          <div className="col-lg-4">
+                            <Form.Group className="form-outline mb-3">
+                              <Form.Label>
+                                Status<span></span>
+                              </Form.Label>
+                              <InputGroup hasValidation>
+                                <Form.Select
+                                  name="status"
+                                  id="status"
+                                  value={values.status}
+                                  onChange={handleChange}
+                                  isInvalid={
+                                    !!touched.status && !!errors.status
+                                  }
+                                  isValid={touched.status && !errors.status}
+                                  className="form-control mb-0"
+                                >
+                                  <option value="">Select</option>
+                                  <option value={`${true}`}>Active</option>
+                                  <option value={`${false}`}>Inactive</option>
+                                </Form.Select>
+                                <Form.Control.Feedback type="invalid">
+                                  {errors.status}
                                 </Form.Control.Feedback>
                               </InputGroup>
                             </Form.Group>

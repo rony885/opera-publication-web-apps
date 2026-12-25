@@ -219,7 +219,7 @@ const Utilities = () => {
                 </div>
               </div>
 
-              {/* ========= Add Modal ========= */}
+              {/* ==== Add Modal ==== */}
               <div
                 className="modal fade"
                 id="createModalCenteredScrollable"
@@ -318,7 +318,7 @@ const Utilities = () => {
                 </div>
               </div>
 
-              {/* ========= Edit Modal ========= */}
+              {/* ==== Edit Modal ==== */}
               <div
                 className="modal fade"
                 id="exampleModalCenteredScrollable"
@@ -417,7 +417,7 @@ const Utilities = () => {
                 </div>
               </div>
 
-              {/* ========= Delete Modal ========= */}
+              {/* ==== Delete Modal ==== */}
               <div
                 className="modal fade"
                 id="deleteModal"
