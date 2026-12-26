@@ -38,7 +38,7 @@ const Authors = () => {
           {author.slice(0, 6).map((auth) => {
             return (
               <div
-                key={author.id}
+                key={auth.id}
                 className="col-xl-2 col-lg-3 col-md-4 col-6 wow animate__fadeInUp"
                 data-wow-delay="0.20s"
               >

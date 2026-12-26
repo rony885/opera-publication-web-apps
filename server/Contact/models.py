@@ -27,7 +27,7 @@ class ContactMessage(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["-created_at"]
+        ordering = ["created_at"]
         verbose_name = "Contact Message"
         verbose_name_plural = "Contact Messages"
 

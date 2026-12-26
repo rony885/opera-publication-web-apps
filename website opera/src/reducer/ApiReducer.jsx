@@ -24,6 +24,55 @@ const ApiReducer = (state, action) => {
         isError: false,
       };
 
+    // Home module
+    case "SET_API_HOME":
+      return {
+        ...state,
+        isLoading: false,
+        home: action.payload,
+        isError: false,
+      };
+
+    case "SET_API_UNPAGINATE_HOME":
+      return {
+        ...state,
+        isLoading: false,
+        unpaginate_home: action.payload,
+        isError: false,
+      };
+
+    case "SET_API_BANNER":
+      return {
+        ...state,
+        isLoading: false,
+        banner: action.payload,
+        isError: false,
+      };
+
+    case "SET_API_UNPAGINATE_BANNER":
+      return {
+        ...state,
+        isLoading: false,
+        unpaginate_banner: action.payload,
+        isError: false,
+      };
+
+    case "SET_API_FEATURE":
+      return {
+        ...state,
+        isLoading: false,
+        feature: action.payload,
+        isError: false,
+      };
+
+    case "SET_API_UNPAGINATE_FEATURE":
+      return {
+        ...state,
+        isLoading: false,
+        unpaginate_feature: action.payload,
+        isError: false,
+      };
+
     // Books module
     case "SET_API_CATEGORY":
       return {

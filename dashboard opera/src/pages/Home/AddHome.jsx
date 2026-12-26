@@ -58,7 +58,7 @@ const AddHome = () => {
     })
       .then((response) => {
         setMessage(response.success, "Home Slider is successfuly created...");
-        navigate("/home-list");
+        navigate("/slider");
         window.location.reload(false);
       })
       .catch((error) => {

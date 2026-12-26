@@ -31,40 +31,43 @@ from .serializers import (
 
 
 class OperaSectionView(viewsets.ModelViewSet):
-    queryset = OperaSection.objects.all().order_by("-created_at")
+    # ==== this is -created_at means serial show 1, 2, 3 ====
+    # ==== this is -created_at means oposite serial show 3, 2, 1 ====
+    # queryset = OperaSection.objects.all().order_by("-created_at")
+    queryset = OperaSection.objects.all().order_by("created_at")
     serializer_class = OperaSerializer
 
 
 class OperaSectionUnpaginateView(viewsets.ModelViewSet):
-    queryset = OperaSection.objects.all().order_by("-created_at")
+    queryset = OperaSection.objects.all().order_by("created_at")
     serializer_class = UnpaginateOperaSerializer
 
 class OperaStatisticView(viewsets.ModelViewSet):
-    queryset = OperaStatistic.objects.all().order_by("-created_at")
+    queryset = OperaStatistic.objects.all().order_by("created_at")
     serializer_class = OperaStatisticSerializer
 
 class UnpaginateOperaStatisticView(viewsets.ModelViewSet):
-    queryset = OperaStatistic.objects.all().order_by("-created_at")
+    queryset = OperaStatistic.objects.all().order_by("created_at")
     serializer_class = UnpaginateOperaStatisticSerializer
         
     
 class WritterChirkutView(viewsets.ModelViewSet):
-    queryset = WritterChirkut.objects.all().order_by("-created_at")
+    queryset = WritterChirkut.objects.all().order_by("created_at")
     serializer_class = WritterChirkutSerializer
     # pagination_class = WritterChirkutPagination
 
 
 class UnpaginateWritterChirkutView(viewsets.ModelViewSet):
-    queryset = WritterChirkut.objects.all().order_by("-created_at")
+    queryset = WritterChirkut.objects.all().order_by("created_at")
     serializer_class = UnpaginateWritterChirkutSerializer
     
     
 class OperaClientView(viewsets.ModelViewSet):
-    queryset = OperaClient.objects.all().order_by("-created_at")
+    queryset = OperaClient.objects.all().order_by("created_at")
     serializer_class = OperaClientSerializer
     # pagination_class = OperaClientPagination
 
 
 class UnpaginateOperaClientView(viewsets.ModelViewSet):
-    queryset = OperaClient.objects.all().order_by("-created_at")
+    queryset = OperaClient.objects.all().order_by("created_at")
     serializer_class = UnpaginateOperaClientSerializer

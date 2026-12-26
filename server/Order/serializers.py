@@ -1,8 +1,7 @@
 from rest_framework import serializers
 from .models import Order, OrderDetail
 from Books.serializers import BookSerializer
-# from Settings.serializers import CourierSerializer, DeliveryTypeSerializer
-from Settings.serializers import DeliveryTypeSerializer
+from Settings.serializers import CourierSerializer, DeliveryTypeSerializer
 from CustomUser.serializers import UserSerializer
 from Books.models import Book
 
@@ -12,7 +11,7 @@ class OrderDetailCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = OrderDetail
         fields = ['product', 'bdtRate', 'quantity',
-                  'linePrice', 'size', 'color', 'created_at', 'updated_at']
+                  'linePrice', 'created_at', 'updated_at']
 
 
 class OrderDetailSerializer(serializers.ModelSerializer):
@@ -21,7 +20,7 @@ class OrderDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = OrderDetail
         fields = ['id', 'order', 'product',
-                  'bdtRate', 'quantity', 'linePrice', 'size', 'color',  'created_at', 'updated_at']
+                  'bdtRate', 'quantity', 'linePrice', 'created_at', 'updated_at']
 
 
 class UnpaginateOrderDetailSerializer(serializers.ModelSerializer):
@@ -31,7 +30,7 @@ class UnpaginateOrderDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = OrderDetail
         fields = ['id', 'order', 'product',
-                  'bdtRate', 'quantity', 'linePrice', 'size', 'color',  'created_at', 'updated_at']
+                  'bdtRate', 'quantity', 'linePrice', 'created_at', 'updated_at']
 
 
 # order
@@ -43,7 +42,7 @@ class OrderSerializer(serializers.ModelSerializer):
         fields = ['id', 'order_no', 'invoice_no',
                   'courier', 'customer', 'delivery_type',
                   'order_date_time', 'order_date', 'delivery_status', 'payment_method', 'note',
-                  'total_item', 'total_amount',  'discount', 'payable_amount', 'paid_amount',
+                  'total_item', 'total_amount', 'discount', 'payable_amount', 'paid_amount',
                   'due_amount', 'delivery_charge', 'grand_total_amount',
                   'order_details',  'created_at', 'updated_at']
 
@@ -81,7 +80,7 @@ class OrderSerializer(serializers.ModelSerializer):
 
 
 class UnpaginateOrderSerializer(serializers.ModelSerializer):
-    # courier = CourierSerializer()
+    courier = CourierSerializer()
     customer = UserSerializer()
     delivery_type = DeliveryTypeSerializer()
     order_details = UnpaginateOrderDetailSerializer(many=True)
@@ -91,7 +90,7 @@ class UnpaginateOrderSerializer(serializers.ModelSerializer):
         fields = ['id', 'order_no', 'invoice_no',
                   'courier', 'customer', 'delivery_type',
                   'order_date_time', 'order_date', 'delivery_status', 'payment_method', 'note',
-                  'total_item', 'total_amount',  'discount', 'payable_amount', 'paid_amount',
+                  'total_item', 'total_amount', 'discount', 'payable_amount', 'paid_amount',
                   'due_amount', 'delivery_charge', 'grand_total_amount',
                   'order_details',  'created_at', 'updated_at']
 

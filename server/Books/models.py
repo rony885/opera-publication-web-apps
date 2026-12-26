@@ -45,7 +45,7 @@ class Category(models.Model):
 
     class Meta:
         db_table = "category"
-        ordering = ["name"]
+        # ordering = ["name"]
 
     def __str__(self):
         return self.name
@@ -68,7 +68,7 @@ class UnitType(models.Model):
 
     class Meta:
         db_table = "unit_type"
-        ordering = ["name"]
+        # ordering = ["name"]
 
     def __str__(self):
         return self.name
@@ -93,11 +93,11 @@ class UnitType(models.Model):
 
 class Book(models.Model):
 
-    BOOK_TYPE = (
-        ("Hard Copy", "Hard Copy"),
-        ("PDF", "PDF"),
-        ("E-Book", "E-Book"),
-    )
+    # BOOK_TYPE = (
+    #     ("Hard Copy", "Hard Copy"),
+    #     ("PDF", "PDF"),
+    #     ("E-Book", "E-Book"),
+    # )
 
     book_id = models.CharField(
         max_length=25,
@@ -107,11 +107,12 @@ class Book(models.Model):
 
     status = models.BooleanField(default=True)
 
-    book_type = models.CharField(
-        max_length=20,
-        choices=BOOK_TYPE,
-        default="Hard Copy",
-    )
+    # book_type = models.CharField(
+    #     max_length=20,
+    #     choices=BOOK_TYPE,
+    #     default="Hard Copy",
+    # )
+    book_type = models.CharField(max_length=25)
 
     title = models.CharField(max_length=255)
 
@@ -143,10 +144,12 @@ class Book(models.Model):
     #     related_name="books",
     # )
     
-    unit_quantity = models.CharField(
-        max_length=30,
-        default="1",
-    )
+    # unit_quantity = models.CharField(
+    #     max_length=30,
+    #     default="1",
+    # )
+    
+    unit_quantity = models.CharField(max_length=25, blank=True, null=True)
     
     unit_type = models.ForeignKey(
             UnitType,
@@ -165,7 +168,7 @@ class Book(models.Model):
         decimal_places=2,
         default=0,
     )
-
+    discount = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     price = models.DecimalField(
         max_digits=10,
         decimal_places=2,
@@ -212,7 +215,7 @@ class Book(models.Model):
 
     class Meta:
         db_table = "book"
-        ordering = ["-id"]
+        # ordering = ["-id"]
 
     def __str__(self):
         return self.title

@@ -90,16 +90,20 @@ const SignIn = () => {
                   <div className="auth-logo mb-4">
                     <Link to="/" className="logo-dark">
                       <img
-                        src="/assets/images/logo-dark.png"
-                        height="24"
+                        // src="/assets/images/logo-dark.png"
+                        src="/assets/images/Opera Publication Logo11.png"
+                        // height="24"
+                        height="42"
                         alt="logo dark"
                       />
                     </Link>
 
                     <Link to="/" className="logo-light">
                       <img
-                        src="/assets/images/logo-light.png"
-                        height="24"
+                        // src="/assets/images/logo-light.png"
+                          src="/assets/images/Opera Publication Logo11.png"
+                        // height="24"
+                        height="42"
                         alt="logo light"
                       />
                     </Link>
@@ -111,7 +115,7 @@ const SignIn = () => {
                     Enter your email address and password to access admin panel.
                   </p>
 
-                  <div className="mb-5">
+                  <div className="">
                     <Formik
                       initialValues={initialValues}
                       validationSchema={schema}
@@ -228,9 +232,9 @@ const SignIn = () => {
                       )}
                     </Formik>
 
-                    <p className="mt-3 fw-semibold no-span">OR sign with</p>
+                    {/* <p className="mt-3 fw-semibold no-span">OR sign with</p> */}
 
-                    <div className="d-grid gap-2">
+                    {/* <div className="d-grid gap-2">
                       <Link to="#" className="btn btn-soft-dark">
                         <i className="bx bxl-google fs-20 me-1"></i> Sign in
                         with Google
@@ -239,7 +243,7 @@ const SignIn = () => {
                         <i className="bx bxl-facebook fs-20 me-1"></i> Sign in
                         with Facebook
                       </Link>
-                    </div>
+                    </div> */}
                   </div>
 
                   <p className="text-danger text-center">

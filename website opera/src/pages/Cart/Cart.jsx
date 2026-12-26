@@ -498,7 +498,7 @@ const Cart = ({ aT, c_user }) => {
                                   <td data-title="Product">
                                     <Link
                                       className="cart-productimage"
-                                      to="/book"
+                                      to="/books"
                                     >
                                       <img
                                         width="100"

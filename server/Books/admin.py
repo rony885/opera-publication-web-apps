@@ -75,6 +75,8 @@ class BookAdmin(NoLogAdmin):
         "author",
         "category",
         "unit_type",
+        "old_price",
+        "discount",
         "price",
         "stock",
         "status",

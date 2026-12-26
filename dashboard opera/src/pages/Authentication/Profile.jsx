@@ -12,8 +12,14 @@ const Profile = ({ c_user }) => {
               <div className="card-body">
                 <div className="bg-primary profile-bg rounded-top position-relative mx-n3 mt-n3">
                   <img
-                    src="/assets/images/users/avatar-1.jpg"
-                    alt=""
+                    // src="/assets/images/users/avatar-1.jpg"
+                    src={
+                      c_user && c_user.image
+                        ? // ? `${process.env.REACT_APP_BASE_URL_2}/${c_user.image}`
+                          `${process.env.REACT_APP_BASE_URL}/${c_user.image}`
+                        : "/assets/images/user.jpg"
+                    }
+                    alt="Profile Img"
                     className="avatar-xl border border-light border-3 rounded-circle position-absolute top-100 start-0 translate-middle ms-5"
                   />
                 </div>
@@ -21,19 +27,20 @@ const Profile = ({ c_user }) => {
                 <div className="mt-5 d-flex flex-wrap align-items-center justify-content-between">
                   <div>
                     <h4 className="mb-1">
-                      Rakib Hasan
+                      {/* Rakib Hasan */}
+                      {c_user && c_user.name}
                       {/* <i className="bx bxs-badge-check text-success align-middle"></i> */}
                     </h4>
-                    <p className="mb-0 text-capitalize">
-                      {/* {c_user && c_user.role} */}
+                    {/* <p className="mb-0 text-capitalize">
+                      {c_user && c_user.role}
                       Admin
-                    </p>
+                    </p> */}
                   </div>
 
                   <div className="d-flex align-items-center gap-2 my-2 my-lg-0">
                     <Link
-                      //   to={`/user-edit/${c_user && c_user.id}`}
-                      to="/user-update"
+                      to={`/user-edit/${c_user && c_user.id}`}
+                      // to="/user-update"
                       className="btn btn-outline-primary"
                     >
                       Edit Profile
@@ -65,13 +72,19 @@ const Profile = ({ c_user }) => {
                         className="fs-20 text-secondary"
                       ></iconify-icon>
                     </div>
-                    <p className="mb-0 fs-14">
+                    {/* <p className="mb-0 fs-14">
                       First Name:{" "}
                       <span className="text-dark fw-semibold">Rakib</span>
+                    </p> */}
+                    <p className="mb-0 fs-14">
+                      Name:{" "}
+                      <span className="text-dark fw-semibold">
+                        {c_user && c_user.name}
+                      </span>
                     </p>
                   </div>
 
-                  <div className="d-flex align-items-center gap-2 mb-2">
+                  {/* <div className="d-flex align-items-center gap-2 mb-2">
                     <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
                       <iconify-icon
                         icon="solar:user-bold-duotone"
@@ -82,9 +95,9 @@ const Profile = ({ c_user }) => {
                       Last Name:{" "}
                       <span className="text-dark fw-semibold">Hasan</span>
                     </p>
-                  </div>
+                  </div> */}
 
-                  <div className="d-flex align-items-center gap-2 mb-2">
+                  {/* <div className="d-flex align-items-center gap-2 mb-2">
                     <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
                       <iconify-icon
                         icon="solar:tag-bold-duotone"
@@ -95,9 +108,9 @@ const Profile = ({ c_user }) => {
                       Username:{" "}
                       <span className="text-dark fw-semibold">rakib71</span>
                     </p>
-                  </div>
+                  </div> */}
 
-                  <div className="d-flex align-items-center gap-2 mb-2">
+                  {/* <div className="d-flex align-items-center gap-2 mb-2">
                     <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
                       <iconify-icon
                         icon="solar:letter-bold-duotone"
@@ -111,7 +124,7 @@ const Profile = ({ c_user }) => {
                         rakib@gmail.com
                       </Link>
                     </p>
-                  </div>
+                  </div> */}
 
                   <div className="d-flex align-items-center gap-2 mb-2">
                     <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
@@ -120,9 +133,15 @@ const Profile = ({ c_user }) => {
                         className="fs-20 text-secondary"
                       ></iconify-icon>
                     </div>
-                    <p className="mb-0 fs-14">
+                    {/* <p className="mb-0 fs-14">
                       Phone:{" "}
                       <span className="text-dark fw-semibold">01700000000</span>
+                    </p> */}
+                    <p className="mb-0 fs-14">
+                      Phone / Email:{" "}
+                      <span className="text-dark fw-semibold">
+                        {c_user && c_user.email}
+                      </span>
                     </p>
                   </div>
                 </div>

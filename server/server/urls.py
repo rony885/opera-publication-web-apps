@@ -31,8 +31,10 @@ urlpatterns = [
     path('', include('Blog.urls')),
     path('', include('Opera.urls')),
     path('', include('Contact.urls')),
-    path('', include('Settings.urls')),
     path('', include('Order.urls')),
+    path('', include('Settings.urls')),
+    
+    
 ]
 
 # +static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

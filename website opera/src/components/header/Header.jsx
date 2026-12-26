@@ -317,7 +317,7 @@ const Header = ({ aT, c_user, handleLogout, toggleMenu, closeMenu }) => {
 
                                   {/* PRODUCT IMAGE */}
                                   <Link
-                                    to={`/book/book-details/${item.id}`}
+                                    to={`/books/book-details/${item.id}`}
                                     className="img"
                                   >
                                     <img src={item.image} alt={item.name} />
@@ -325,7 +325,7 @@ const Header = ({ aT, c_user, handleLogout, toggleMenu, closeMenu }) => {
 
                                   {/* PRODUCT TITLE */}
                                   <Link
-                                    to={`/book/book-details/${item.id}`}
+                                    to={`/books/book-details/${item.id}`}
                                     className="product-title fw-normal"
                                   >
                                     {item.name}
@@ -453,7 +453,7 @@ const Header = ({ aT, c_user, handleLogout, toggleMenu, closeMenu }) => {
                                 return (
                                   <li key={cat.id}>
                                     <Link
-                                      to="/book"
+                                      to="/books"
                                       style={{
                                         fontSize: "20px",
                                         fontWeight: "500",
@@ -524,7 +524,7 @@ const Header = ({ aT, c_user, handleLogout, toggleMenu, closeMenu }) => {
 
                             <li>
                               <NavLink
-                                to="/book"
+                                to="/books"
                                 className={({ isActive }) =>
                                   isActive ? "active" : ""
                                 }

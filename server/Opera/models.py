@@ -46,13 +46,11 @@ class OperaSection(models.Model):
 
     Image.short_description = "Image"
 
-# ======== Opera Count ========    
+
+# ======== Opera Count ========
 class OperaStatistic(models.Model):
-    opera = models.ForeignKey(
-        OperaSection,
-        on_delete=models.CASCADE,
-        related_name="statistics"
-    )
+
+    status = models.BooleanField(default=True)
 
     count = models.IntegerField()
 
@@ -68,8 +66,7 @@ class OperaStatistic(models.Model):
         db_table = "opera_statistics"
 
     def __str__(self):
-        return self.label
-    
+        return self.label 
     
 # ======== Writter Chirkut ========    
 class WritterChirkut(models.Model):
@@ -124,9 +121,14 @@ class OperaClient(models.Model):
         null=True
     )
 
-    operaClientLink = models.URLField(
-        blank=True,
-        null=True
+    # operaClientLink = models.URLField(
+    #     blank=True,
+    #     null=True
+    # )
+    
+    operaClientLink = models.TextField(
+       blank=True,
+       null=True
     )
 
     created_at = models.DateTimeField(auto_now_add=True)

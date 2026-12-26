@@ -60,7 +60,7 @@ const UpdateHome = () => {
     })
       .then((response) => {
         setMessage(response.success, "Home Slider is successfully updated...");
-        navigate("/home-list");
+        navigate("/slider");
         window.location.reload(false);
       })
       .catch((error) => {

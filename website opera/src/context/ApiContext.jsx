@@ -63,6 +63,14 @@ const ApiContext = ({ children }) => {
     district: `${process.env.REACT_APP_BASE_URL}/address_api/districts/`,
     upazila: `${process.env.REACT_APP_BASE_URL}/address_api/upazilas/`,
 
+    // Home module
+    home: `${process.env.REACT_APP_BASE_URL}/home_api/home/`,
+    unpaginate_home: `${process.env.REACT_APP_BASE_URL}/home_api/unpaginate_home/`,
+    banner: `${process.env.REACT_APP_BASE_URL}/home_api/banner/`,
+    unpaginate_banner: `${process.env.REACT_APP_BASE_URL}/home_api/unpaginate_banner/`,
+    feature: `${process.env.REACT_APP_BASE_URL}/home_api/feature/`,
+    unpaginate_feature: `${process.env.REACT_APP_BASE_URL}/home_api/unpaginate_feature/`,
+
     // Product module
     category: `${process.env.REACT_APP_BASE_URL}/book_api/category/`,
     unpaginateCategory: `${process.env.REACT_APP_BASE_URL}/book_api/unpaginate_category/`,
@@ -128,7 +136,6 @@ const ApiContext = ({ children }) => {
 
   // Memoize all fetch functions using useCallback
   // Address module
-
   const fetchDistrict = useCallback(
     () => fetchData(urls.district, "SET_API_DISTRICT"),
     [fetchData, urls.district],
@@ -137,6 +144,34 @@ const ApiContext = ({ children }) => {
   const fetchUpazila = useCallback(
     () => fetchData(urls.upazila, "SET_API_UNPAGINATE_UPAZILA"),
     [fetchData, urls.upazila],
+  );
+
+  // Home module
+  const fetchHome = useCallback(
+    () => fetchData(urls.home, "SET_API_HOME"),
+    [fetchData, urls.home],
+  );
+  const fetchUnpaginateHome = useCallback(
+    () => fetchData(urls.unpaginate_home, "SET_API_UNPAGINATE_HOME"),
+    [fetchData, urls.unpaginate_home],
+  );
+
+  const fetchBanner = useCallback(
+    () => fetchData(urls.banner, "SET_API_BANNER"),
+    [fetchData, urls.banner],
+  );
+  const fetchUnpaginateBanner = useCallback(
+    () => fetchData(urls.unpaginate_banner, "SET_API_UNPAGINATE_BANNER"),
+    [fetchData, urls.unpaginate_banner],
+  );
+
+  const fetchFeature = useCallback(
+    () => fetchData(urls.feature, "SET_API_FEATURE"),
+    [fetchData, urls.feature],
+  );
+  const fetchUnpaginateFeature = useCallback(
+    () => fetchData(urls.unpaginate_feature, "SET_API_UNPAGINATE_FEATURE"),
+    [fetchData, urls.unpaginate_feature],
   );
 
   // Product module
@@ -263,6 +298,13 @@ const ApiContext = ({ children }) => {
         ...state,
         fetchDistrict,
         fetchUpazila,
+
+        fetchHome,
+        fetchUnpaginateHome,
+        fetchBanner,
+        fetchUnpaginateBanner,
+        fetchFeature,
+        fetchUnpaginateFeature,
 
         fetchCategory,
         fetchUnpaginateCategory,

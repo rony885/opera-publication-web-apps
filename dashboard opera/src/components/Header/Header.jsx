@@ -143,24 +143,10 @@ const Header = ({ handleTogglle, c_user, dhandleLogout }) => {
                   <i className="bx bx-user-circle text-muted fs-18 align-middle me-1"></i>
                   <span className="align-middle">Profile</span>
                 </Link>
-                <Link className="dropdown-item" to="/apps-chat">
-                  <i className="bx bx-message-dots text-muted fs-18 align-middle me-1"></i>
-                  <span className="align-middle">Messages</span>
+                <Link className="dropdown-item" to="/change-password">
+                  <i className="bx bx-lock-alt text-muted fs-18 align-middle me-1"></i>
+                  <span className="align-middle">Change Password</span>
                 </Link>
-
-                <Link className="dropdown-item" to="/pricing">
-                  <i className="bx bx-wallet text-muted fs-18 align-middle me-1"></i>
-                  <span className="align-middle">Pricing</span>
-                </Link>
-                <Link className="dropdown-item" to="/faqs">
-                  <i className="bx bx-help-circle text-muted fs-18 align-middle me-1"></i>
-                  <span className="align-middle">Help</span>
-                </Link>
-                <Link className="dropdown-item" to="auth-lock-screen">
-                  <i className="bx bx-lock text-muted fs-18 align-middle me-1"></i>
-                  <span className="align-middle">Lock screen</span>
-                </Link>
-
                 <div className="dropdown-divider my-1"></div>
 
                 <Link

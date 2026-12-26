@@ -30,7 +30,7 @@ const Categories = () => {
             <Link
               className="vs-btn wow animate__flipInX fw-normal py-2 fs-5"
               data-wow-delay="0.70s"
-              to="/book"
+              to="/books"
             >
               {/* View More */}
               আরও দেখুন
@@ -52,7 +52,7 @@ const Categories = () => {
                     </div>
                     <h2 className="product-title fs-5 fw-normal">
                       <Link
-                        to="/book"
+                        to="/books"
                         onClick={() => {
                           localStorage.setItem(
                             "selectedCategory",

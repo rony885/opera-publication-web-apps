@@ -191,7 +191,7 @@ const AuthorDetails = () => {
             <Link
               className="vs-btn wow animate__flipInX fw-normal py-2 fs-5"
               data-wow-delay="0.70s"
-              to="/book"
+              to="/books"
             >
               আরও দেখুন
             </Link>
@@ -367,7 +367,7 @@ const AuthorDetails = () => {
                       </span> */}
 
                         <h2 className="product-title fw-normal fs-5 mt-2 text-center mb-1">
-                          <Link to="/book">{book.title}</Link>
+                          <Link to="/books">{book.title}</Link>
                         </h2>
                         <span className="product-author fw-normal fs-6 text-center">
                           {/* <strong>By:</strong> {book.author} */}

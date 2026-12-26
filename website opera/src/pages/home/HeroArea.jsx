@@ -1,29 +1,39 @@
-import React from "react";
+import React, { useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { useApiContext } from "../../context/ApiContext";
 
-const heroData = [
-  {
-    id: 1,
-    title: "The Most Biggest Bookstore in the world",
-    highlight: "Bookstore",
-    desc: "We deliver books all over the world 10,000+ books in stock.",
-    img: "/assets/img/hero/hero-img-1-1.png",
-  },
-  {
-    id: 2,
-    title: "Best Online Book Collection Platform",
-    highlight: "Books",
-    desc: "Find your favorite books at the best price with fast delivery.",
-    img: "/assets/img/hero/hero-img-1-1.png",
-  },
-];
+// const heroData = [
+//   {
+//     id: 1,
+//     slider_title: "The Most Biggest Bookstore in the world",
+//     highlight: "Bookstore",
+//     slider_description:
+//       "We deliver books all over the world 10,000+ books in stock.",
+//     slider_image: "/assets/img/hero/hero-img-1-1.png",
+//   },
+//   {
+//     id: 2,
+//     slider_title: "Best Online Book Collection Platform",
+//     highlight: "Books",
+//     slider_description:
+//       "Find your favorite books at the best price with fast delivery.",
+//     slider_image: "/assets/img/hero/hero-img-1-1.png",
+//   },
+// ];
 
 const HeroArea = () => {
+  // data fetching
+  const { unpaginate_home, fetchUnpaginateHome } = useApiContext();
+
+  useEffect(() => {
+    fetchUnpaginateHome();
+  }, [fetchUnpaginateHome]);
+
   const settings = {
     dots: false,
     infinite: true,
@@ -40,56 +50,59 @@ const HeroArea = () => {
     <Wrapper>
       <section className="hero-layout1" aria-hidden="true">
         <Slider {...settings}>
-          {heroData.map((item, index) => (
-            <div key={item.id}>
-              <div
-                className="hero-item"
-                style={{
-                  backgroundImage: "url(/assets/img/bg/hero-bg1.jpg)",
-                }}
-              >
-                <div className="container position-relative z-index">
-                  <div className="row g-5 align-items-center">
-                    <div className="col-lg-6 position-relative">
-                      <div className="hero-content">
-                        {/* <h1 className="hero-title wow animate__fadeInUp">
+          {/* {heroData.map((item, index) => ( */}
+          {unpaginate_home &&
+            unpaginate_home.map((item, index) => (
+              <div key={item.id}>
+                <div
+                  className="hero-item"
+                  style={{
+                    backgroundImage: "url(/assets/img/bg/hero-bg1.jpg)",
+                  }}
+                >
+                  <div className="container position-relative z-index">
+                    <div className="row g-5 align-items-center">
+                      <div className="col-lg-6 position-relative">
+                        <div className="hero-content">
+                          {/* <h1 className="hero-title wow animate__fadeInUp">
                           {item.title.split(item.highlight)[0]}
                           <span className="title-highlight">
                             {item.highlight}
                           </span>
                           {item.title.split(item.highlight)[1]}
                         </h1> */}
-                        <h1 className="hero-title wow animate__fadeInUp">
-                          {item.title}
-                        </h1>
+                          <h1 className="hero-title wow animate__fadeInUp">
+                            {/* {item.title} */}
+                            {item.slider_title}
+                          </h1>
 
-                        <p className="hero-text wow animate__fadeInUp">
-                          {item.desc}
-                        </p>
+                          <p className="hero-text wow animate__fadeInUp">
+                            {item.slider_description}
+                          </p>
 
-                        <Link
-                          className="vs-btn wow animate__flipInX fw-normal py-3"
-                          to="/shop"
-                        >
-                          Shop Now
-                        </Link>
+                          <Link
+                            className="vs-btn wow animate__flipInX fw-normal py-3"
+                            to="/books"
+                          >
+                            Shop Now
+                          </Link>
+                        </div>
                       </div>
-                    </div>
 
-                    <div className="col-lg-6">
-                      <div className="hero-img">
-                        <img
-                          src={item.img}
-                          alt="hero"
-                          // style={{ height: "400px" }}
-                        />
+                      <div className="col-lg-6">
+                        <div className="hero-img">
+                          <img
+                            src={item.slider_image}
+                            alt="hero"
+                            // style={{ height: "400px" }}
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
         </Slider>
 
         {/* Shapes (static outside slider) */}

@@ -1,39 +1,4 @@
-# from rest_framework import serializers
-# from .models import Opera, OperaStatistic
 
-
-# class OperaStatisticSerializer(serializers.ModelSerializer):
-
-#     class Meta:
-#         model = OperaStatistic
-#         fields = "__all__"
-
-
-# class OperaSerializer(serializers.ModelSerializer):
-
-#     statistics = OperaStatisticSerializer(
-#         many=True,
-#         read_only=True
-#     )
-
-#     class Meta:
-#         model = Opera
-#         fields = "__all__"
-
-
-# class UnpaginateOperaSerializer(serializers.ModelSerializer):
-
-    # statistics = OperaStatisticSerializer(
-    #     many=True,
-    #     read_only=True
-    # )
-
-    # class Meta:
-    #     model = Opera
-    #     fields = "__all__"
-    
-    
-    
 from rest_framework import serializers
 from .models import OperaSection, OperaStatistic, WritterChirkut, OperaClient
 
@@ -54,12 +19,16 @@ class UnpaginateOperaSerializer(serializers.ModelSerializer):
     
   
 class OperaStatisticSerializer(serializers.ModelSerializer):
+    status = serializers.BooleanField(default=True)
+    
     class Meta:
         model = OperaStatistic
         fields = "__all__"
 
 
 class UnpaginateOperaStatisticSerializer(serializers.ModelSerializer):
+    status = serializers.BooleanField(default=True)
+     
     class Meta:
         model = OperaStatistic
         fields = "__all__"
@@ -82,6 +51,14 @@ class UnpaginateWritterChirkutSerializer(serializers.ModelSerializer):
         
 class OperaClientSerializer(serializers.ModelSerializer):
     status = serializers.BooleanField(default=True)
+    
+    # operaClientLink = serializers.URLField(
+    operaClientLink = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        allow_null=True,
+        # max_length=2000
+    )
 
     class Meta:
         model = OperaClient
@@ -90,6 +67,13 @@ class OperaClientSerializer(serializers.ModelSerializer):
 
 class UnpaginateOperaClientSerializer(serializers.ModelSerializer):
     status = serializers.BooleanField(default=True)
+    
+    operaClientLink = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        allow_null=True,
+        # max_length=2000
+    )
 
     class Meta:
         model = OperaClient

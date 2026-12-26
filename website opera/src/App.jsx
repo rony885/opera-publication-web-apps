@@ -112,7 +112,7 @@ function App() {
 
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/book" element={<Product />} />
+            <Route path="/books" element={<Product />} />
             <Route path="/book/book-details/:id" element={<ProductDetails />} />
             <Route path="/authors" element={<Authors />} />
             <Route

@@ -59,8 +59,9 @@ INSTALLED_APPS = [
     'Opera.apps.OperaConfig',
     'Settings.apps.SettingsConfig',
     'Contact.apps.ContactConfig',
-    
     'Order.apps.OrderConfig',
+    
+    # 'Order.apps.OrderConfig',
 ]
 
 
@@ -209,7 +210,6 @@ CACHES = {
         "LOCATION": "opera-publication-otp",
     }
 }
-
 
 # OTP Settings
 OTP_EXPIRY_SECONDS = 300 # 5 minutes

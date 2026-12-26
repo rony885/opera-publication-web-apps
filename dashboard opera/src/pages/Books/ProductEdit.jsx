@@ -214,35 +214,68 @@ const ProductEdit = () => {
   const UpdateProductFunc = async (values) => {
     let formfield = new FormData();
 
+    // formfield.append("status", values.status);
+    // formfield.append("title", values.title);
+    // formfield.append("subtitle", values.subtitle);
+    // formfield.append("book_code", values.book_code);
+    // formfield.append("book_type", values.book_type);
+    // // formfield.append("author", values.author);
+    // // formfield.append("category", values.category);
+    // // formfield.append("unit_type", values.unit_type);
+
+    // formfield.append("author_id", values.author);
+    // formfield.append("category_id", values.category);
+    // formfield.append("unit_type_id", values.unit_type);
+
+    // formfield.append("unit_quantity", values.unit_quantity);
+    // formfield.append("old_price", values.old_price);
+    // formfield.append("discount", values.discount);
+    // formfield.append("price", values.price);
+    // formfield.append("stock", values.stock);
+    // formfield.append("rating", values.rating);
+    // formfield.append("total_pages", values.total_pages);
+    // formfield.append("isNewBook", values.isNewBook);
+    // formfield.append("isUpcomingBook", values.isUpcomingBook);
+    // formfield.append("isBestSellingBook", values.isBestSellingBook);
+    // if (values.image) {
+    //   formfield.append("image", values.image);
+    // }
+    // formfield.append("details", content);
+    // formfield.append("specification", content1);
+    // formfield.append("review", content2);
+
     formfield.append("status", values.status);
     formfield.append("title", values.title);
-    formfield.append("subtitle", values.subtitle);
+    formfield.append("subtitle", values.subtitle || "");
     formfield.append("book_code", values.book_code);
     formfield.append("book_type", values.book_type);
-    // formfield.append("author", values.author);
-    // formfield.append("category", values.category);
-    // formfield.append("unit_type", values.unit_type);
 
+    // Foreign key IDs
     formfield.append("author_id", values.author);
     formfield.append("category_id", values.category);
     formfield.append("unit_type_id", values.unit_type);
 
-    formfield.append("unit_quantity", values.unit_quantity);
+    formfield.append("unit_quantity", values.unit_quantity || "");
     formfield.append("old_price", values.old_price);
     formfield.append("discount", values.discount);
     formfield.append("price", values.price);
-    formfield.append("stock", values.stock);
-    formfield.append("rating", values.rating);
-    formfield.append("total_pages", values.total_pages);
+    formfield.append("stock", values.stock || 0);
+    formfield.append("rating", values.rating || 5);
+    formfield.append("total_pages", values.total_pages || 0);
+
+    // Boolean fields
     formfield.append("isNewBook", values.isNewBook);
     formfield.append("isUpcomingBook", values.isUpcomingBook);
     formfield.append("isBestSellingBook", values.isBestSellingBook);
+
     if (values.image) {
       formfield.append("image", values.image);
     }
-    formfield.append("details", content);
-    formfield.append("specification", content1);
-    formfield.append("review", content2);
+
+    // Text editor fields
+    formfield.append("details", content || "");
+    formfield.append("specification", content1 || "");
+    formfield.append("review", content2 || "");
 
     await axios({
       method: "PUT",

@@ -96,13 +96,13 @@ const Wishlist = () => {
                         </td> */}
 
                         <td className="product-thumbnail">
-                          <Link to={`/book/book-details/${item.id}`}>
+                          <Link to={`/books/book-details/${item.id}`}>
                             <img src={item.img || item.image} alt={item.name} />
                           </Link>
                         </td>
 
                         <td className="product-name fw-normal">
-                          <Link to={`/book/book-details/${item.id}`}>
+                          <Link to={`/books/book-details/${item.id}`}>
                             {item.title}
                           </Link>
                         </td>

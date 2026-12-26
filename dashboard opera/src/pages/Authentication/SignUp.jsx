@@ -144,7 +144,7 @@ const SignUp = () => {
                         </div>
                       </div>
 
-                      <div className="mb-3">
+                      {/* <div className="mb-3">
                         <div className="form-check">
                           <input
                             type="checkbox"
@@ -156,7 +156,7 @@ const SignUp = () => {
                             I accept Terms and Condition
                           </label>
                         </div>
-                      </div>
+                      </div> */}
 
                       <div className="mb-1 text-center d-grid">
                         <button className="btn btn-soft-primary" type="submit">
@@ -165,9 +165,9 @@ const SignUp = () => {
                       </div>
                     </form>
 
-                    <p className="mt-3 fw-semibold no-span">OR sign with</p>
+                    {/* <p className="mt-3 fw-semibold no-span">OR sign with</p> */}
 
-                    <div className="d-grid gap-2">
+                    {/* <div className="d-grid gap-2">
                       <Link to="#" className="btn btn-soft-dark">
                         <i className="bx bxl-google fs-20 me-1"></i> Sign Up
                         with Google
@@ -176,7 +176,7 @@ const SignUp = () => {
                         <i className="bx bxl-facebook fs-20 me-1"></i> Sign Up
                         with Facebook
                       </Link>
-                    </div>
+                    </div> */}
                   </div>
 
                   <p className="mt-auto text-danger text-center">

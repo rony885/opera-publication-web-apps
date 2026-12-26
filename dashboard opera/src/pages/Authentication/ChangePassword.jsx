@@ -1,7 +1,133 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { useState } from "react";
+
+import * as yup from "yup";
+import axios from "axios";
+import Form from "react-bootstrap/Form";
+import { Formik, Form as FormikForm } from "formik";
+import InputGroup from "react-bootstrap/InputGroup";
+
+import { useApiContext } from "../../context/ApiContext";
+
+const initialValues = {
+  old_password: "",
+  new_password: "",
+  confirm_new_password: "",
+};
+
+const schema = yup.object().shape({
+  old_password: yup.string().required("Old password is a required field!"),
+  new_password: yup.string().required("New Password is a required field!"),
+  confirm_new_password: yup
+    .string()
+    .required("Confirm Password is a required field!"),
+});
+
+const validate = (values) => {
+  let errors = {};
+
+  if (!values.old_password) {
+    errors.old_password = "Password is required!";
+  } else if (values.old_password.length < 4) {
+    errors.old_password = "Password is too short!";
+  }
+
+  if (!values.new_password) {
+    errors.new_password = "Password is required!";
+  } else if (values.new_password.length < 4) {
+    errors.new_password = "Password is too short!";
+  }
+
+  if (!values.confirm_new_password) {
+    errors.confirm_new_password = "Confirm password is required!";
+  } else if (values.confirm_new_password.length < 4) {
+    errors.confirm_new_password = "Confirm password is too short!";
+  }
+
+  return errors;
+};
 
 const ChangePassword = () => {
+  const { unpaginate_general_settings, fetchUnpaginateGeneralSettings } =
+    useApiContext();
+
+  useEffect(() => {
+    fetchUnpaginateGeneralSettings();
+  }, [fetchUnpaginateGeneralSettings]);
+
+  const [passwordVisible1, setPasswordVisible1] = useState(false);
+  const [passwordVisible2, setPasswordVisible2] = useState(false);
+  const [passwordVisible3, setPasswordVisible3] = useState(false);
+
+  const togglePasswordVisibility1 = () => {
+    setPasswordVisible1(!passwordVisible1);
+  };
+  const togglePasswordVisibility2 = () => {
+    setPasswordVisible2(!passwordVisible2);
+  };
+  const togglePasswordVisibility3 = () => {
+    setPasswordVisible3(!passwordVisible3);
+  };
+
+  const [message, setMessage] = useState();
+  const navigate = useNavigate();
+  const aT = localStorage.getItem(
+    "operaPublicationSuperuserandstaffAccessToken",
+  );
+
+  // add
+  const AddChangeFunc = async (values) => {
+    let formfield = new FormData();
+
+    formfield.append("old_password", values.old_password);
+    formfield.append("new_password", values.new_password);
+    formfield.append("confirm_new_password", values.confirm_new_password);
+
+    await axios({
+      method: "POST",
+      url: `${process.env.REACT_APP_BASE_URL}/custom_user/change_password/`,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${aT}`,
+      },
+      data: formfield,
+    })
+      .then((response) => {
+        setMessage(response.success, "User is successfully created...");
+        navigate("/");
+        window.location.reload(false);
+      })
+      .catch((error) => {
+        console.log(error);
+        setMessage(
+          error.response.data.old_password ||
+            error.response.data.new_password ||
+            error.response.data.confirm_new_password ||
+            error.response.data.non_field_errors ||
+            error.response.data.error ||
+            error.message,
+          "Error",
+        );
+      });
+  };
+
+  const submitChangeForm = async (
+    values,
+    { setErrors, setSubmitting, resetForm },
+  ) => {
+    try {
+      setSubmitting(true); // Disable button during submission
+      await AddChangeFunc(values); // Ensure this function returns a promise
+      setSubmitting(false); // Re-enable button if necessary after submission
+      // resetForm(); // Uncomment if you want to reset the form after submission
+    } catch (error) {
+      setErrors({ error: error.message });
+      setSubmitting(false); // Re-enable button in case of an error
+    }
+  };
+
   return (
     <div className="page-content">
       <div className="container-fluid">
@@ -18,16 +144,18 @@ const ChangePassword = () => {
                             <div className="auth-logo mb-4">
                               <Link to="/" className="logo-dark">
                                 <img
-                                  src="/assets/images/logo-dark.png"
-                                  height="24"
+                                  // src="/assets/images/logo-dark.png"
+                                  src={unpaginate_general_settings.company_logo}
+                                  height="42"
                                   alt="logo dark"
                                 />
                               </Link>
 
                               <Link to="/" className="logo-light">
                                 <img
-                                  src="/assets/images/logo-light.png"
-                                  height="24"
+                                  // src="/assets/images/logo-light.png"
+                                  src={unpaginate_general_settings.company_logo}
+                                  height="42"
                                   alt="logo light"
                                 />
                               </Link>
@@ -40,62 +168,184 @@ const ChangePassword = () => {
                             </p>
 
                             <div>
-                              <form className="authentication-form">
-                                <div className="mb-3">
-                                  <label
-                                    className="form-label"
-                                    htmlFor="example-email"
+                              <Formik
+                                initialValues={initialValues}
+                                validationSchema={schema}
+                                onSubmit={submitChangeForm}
+                                validate={validate}
+                              >
+                                {({
+                                  handleSubmit,
+                                  handleChange,
+                                  values,
+                                  touched,
+                                  errors,
+                                  isSubmitting,
+                                  setFieldValue,
+                                }) => (
+                                  <FormikForm
+                                    noValidate
+                                    onSubmit={(e) => handleSubmit(e)}
                                   >
-                                    Old Password
-                                  </label>
-                                  <input
-                                    type="password"
-                                    id="example-email"
-                                    name="example-email"
-                                    className="form-control"
-                                  />
-                                </div>
-                              </form>
-                              <form className="authentication-form">
-                                <div className="mb-3">
-                                  <label
-                                    className="form-label"
-                                    htmlFor="example-email"
-                                  >
-                                    New Password
-                                  </label>
-                                  <input
-                                    type="password"
-                                    id="example-email"
-                                    name="example-email"
-                                    className="form-control"
-                                  />
-                                </div>
-                              </form>
-                              <form className="authentication-form">
-                                <div className="mb-3">
-                                  <label
-                                    className="form-label"
-                                    htmlFor="example-email"
-                                  >
-                                    Confirm Password
-                                  </label>
-                                  <input
-                                    type="password"
-                                    id="example-email"
-                                    name="example-email"
-                                    className="form-control"
-                                  />
-                                </div>
-                              </form>
-                              <div className="mb-1 text-center d-grid">
-                                <button
-                                  className="btn btn-primary"
-                                  type="submit"
-                                >
-                                  Change Password
-                                </button>
-                              </div>
+                                    <div className="mb-2">
+                                      <Form.Group className="form-outline mb-2 col-12">
+                                        <Form.Label>
+                                          Old Password
+                                          <span className="text-danger">*</span>
+                                        </Form.Label>
+                                        <InputGroup hasValidation>
+                                          <Form.Control
+                                            type={
+                                              passwordVisible1
+                                                ? "text"
+                                                : "password"
+                                            } // toggle between text and password
+                                            name="old_password"
+                                            id="old_password"
+                                            value={values.old_password}
+                                            onChange={handleChange}
+                                            isInvalid={
+                                              !!touched.old_password &&
+                                              !!errors.old_password
+                                            }
+                                            isValid={
+                                              touched.old_password &&
+                                              !errors.old_password
+                                            }
+                                            className="form-control"
+                                          />
+                                          <InputGroup.Text
+                                            onClick={togglePasswordVisibility1}
+                                            style={{ cursor: "pointer" }}
+                                          >
+                                            {passwordVisible1 ? (
+                                              <FaEyeSlash />
+                                            ) : (
+                                              <FaEye />
+                                            )}
+                                            {/* Toggle between icons */}
+                                          </InputGroup.Text>
+                                          <Form.Control.Feedback type="invalid">
+                                            {errors.old_password}
+                                          </Form.Control.Feedback>
+                                        </InputGroup>
+                                      </Form.Group>
+                                    </div>
+
+                                    <div className="mb-2">
+                                      <Form.Group className="form-outline mb-2 col-12">
+                                        <Form.Label>
+                                          New Password
+                                          <span className="text-danger">*</span>
+                                        </Form.Label>
+                                        <InputGroup hasValidation>
+                                          {/* Uncomment and use the icon if needed */}
+                                          {/* <InputGroup.Text>@</InputGroup.Text> */}
+                                          <Form.Control
+                                            type={
+                                              passwordVisible2
+                                                ? "text"
+                                                : "password"
+                                            } // toggle between text and password
+                                            name="new_password"
+                                            id="new_password"
+                                            value={values.new_password}
+                                            onChange={handleChange}
+                                            isInvalid={
+                                              !!touched.new_password &&
+                                              !!errors.new_password
+                                            }
+                                            isValid={
+                                              touched.new_password &&
+                                              !errors.new_password
+                                            }
+                                            className="form-control"
+                                          />
+                                          <InputGroup.Text
+                                            onClick={togglePasswordVisibility2}
+                                            style={{ cursor: "pointer" }}
+                                          >
+                                            {passwordVisible2 ? (
+                                              <FaEyeSlash />
+                                            ) : (
+                                              <FaEye />
+                                            )}
+                                            {/* Toggle between icons */}
+                                          </InputGroup.Text>
+                                          <Form.Control.Feedback type="invalid">
+                                            {errors.new_password}
+                                          </Form.Control.Feedback>
+                                        </InputGroup>
+                                      </Form.Group>
+                                    </div>
+
+                                    <div className="mb-4">
+                                      <Form.Group className="form-outline mb-2 col-12">
+                                        <Form.Label>
+                                          Confirm New Password
+                                          <span className="text-danger">*</span>
+                                        </Form.Label>
+                                        <InputGroup hasValidation>
+                                          {/* Uncomment and use the icon if needed */}
+                                          {/* <InputGroup.Text>@</InputGroup.Text> */}
+                                          <Form.Control
+                                            type={
+                                              passwordVisible3
+                                                ? "text"
+                                                : "password"
+                                            } // toggle between text and password
+                                            name="confirm_new_password"
+                                            id="confirm_new_password"
+                                            value={values.confirm_new_password}
+                                            onChange={handleChange}
+                                            isInvalid={
+                                              !!touched.confirm_new_password &&
+                                              !!errors.confirm_new_password
+                                            }
+                                            isValid={
+                                              touched.confirm_new_password &&
+                                              !errors.confirm_new_password
+                                            }
+                                            className="form-control"
+                                          />
+                                          <InputGroup.Text
+                                            onClick={togglePasswordVisibility3}
+                                            style={{ cursor: "pointer" }}
+                                          >
+                                            {passwordVisible3 ? (
+                                              <FaEyeSlash />
+                                            ) : (
+                                              <FaEye />
+                                            )}
+                                            {/* Toggle between icons */}
+                                          </InputGroup.Text>
+                                          <Form.Control.Feedback type="invalid">
+                                            {errors.confirm_new_password}
+                                          </Form.Control.Feedback>
+                                        </InputGroup>
+                                      </Form.Group>
+                                    </div>
+
+                                    {/* message  */}
+                                    {message && (
+                                      <h6 className="text-center my-4 m-2 ">
+                                        {message}
+                                      </h6>
+                                    )}
+                                    <div className="mb-1 text-center d-grid">
+                                      <button
+                                        className="btn btn-primary"
+                                        type="submit"
+                                        disabled={isSubmitting}
+                                      >
+                                        {isSubmitting
+                                          ? "Changing..."
+                                          : "Change Password"}
+                                      </button>
+                                    </div>
+                                  </FormikForm>
+                                )}
+                              </Formik>
                             </div>
 
                             {/* <p className="mt-5 text-danger text-center">

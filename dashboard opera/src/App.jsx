@@ -58,6 +58,7 @@ import Feature from "./pages/Home/Feature";
 import UpdateFeature from "./pages/Home/UpdateFeature";
 
 import { useApiContext } from "./context/ApiContext";
+import NotFound2 from "./components/NotFound2";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -148,13 +149,28 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
+
+
   if (!aT) {
     return (
-      <BrowserRouter basename="/">
-        <Routes>
-          <Route path="/" element={<SignIn />}></Route>
-          <Route path="*" element={<NotFound />}></Route>
-        </Routes>
+      <BrowserRouter>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            minHeight: "100vh",
+            width: "100%",
+          }}
+        >
+          <Routes>
+            <Route path="/" element={<SignIn />}></Route>
+            <Route path="/register" element={<SignUp />}></Route>
+            <Route path="/forgot-password" element={<ForgotPassword />}></Route>
+            <Route path="/reset-password" element={<ResetPassword />}></Route>
+            <Route path="*" element={<NotFound2 />}></Route>
+          </Routes>
+        </div>
       </BrowserRouter>
     );
   }
@@ -195,7 +211,10 @@ function App() {
 
               <Route path="/books" element={<ProductsList />}></Route>
               <Route path="/add-book" element={<AddProduct />}></Route>
-              <Route path="/update-book/:productId" element={<ProductEdit />}></Route>
+              <Route
+                path="/update-book/:productId"
+                element={<ProductEdit />}
+              ></Route>
 
               <Route path="/category" element={<Category />}></Route>
 
@@ -231,7 +250,10 @@ function App() {
               <Route path="/user" element={<AllUsers />}></Route>
               <Route path="/create-user" element={<AddUser />}></Route>
               <Route path="/user-update" element={<UpdateUser />}></Route>
-              <Route path="/profile" element={<Profile />}></Route>
+              <Route
+                path="/profile"
+                element={<Profile c_user={c_user} />}
+              ></Route>
               <Route
                 path="/change-password"
                 element={<ChangePassword />}

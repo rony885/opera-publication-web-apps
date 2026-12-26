@@ -66,6 +66,7 @@ const initialState = {
 
   // User / Customer module
   all_users: [],
+  unpaginate_all_users: [],
   c_user: {},
 };
 
@@ -125,6 +126,7 @@ const ApiContext = ({ children }) => {
 
     // User / Customer module
     allUsers: `${process.env.REACT_APP_BASE_URL}/custom_user/all_users/`,
+    unpaginateAllUsers: `${process.env.REACT_APP_BASE_URL}/custom_user/all_users/`,
     // currentUser: `${process.env.REACT_APP_BASE_URL}/custom_user/`,
     currentUser: `${process.env.REACT_APP_BASE_URL}/custom_user/current_user/`,
   };
@@ -340,6 +342,11 @@ const ApiContext = ({ children }) => {
     [fetchData, urls.allUsers],
   );
 
+  const fetchUnpaginateAllUsers = useCallback(
+    () => fetchData(urls.unpaginateAllUsers, "SET_UNPAGINTE_ALL_USERS"),
+    [fetchData, urls.unpaginateAllUsers],
+  );
+
   const fetchCurrentUser = useCallback(async () => {
     const aT = localStorage.getItem(
       "operaPublicationSuperuserandstaffAccessToken",
@@ -410,6 +417,7 @@ const ApiContext = ({ children }) => {
         fetchUnpaginateContact,
 
         fetchAllUsers,
+        fetchUnpaginateAllUsers,
         fetchCurrentUser,
       }}
     >

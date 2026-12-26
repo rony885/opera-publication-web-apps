@@ -1,50 +1,5 @@
-# from rest_framework import serializers
-# from .models import Category, Book
 
-
-# class CategorySerializer(serializers.ModelSerializer):
-#     image = serializers.ImageField(use_url=True)
-
-#     class Meta:
-#         model = Category
-#         fields = "__all__"
-
-
-# class UnpaginateCategorySerializer(serializers.ModelSerializer):
-#     image = serializers.ImageField(use_url=True)
-
-#     class Meta:
-#         model = Category
-#         fields = "__all__"
-
-
-# class BookSerializer(serializers.ModelSerializer):
-
-#     category_name = serializers.CharField(
-#         source="category.name",
-#         read_only=True,
-#     )
-
-#     image = serializers.ImageField(use_url=True)
-
-#     class Meta:
-#         model = Book
-#         fields = "__all__"
-
-
-# class UnpaginateBookSerializer(serializers.ModelSerializer):
-
-#     category_name = serializers.CharField(
-#         source="category.name",
-#         read_only=True,
-#     )
-
-#     image = serializers.ImageField(use_url=True)
-
-#     class Meta:
-#         model = Book
-#         fields = "__all__"
-
+from django.db import models
 from rest_framework import serializers
 # from .models import Category, Author, Book
 from .models import Category, UnitType, Book
@@ -83,10 +38,11 @@ class AuthorSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Author
+        # fields = "__all__"
         fields = (
             "id",
             "name",
-            # "image",
+            "image",
         )
 
 
@@ -98,33 +54,115 @@ class UnpaginateAuthorSerializer(serializers.ModelSerializer):
 
 
 
+# class BookSerializer(serializers.ModelSerializer):
+
+#     status = serializers.BooleanField(default=True)
+#     # category = CategorySerializer()
+#     # unit_type = UnitTypeSerializer()
+#     # author = AuthorSerializer()
+#     category = models.ForeignKey(
+#         Category, on_delete=models.DO_NOTHING, blank=True, null=True)
+#     author = models.ForeignKey(
+#         Author, on_delete=models.DO_NOTHING, blank=True, null=True)
+#     unit_type = models.ForeignKey(
+#         UnitType, on_delete=models.DO_NOTHING, blank=True, null=True)
+  
+#     isNewBook = serializers.BooleanField(default=False)
+#     isUpcomingBook = serializers.BooleanField(default=False)
+#     isBestSellingBook = serializers.BooleanField(default=False)
+    
+#     class Meta:
+#         model = Book
+#         fields = "__all__"
+
+
+# class UnpaginateBookSerializer(serializers.ModelSerializer):
+
+#     status = serializers.BooleanField(default=True)
+#     # category = CategorySerializer()
+#     # unit_type = UnitTypeSerializer()
+#     # author = AuthorSerializer()
+#     category = models.ForeignKey(
+#         Category, on_delete=models.DO_NOTHING, blank=True, null=True)
+#     author = models.ForeignKey(
+#         Author, on_delete=models.DO_NOTHING, blank=True, null=True)
+#     unit_type = models.ForeignKey(
+#         UnitType, on_delete=models.DO_NOTHING, blank=True, null=True)
+    
+#     isNewBook = serializers.BooleanField(default=False)
+#     isUpcomingBook = serializers.BooleanField(default=False)
+#     isBestSellingBook = serializers.BooleanField(default=False)
+    
+#     class Meta:
+#         model = Book
+#         fields = "__all__"
+
+   
+   
 class BookSerializer(serializers.ModelSerializer):
 
     status = serializers.BooleanField(default=True)
 
-    category = CategorySerializer()
+    category = CategorySerializer(read_only=True)
+    category_id = serializers.PrimaryKeyRelatedField(
+        queryset=Category.objects.all(),
+        source="category",
+        write_only=True
+    )
 
-    unit_type = UnitTypeSerializer()
-    
-    author = AuthorSerializer()
-    
+    author = AuthorSerializer(read_only=True)
+    author_id = serializers.PrimaryKeyRelatedField(
+        queryset=Author.objects.all(),
+        source="author",
+        write_only=True
+    )
+
+    unit_type = UnitTypeSerializer(read_only=True)
+    unit_type_id = serializers.PrimaryKeyRelatedField(
+        queryset=UnitType.objects.all(),
+        source="unit_type",
+        write_only=True
+    )
+
+    isNewBook = serializers.BooleanField(default=False)
+    isUpcomingBook = serializers.BooleanField(default=False)
+    isBestSellingBook = serializers.BooleanField(default=False)
+
     class Meta:
         model = Book
         fields = "__all__"
 
 
-class UnpaginateBookSerializer(serializers.ModelSerializer):
-
+class UnpaginateBookSerializer(BookSerializer):
+    # pass
+    
     status = serializers.BooleanField(default=True)
     
-    category = CategorySerializer()
+    category = CategorySerializer(read_only=True)
+    category_id = serializers.PrimaryKeyRelatedField(
+        queryset=Category.objects.all(),
+        source="category",
+        write_only=True
+    )
 
-    unit_type = UnitTypeSerializer()
-    
-    author = AuthorSerializer()
-    
+    author = AuthorSerializer(read_only=True)
+    author_id = serializers.PrimaryKeyRelatedField(
+        queryset=Author.objects.all(),
+        source="author",
+        write_only=True
+    )
+
+    unit_type = UnitTypeSerializer(read_only=True)
+    unit_type_id = serializers.PrimaryKeyRelatedField(
+        queryset=UnitType.objects.all(),
+        source="unit_type",
+        write_only=True
+    )
+
+    isNewBook = serializers.BooleanField(default=False)
+    isUpcomingBook = serializers.BooleanField(default=False)
+    isBestSellingBook = serializers.BooleanField(default=False)
+
     class Meta:
         model = Book
         fields = "__all__"
-
-   

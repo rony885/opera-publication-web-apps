@@ -40,7 +40,7 @@ const MobileMenu = ({ menuOpen, closeMenu }) => {
 
               <li>
                 <NavLink
-                  to="/book"
+                  to="/books"
                   className={({ isActive }) => (isActive ? "active" : "")}
                   onClick={closeMenu}
                 >

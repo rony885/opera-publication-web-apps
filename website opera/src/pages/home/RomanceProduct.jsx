@@ -71,7 +71,7 @@ const RomanceProduct = () => {
             <Link
               className="vs-btn wow animate__flipInX fw-normal py-2 fs-5"
               data-wow-delay="0.70s"
-              to="/book"
+              to="/books"
             >
               {/* View More */}
               আরও দেখুন
@@ -224,7 +224,7 @@ const RomanceProduct = () => {
                         </div>
 
                         <h2 className="product-title fw-normal mt-2 text-center">
-                          <Link className="fw-normal" to="/book">
+                          <Link className="fw-normal" to="/books">
                             {book.title}
                           </Link>
                         </h2>

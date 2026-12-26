@@ -1,16 +1,5 @@
 from django.contrib import admin
-from .models import DeliveryType, GeneralSettings
-
-@admin.register(DeliveryType)
-class DeliveryTypeAdmin(admin.ModelAdmin):
-    list_display = ['id', 'status', 'name', 'amount',
-                    'duration',  'created_at', 'updated_at']
-
-    readonly_fields = []
-
-    search_fields = ['id', 'name', 'created_at']
-    list_per_page = 10
-    list_filter = ['created_at']
+from .models import GeneralSettings, Courier, DeliveryType, Client
 
 
 @admin.register(GeneralSettings)
@@ -45,6 +34,7 @@ class GeneralSettingsAdmin(admin.ModelAdmin):
 
         ("Social Links", {
             "fields": (
+                "whatsapp_link",
                 "facebook_link",
                 "instagram_link",
                 "twitter_link",
@@ -77,3 +67,37 @@ class GeneralSettingsAdmin(admin.ModelAdmin):
         if GeneralSettings.objects.exists():
             return False
         return True
+    
+@admin.register(Courier)
+class CourierAdmin(admin.ModelAdmin):
+    list_display = ['id', 'courier_id', 'status',
+                    'name',  'created_at', 'updated_at']
+
+    readonly_fields = []
+
+    search_fields = ['id', 'name', 'created_at']
+    list_per_page = 10
+    list_filter = ['created_at']
+
+
+@admin.register(DeliveryType)
+class DeliveryTypeAdmin(admin.ModelAdmin):
+    list_display = ['id', 'status', 'name', 'amount',
+                    'duration',  'created_at', 'updated_at']
+
+    readonly_fields = []
+
+    search_fields = ['id', 'name', 'created_at']
+    list_per_page = 10
+    list_filter = ['created_at']
+    
+@admin.register(Client)
+class ClientAdmin(admin.ModelAdmin):
+    list_display = ['id', 'status', 'name', 'phone',
+                    'Image',  'created_at', 'updated_at']
+
+    readonly_fields = []
+
+    search_fields = ['id', 'name', 'created_at']
+    list_per_page = 10
+    list_filter = ['created_at']

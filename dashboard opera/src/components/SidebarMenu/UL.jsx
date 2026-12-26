@@ -445,7 +445,7 @@ const UL = ({ handleTogglle }) => {
                   to="/slider"
                   ref={activeSubMenu === "slider" ? activeItemRef : null}
                 >
-                  স্লাইডার লিস্ট
+                  স্লাইডার 
                 </Link>
               </li>
 
@@ -707,7 +707,7 @@ const UL = ({ handleTogglle }) => {
         </li>
 
         <li className="menu-title mt-2">Authentications</li>
-        <li className="nav-item">
+        {/* <li className="nav-item">
           <Link
             className={`nav-link ${activeMenu === "user" ? "active" : ""}`}
             to="/user"
@@ -721,7 +721,7 @@ const UL = ({ handleTogglle }) => {
               ইউজার{" "}
             </span>
           </Link>
-        </li>
+        </li> */}
         <li className="nav-item">
           <Link
             className={`nav-link ${activeMenu === "profile" ? "active" : ""}`}
@@ -803,7 +803,7 @@ const UL = ({ handleTogglle }) => {
         </li> */}
 
         {/* ===== Sign In, Sign Up ===== */}
-        <li className="nav-item">
+        {/* <li className="nav-item">
           <Link
             className={`nav-link menu-arrow ${
               activeMenu === "authentication" ? "active" : ""
@@ -874,7 +874,7 @@ const UL = ({ handleTogglle }) => {
               </li>
             </ul>
           </div>
-        </li>
+        </li> */}
       </ul>
     </Wrapper>
   );

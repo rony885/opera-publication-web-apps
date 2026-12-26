@@ -493,7 +493,7 @@ const Product = () => {
 
                             <h2 className="product-title fs-5 fw-normal mt-2 text-center">
                               <Link
-                                to={`/book/book-details/${book.id}`}
+                                to={`/books/book-details/${book.id}`}
                                 className=""
                               >
                                 {book.title}{" "}

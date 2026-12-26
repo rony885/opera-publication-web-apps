@@ -287,6 +287,14 @@ const ApiReducer = (state, action) => {
         isError: false,
       };
 
+    case "SET_UNPAGINATE_ALL_USERS":
+      return {
+        ...state,
+        isLoading: false,
+        unpaginate_all_users: action.payload,
+        isError: false,
+      };
+
     case "SET_CURRENT_USER_API":
       return {
         ...state,

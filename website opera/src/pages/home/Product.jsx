@@ -327,7 +327,7 @@ const Product = () => {
                         {book.inStock ? "In Stock" : "Out of Stock"}
                       </span> */}
                           <h2 className="product-title fs-5 fw-normal mt-2 text-center">
-                            <Link to="/book">{book.title}</Link>
+                            <Link to="/books">{book.title}</Link>
                           </h2>{" "}
                           <span className="product-author d-block fs-6 mb-1 text-center">
                             {/* <strong>By:</strong> {book.author} */}
