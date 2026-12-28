@@ -1,13 +1,11 @@
 import React, { useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
 
 import convertToBanglaNumber from "../../components/banglaConvert/convertToBanglaNumber.jsx";
-// import AuthorsArray from "../../../src/DataJS/authors.js";
-// import ProductArray from "../../../src/DataJS/Products.js";
+
 import { useCartContext } from "../../context/CartContext.jsx";
 import { useApiContext } from "../../context/ApiContext.jsx";
 
@@ -24,31 +22,13 @@ const RomanceProduct = () => {
   // data fetching
   const { books, author, fetchBooks, fetchAuthor } = useApiContext();
 
-  // const [products, setProducts] = useState([]);
-  // const [authors, setAuthors] = useState([]);
-  // const [categories, setCategories] = useState([]);
-
   useEffect(() => {
     fetchBooks();
     fetchAuthor();
   }, [fetchAuthor, fetchBooks]);
 
-  // useEffect(() => {
-  //   setProducts(ProductArray);
-  //   setAuthors(AuthorsArray);
-  //   // setCategories(categoriesArray);
-  // }, []);
-
   const allBestSellingBook =
     books && books.filter((prod) => prod.isBestSellingBook === true);
-
-  // const getAuthorName = (book) => {
-  //   const author = authors.find((item) => item.id === book.authorId);
-
-  //   return /^[A-Za-z0-9\s.,'"():&-]+$/.test(book.title)
-  //     ? author?.englishName
-  //     : author?.name;
-  // };
 
   // Get Author Name Based on Book Title Language
   const getAuthorName = (book) => {

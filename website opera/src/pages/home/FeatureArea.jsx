@@ -3,38 +3,6 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 import { useApiContext } from "../../context/ApiContext";
 
-// const featureData = [
-//   {
-//     id: 1,
-//     feature_image_one: "/assets/img/feature/feature-icon-1-1.png",
-//     feature_image_two: "/assets/img/feature/feature-icon-2-1.png",
-//     // title: "Free Delivery",
-//     // title: "ফ্রি ডেলিভারি",
-//     feature_title: "ফাস্ট ডেলিভারি",
-//     // desc: "To get free delivery order now",
-//     desc: "ফ্রি ডেলিভারি পেতে এখনই অর্ডার করুন",
-//     delay: "0.20s",
-//   },
-//   {
-//     id: 2,
-//     feature_image_one: "/assets/img/feature/feature-icon-1-2.png",
-//     feature_image_two: "/assets/img/feature/feature-icon-2-2.png",
-//     // title: "Secure Payments",
-//     feature_title: "নিরাপদ পেমেন্ট",
-//     desc: "ফ্রি ডেলিভারি পেতে এখনই অর্ডার করুন",
-//     delay: "0.45s",
-//   },
-//   {
-//     id: 3,
-//     feature_image_one: "/assets/img/feature/feature-icon-1-3.png",
-//     feature_image_two: "/assets/img/feature/feature-icon-2-3.png",
-//     // title: "Support 24/7",
-//     feature_title: "২৪/৭ সহায়তা",
-//     desc: "ফ্রি ডেলিভারি পেতে এখনই অর্ডার করুন",
-//     delay: "0.65s",
-//   },
-// ];
-
 const FeatureArea = () => {
   // data fetching
   const { unpaginate_feature, fetchUnpaginateFeature } = useApiContext();

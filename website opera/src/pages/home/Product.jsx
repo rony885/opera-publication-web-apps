@@ -13,13 +13,9 @@ import { useCartContext } from "../../context/CartContext.jsx";
 import convertToBanglaNumber from "../../components/banglaConvert/convertToBanglaNumber.jsx";
 // import convertBanglaPercentage from "../../components/banglaConvert/convertBanglaPercentage.jsx";
 
-// import categoriesArray from "../../DataJS/categories.js";
-// import AuthorsArray from "../../../src/DataJS/authors.js";
-// import ProductArray from "../../../src/DataJS/Products.js";
 import { useApiContext } from "../../context/ApiContext.jsx";
 
 const Product = () => {
-  // const { cart, addToCart, addToWishlist, wishlist } = useCartContext();
   const {
     cart,
     addToCart,

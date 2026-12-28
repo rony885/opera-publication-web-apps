@@ -3,25 +3,6 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 import { useApiContext } from "../../context/ApiContext";
 
-// const offerData = [
-//   {
-//     id: 1,
-//     banner_title: "E Emeher Mme",
-//     banner_price: 85.0,
-//     banner_background_image: "/assets/img/bg/offer-bg1.jpg",
-//     banner_image: "/assets/img/offer/offer-img1.png",
-//     banner_shape_image: "/assets/img/shapes/offer-shape1.png",
-//   },
-//   {
-//     id: 2,
-//     banner_title: "Viving Moneme",
-//     banner_price: 85.0,
-//     banner_background_image: "/assets/img/bg/offer-bg2.jpg",
-//     banner_image: "/assets/img/offer/offer-img1.png",
-//     banner_shape_image: "/assets/img/shapes/offer-shape2.png",
-//   },
-// ];
-
 const OfferSection = () => {
   // data fetching
   const { unpaginate_banner, fetchUnpaginateBanner } = useApiContext();
@@ -35,7 +16,6 @@ const OfferSection = () => {
       <div className="offer-layout1 space-top">
         <div className="container">
           <div className="row g-4">
-            {/* {offerData.map((offer, index) => ( */}
             {unpaginate_banner &&
               unpaginate_banner.map((offer, index) => (
                 <div key={offer.id} className="col-xl-6 col-lg-6">

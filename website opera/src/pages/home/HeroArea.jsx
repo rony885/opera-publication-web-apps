@@ -50,7 +50,6 @@ const HeroArea = () => {
     <Wrapper>
       <section className="hero-layout1" aria-hidden="true">
         <Slider {...settings}>
-          {/* {heroData.map((item, index) => ( */}
           {unpaginate_home &&
             unpaginate_home.map((item, index) => (
               <div key={item.id}>

@@ -1,21 +1,14 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 
-// import authorArray from "../../DataJS/authors.js";
 import { useApiContext } from "../../context/ApiContext.jsx";
 
 const Authors = () => {
-  // const [authors, setAuthors] = useState([]);
-  // data fetching
   const { author, fetchAuthor } = useApiContext();
 
   useEffect(() => {
     fetchAuthor();
   }, [fetchAuthor]);
-
-  // useEffect(() => {
-  //   setAuthors(authorArray);
-  // }, []);
 
   return (
     <div className="feature-author space">

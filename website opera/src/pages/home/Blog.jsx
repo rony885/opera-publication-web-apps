@@ -8,22 +8,15 @@ import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 
-// import blogArray from "../../../src/DataJS/blog.js";
 import { useApiContext } from "../../context/ApiContext.jsx";
 
 const Blog = () => {
-  // const [blogs, setBlogs] = useState([]);
-
   // data fetching
   const { blog: blogs, fetchBlog } = useApiContext();
 
   useEffect(() => {
     fetchBlog();
   }, [fetchBlog]);
-
-  // useEffect(() => {
-  //   setBlogs(blogArray);
-  // }, []);
 
   return (
     <Wrapper>

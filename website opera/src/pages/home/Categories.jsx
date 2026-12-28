@@ -2,21 +2,15 @@ import React, { useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 
-// import categoriesArray from "../../../src/DataJS/categories.js";
 import { useApiContext } from "../../context/ApiContext.jsx";
 
 const Categories = () => {
-  // const [categories, setCategories] = useState([]);
   // data fetching
   const { unpaginate_category, fetchUnpaginateCategory } = useApiContext();
 
   useEffect(() => {
     fetchUnpaginateCategory();
   }, [fetchUnpaginateCategory]);
-
-  // useEffect(() => {
-  //   setCategories(categoriesArray);
-  // }, []);
 
   return (
     <Wrapper>

@@ -12,9 +12,6 @@ import "react-tooltip/dist/react-tooltip.css";
 // import convertBanglaPercentage from "../../components/banglaConvert/convertBanglaPercentage.jsx";
 import convertToBanglaNumber from "../../components/banglaConvert/convertToBanglaNumber.jsx";
 import { useCartContext } from "../../context/CartContext.jsx";
-// import ProductArray from "../../../src/DataJS/Products.js";
-// import categoriesArray from "../../DataJS/categories.js";
-// import AuthorsArray from "../../../src/DataJS/authors.js";
 import { useApiContext } from "../../context/ApiContext.jsx";
 
 const UpComingProduct = () => {
