@@ -43,14 +43,6 @@ const validate = (values) => {
 };
 
 const Contact = () => {
-  // data fetching
-  // const { contact, fetchContact } = useApiContext();
-
-  // console.log("contact", contact);
-  // useEffect(() => {
-  //   fetchContact();
-  // }, [fetchContact]);
-
   const [message, setMessage] = useState();
 
   // add
@@ -242,14 +234,6 @@ const Contact = () => {
                     >
                       <div className="row gx-20">
                         <div className="col-md-6 form-group">
-                          {/* <input
-                            className="form-control"
-                            type="text"
-                            name="first-name"
-                            id="first-name"
-                            placeholder="নাম"
-                          />
-                          <i className="fas fa-user"></i> */}
                           <Form.Group className="col-md-6 form-group w-100">
                             <div className="input-single">
                               <Form.Control
@@ -377,12 +361,6 @@ const Contact = () => {
                         </div>
 
                         <div className="col-md-6 form-group">
-                          {/* <textarea
-                            name="message"
-                            className="form-control"
-                            placeholder="এখানে বার্তা লিখুন..."
-                            required=""
-                          ></textarea> */}
                           <div className="col-md-6 form-group w-100">
                             <Form.Group className="w-100">
                               <div className="input-single">

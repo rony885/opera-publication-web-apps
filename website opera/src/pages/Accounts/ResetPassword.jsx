@@ -5,8 +5,8 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 import * as yup from "yup";
 import axios from "axios";
-import { Formik, Form as FormikForm } from "formik";
 import Form from "react-bootstrap/Form";
+import { Formik, Form as FormikForm } from "formik";
 import InputGroup from "react-bootstrap/InputGroup";
 
 const initialValues = {

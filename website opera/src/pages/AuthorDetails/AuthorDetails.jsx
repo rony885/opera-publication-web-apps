@@ -8,8 +8,6 @@ import "react-tooltip/dist/react-tooltip.css";
 import convertToBanglaNumber from "../../components/banglaConvert/convertToBanglaNumber.jsx";
 // import convertBanglaPercentage from "../../components/banglaConvert/convertBanglaPercentage.jsx";
 
-// import authorArray from "../../DataJS/authors.js";
-// import ProductArray from "../../../src/DataJS/Products.js";
 import { useCartContext } from "../../context/CartContext.jsx";
 import { useApiContext } from "../../context/ApiContext.jsx";
 
@@ -25,25 +23,12 @@ const AuthorDetails = () => {
 
   // data fetching
   const { books, author, fetchBooks, fetchAuthor } = useApiContext();
-  // const [products, setProducts] = useState([]);
-  // const [authors, setAuthors] = useState([]);
   const { id } = useParams();
 
   useEffect(() => {
     fetchBooks();
     fetchAuthor();
   }, [fetchAuthor, fetchBooks]);
-
-  // useEffect(() => {
-  //   setProducts(ProductArray);
-  //   setAuthors(authorArray);
-  // }, []);
-
-  // const findAuthDetails = author.find((auth) => auth.id === parseInt(id));
-
-  // const authorBooks = books.filter(
-  //   (book) => book.authorId === findAuthDetails?.id,
-  // );
 
   // Find Author Details
   const findAuthDetails = author?.find((auth) => auth.id === Number(id));

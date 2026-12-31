@@ -160,10 +160,6 @@ const ProductInfo = () => {
                   </span>
                 </div>
                 <p className="text fw-normal fs-5">
-                  {/* Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sit
-                  purus vel, of Link viveirra facilisi neque quisque. Phasellus
-                  aliquam ut id rhoncus. In viverra sed vitae vivamus amet,
-                  nuncg vivamus...{" "} */}
                   {findProductDetails?.descriptions
                     ? `${findProductDetails.descriptions.slice(0, 200)}... `
                     : "No description available. "}
@@ -206,10 +202,8 @@ const ProductInfo = () => {
                           min="1"
                           max="10"
                           name="quantity"
-                          // defaultValue="01"
                           title="Qty"
                           value={quantity}
-                          // onChange={(e) => setQuantity(Number(e.target.value))}
                           onChange={(e) => {
                             let value = Number(e.target.value);
 
@@ -221,9 +215,6 @@ const ProductInfo = () => {
                         />
                         <button
                           className="quantity-minus qty-btn"
-                          // onClick={() =>
-                          //   quantity > 1 && setQuantity(quantity - 1)
-                          // }
                           onClick={decreaseQuantity}
                         >
                           <i className="fal fa-minus"></i>
@@ -234,15 +225,6 @@ const ProductInfo = () => {
                   <Link
                     to="/cart"
                     className="vs-btn fw-normal"
-                    // onClick={() =>
-                    //   addToCart(
-                    //     findProductDetails.id,
-                    //     1,
-                    //     null,
-                    //     null,
-                    //     findProductDetails,
-                    //   )
-                    // }
                     onClick={(e) => {
                       e.preventDefault();
 
@@ -278,16 +260,6 @@ const ProductInfo = () => {
                     data-tooltip-content={
                       isInWishlist ? "Already in Wishlist" : "Add to Wishlist"
                     }
-                    // onClick={(e) => {
-                    //   if (isInWishlist) {
-                    //     e.preventDefault();
-                    //     navigate("/wishlist");
-                    //     return;
-                    //   }
-
-                    //   addToWishlist(findProductDetails);
-                    //   navigate("/wishlist");
-                    // }}
                     onClick={(e) => {
                       e.preventDefault();
 
@@ -323,7 +295,6 @@ const ProductInfo = () => {
                   <span className="posted_in">
                     <p className="fw-normal fs-6">Category:</p>
                     <Link to="#" rel="tag">
-                      {/* Thriller */}
                       {/* {findProductDetails && findProductDetails.name} */}
                       {categoryName ? categoryName.name : "N/A"}
                     </Link>
