@@ -2,21 +2,14 @@ import React, { useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 
-// import blogArray from "../../../src/DataJS/blog.js";
 import { useApiContext } from "../../context/ApiContext.jsx";
 
 const Blog = () => {
-  // const [blogs, setBlogs] = useState([]);
-  // data fetching
   const { blog: blogs, fetchBlog } = useApiContext();
 
   useEffect(() => {
     fetchBlog();
   }, [fetchBlog]);
-
-  // useEffect(() => {
-  //   setBlogs(blogArray);
-  // }, []);
 
   return (
     <Wrapper>

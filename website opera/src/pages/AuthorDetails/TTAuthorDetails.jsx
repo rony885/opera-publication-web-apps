@@ -11,7 +11,7 @@ import convertBanglaPercentage from "../../components/banglaConvert/convertBangl
 import authorArray from "../../DataJS/authors.js";
 import ProductArray from "../../../src/DataJS/Products.js";
 import { useCartContext } from "../../context/CartContext.jsx";
-import { useApiContext } from "../../context/ApiContext.jsx";
+// import { useApiContext } from "../../context/ApiContext.jsx";
 
 const AuthorDetails = () => {
   const {

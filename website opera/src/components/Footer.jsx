@@ -6,7 +6,6 @@ const Footer = () => {
   return (
     <Wrapper>
       <footer className="footer-layout1 style2 z-index-common mt-5">
-        {/* <!-- Cta Area --> */}
         <div className="container">
           <div className="cta-layout1 style2 z-index-common blog-title">
             <div className="row gx-60 align-items-center">
@@ -66,7 +65,7 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        {/* <!-- Cta Area End --> */}
+
         <div
           className="footer-top"
           style={{ borderBottom: "1px solid #435C6B" }}

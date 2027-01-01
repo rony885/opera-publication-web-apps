@@ -2,12 +2,10 @@ import React, { useEffect } from "react";
 import styled from "styled-components";
 import { Link, useParams } from "react-router-dom";
 
-// import blogArray from "../../../src/DataJS/blog.js";
 import { useApiContext } from "../../context/ApiContext.jsx";
 
 const BlogDetails = () => {
   // data fetching
-  // const [blogDetails, setBlogDetails] = useState([]);
   const { blog: blogs, fetchBlog } = useApiContext();
   const { id } = useParams();
 
@@ -18,14 +16,6 @@ const BlogDetails = () => {
   const findBlogDetails = blogs.find(
     (blogItem) => blogItem.id === parseInt(id),
   );
-
-  // useEffect(() => {
-  //   setBlogDetails(blogArray);
-  // }, []);
-
-  // const findBlogDetails = blogDetails.find(
-  //   (blogItem) => blogItem.id === parseInt(id),
-  // );
 
   return (
     <Wrapper>
